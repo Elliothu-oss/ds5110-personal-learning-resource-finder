@@ -1,0 +1,11 @@
+{
+  "papers.csv": "e95bd48f16891f8fc5e630b970ffaa2e34bcaa2329f008a75bc79d80a5cc96b0",
+  "embeddings.npy": "7eca43b64e17b20de4c2157b707a38d3f42b3dfd914f85047782f0758ecae425",
+  "centroid.npy": "f2e10d4c8a11d8dc630ae31219b0d4e7fe235cccefcb5387eb911e142f0e8a93",
+  "embedding_ids.json": "99c5d1f67922d1fd8c23a845d8231859312f507ad2ca976f817c0b6c5e6dd678",
+  "config.json": "d8f9d20599fc4ee3f24b7e27790bd1ae6ff7bdc01e60f565566497ba9fc258e9",
+  "example_return.json": "bdeae19c40cc5f7ec4a4cefee3a9255b664d04b6cd4051a12a2c4b59a16af9a1",
+  "encoder.py": "e31980a170055dce2e09816924305227ca2ae68a5a0c06516f0ab8c075cd46c9",
+  "query.py": "ad9b375a07a03ef105620b25c5eb8dfe7027f654c6ddeec6ddee36b442824606",
+  "embedding_run.json": "a520d8ff3972fb88033e90c8b4c2fbd4a1a3f29240fce20be9f85e77da6e1f39"
+}

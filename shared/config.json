@@ -1,0 +1,10 @@
+{
+  "embedding_model": "distilbert/distilbert-base-uncased",
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "input": "title + single space + abstract",
+  "max_tokens": 512,
+  "pooling": "attention-mask mean of last hidden state, including special tokens",
+  "normalization": "subtract raw paper-vector centroid, then L2 normalize; use the same saved centroid for queries",
+  "dimension": 768,
+  "random_seed": 42
+}

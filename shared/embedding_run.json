@@ -1,0 +1,7 @@
+{
+  "papers_sha256": "e95bd48f16891f8fc5e630b970ffaa2e34bcaa2329f008a75bc79d80a5cc96b0",
+  "papers": 100,
+  "truncated_inputs": 0,
+  "device": "cuda",
+  "torch": "2.11.0+cu128"
+}
