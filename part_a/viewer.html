@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper landscape · DS5110</title>
+<style>
+:root{--ink:#19353c;--muted:#4e686c;--line:#cbd7d3;--paper:#f6f5ee;--white:#fffefa;--teal:#145c57}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1400px;margin:0 auto;padding:30px 4vw 40px}.top{border-bottom:1px solid var(--line);padding-bottom:17px;display:flex;align-items:end;justify-content:space-between;gap:14px}
+h1,h2,h3,p{margin:0}h1{font:clamp(40px,5.8vw,82px)/1.05 Georgia,serif;letter-spacing:-.05em}h2{font:30px/1.12 Georgia,serif;letter-spacing:-.03em}h3{font-size:16px}.eyebrow,label{font-size:12px;letter-spacing:.055em;font-weight:650;color:var(--muted)}.eyebrow{margin-bottom:8px;text-transform:uppercase}.top p:last-child{max-width:350px;color:var(--muted);font-size:15px}
+.controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin:22px 0 18px}.controls label{display:grid;gap:5px;letter-spacing:0}.controls label:first-child{flex:1;min-width:190px}
+select,input,button{font:inherit;color:var(--ink)}select,button,textarea{background:var(--white);border:1px solid #829b95;border-radius:5px;padding:9px 11px}select{font-size:15px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:600}button:hover{background:#e7eee9}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(275px,1fr);background:var(--white);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.chart{padding:20px 22px}.charttop{display:flex;justify-content:space-between;gap:15px;align-items:baseline}.hint{color:var(--muted);font-size:13px}.plotwrap{position:relative}svg{width:100%;display:block;height:auto;max-height:480px}svg circle:focus{stroke:#000;stroke-width:3}.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}.key span{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%}#hover{min-height:2.6em;font-size:13px;color:var(--teal);padding:8px 0}
+aside{border-left:1px solid var(--line);padding:22px;background:#f1f5f0}aside>p{margin-top:5px}ol{padding:0;list-style:none;counter-reset:item}ol li{display:grid;grid-template-columns:24px 1fr;gap:7px;border-top:1px solid #cdd9d1;padding:9px 0;counter-increment:item}ol li:before{content:counter(item);font:italic 20px Georgia;color:var(--teal)}
+a{color:#164f54;text-decoration-thickness:1px;text-underline-offset:3px}.meta,blockquote,.reason{font-size:13px}.meta{color:var(--muted);margin-top:4px}.reason,blockquote{margin:6px 0}blockquote{border-left:2px solid #8ca69d;padding-left:9px}
+details{margin:17px 0;border-top:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:600}textarea{width:100%;height:82px;resize:vertical;margin:7px 0;font:14px monospace}#status{color:#97351e}#trust{margin:14px 0;color:var(--muted);font-size:14px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.file{border:1px solid #829b95;border-radius:5px;padding:9px;background:var(--white);cursor:pointer}.file:focus-within{outline:2px solid var(--teal)}.file input{width:1px;opacity:0;position:absolute}.action-note{margin:7px 0;color:var(--muted);font-size:14px}
+@media(max-width:780px){main{padding:18px 4vw}.top{display:block}.top p:last-child{margin-top:8px}.grid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.chart{padding:15px}.controls{gap:9px}.controls label:first-child{width:100%}}
+</style></head><body><main>
+<header class="top"><div><p class="eyebrow">DS5110 · Personal Learning Resource Finder</p><h1>Paper landscape</h1></div><p>Explore 100 arXiv abstracts. Each point represents one paper. Color shows the cluster found in the embeddings.</p></header>
+<div class="controls"><label>Practice question<select id="question"></select></label><label>Projection<select id="projection"><option>UMAP</option><option>t-SNE</option><option>PCA</option></select></label></div>
+<div class="grid"><section class="chart"><div class="charttop"><h2 id="method"></h2><span class="hint">Select a point to open arXiv</span></div><div class="plotwrap"><svg id="plot" viewBox="0 0 680 450" aria-label="Interactive map of 100 papers"></svg></div><div id="hover" aria-live="polite">Hover or focus a paper for its title and year.</div><div class="key" id="key"></div></section>
+<aside><p class="eyebrow" id="mode">Practice retrieval</p><h2 id="listTitle">Five search results</h2><p class="hint" id="explain">Numbers show cosine-similarity rank.</p><ol id="papers"></ol></aside></div>
+<p id="trust"></p><details id="integration"><summary>Highlight a partner result</summary><p class="action-note">Paste five arXiv IDs in order, or load a JSON result. A reading plan can include a reason and an exact abstract quote for each step.</p><textarea id="ids" aria-label="Five arXiv IDs or a JSON plan" placeholder="Paste five IDs or JSON"></textarea><div class="actions"><button id="apply">Highlight papers</button><label class="file">Load JSON<input id="file" type="file" accept=".json,application/json"></label><select id="saved" hidden aria-label="Saved plan"></select></div><p id="status" role="alert"></p></details></main>
+<script type="application/json" id="dataset">__LANDSCAPE_DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('dataset').textContent), byId=new Map(data.papers.map(p=>[p.paper_id,p]));
+const el=id=>document.getElementById(id), palette=['#126a65','#b75040','#6958a6','#9a650e','#3975ad'], svgNS='http://www.w3.org/2000/svg';
+let steps=[], mode='practice', planBook=null, lastPartner=null;
+function node(name,value,cls){const n=document.createElement(name);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;}
+function svg(name,attrs){const n=document.createElementNS(svgNS,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;}
+function valid(input){
+ const ordered=input.map(v=>typeof v==='string'?{paper_id:v.trim()}:v);
+ if(ordered.length!==5||ordered.some(p=>!p||!byId.has(p.paper_id))||new Set(ordered.map(p=>p.paper_id)).size!==5)throw Error('Use five different paper IDs from the shared CSV.');
+ if(ordered.some(p=>p.step!==undefined)){if(!ordered.every(p=>Number.isInteger(p.step))||ordered.map(p=>p.step).sort().join()!=='1,2,3,4,5')throw Error('Step numbers must cover 1 through 5.');ordered.sort((a,b)=>a.step-b.step);}
+ const isPlan=ordered.some(s=>['role','reason','quote','step'].some(k=>s[k]!==undefined));
+ for(const s of ordered){
+  if(isPlan&&(!Number.isInteger(s.step)||['role','reason','quote'].some(k=>typeof s[k]!=='string'||!s[k].trim())))throw Error('Each reading step needs a number, role, reason and exact abstract quote.');
+  if(s.quote&&!byId.get(s.paper_id).abstract.includes(s.quote))throw Error('A quote does not match the saved abstract for '+s.paper_id+'.');
+ }
+ return ordered;
+}
+function render(){
+ const method=el('projection').value,coords=data.coords.filter(r=>r.method===method),pids=steps.map(s=>s.paper_id);
+ const xs=coords.map(r=>+r.x),ys=coords.map(r=>+r.y),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys);
+ const scale=Math.min(615/(hiX-loX||1),390/(hiY-loY||1)),cx=(loX+hiX)/2,cy=(loY+hiY)/2;
+ const chart=el('plot');chart.replaceChildren();el('method').textContent=method+' map';const legend=new Map();
+ for(const r of coords.slice().sort((a,b)=>Number(pids.includes(a.paper_id))-Number(pids.includes(b.paper_id)))){
+  const p=byId.get(r.paper_id),rank=pids.indexOf(r.paper_id)+1,x=340+(+r.x-cx)*scale,y=225-(+r.y-cy)*scale,c=palette[r.cluster_id];legend.set(+r.cluster_id,r.cluster_name);
+  const a=svg('a',{href:p.url,target:'_blank',rel:'noopener noreferrer','aria-label':p.title+' ('+p.published.slice(0,4)+')','data-paper-id':p.paper_id});
+  const tip=p.title+' · '+p.published.slice(0,4);a.append(svg('title',{}));a.firstChild.textContent=tip;
+  a.append(svg('circle',{cx:x,cy:y,r:rank?11:5.5,fill:rank?'#19353c':c,opacity:rank?1:.72,stroke:rank?'#fffefa':c,'stroke-width':rank?2:.6}));
+  if(rank){const t=svg('text',{x,y:y+.5,'font-size':11,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle',fill:'white','pointer-events':'none'});t.textContent=rank;a.append(t);a.dataset.rank=rank;}
+  for(const event of ['mouseenter','focus'])a.addEventListener(event,()=>el('hover').textContent=tip);
+  chart.append(a);
+ }
+ el('key').replaceChildren();for(const [idx,name] of [...legend].sort((a,b)=>a[0]-b[0])){let item=node('span'),dot=node('i',undefined,'dot');dot.style.background=palette[idx];item.append(dot,node('span',name));el('key').append(item);}
+ el('papers').replaceChildren();for(const s of steps){const p=byId.get(s.paper_id),li=node('li'),box=node('div'),a=node('a',p.title);a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a,node('p',p.published.slice(0,4)+' · '+p.paper_id,'meta'));if(s.role||s.reason)box.append(node('p',[s.role,s.reason].filter(Boolean).join(' · '),'reason'));if(s.quote)box.append(node('blockquote',s.quote));li.append(box);el('papers').append(li);}
+ const stat=data.metrics.methods[method].mean;el('trust').textContent='Across ten runs, '+method+' kept '+Math.round(stat.neighbor_recall_at_10*100)+'% of each paper’s ten nearest embedding neighbors on average.';
+ el('mode').textContent=mode==='practice'?'Practice retrieval':'Partner result';el('listTitle').textContent=mode==='plan'?'Reading plan':mode==='practice'?'Five search results':'Five selected papers';
+ el('explain').textContent=mode==='practice'?'Numbers show cosine-similarity rank.':'Numbers follow the supplied order.';
+}
+function loadPractice(){if(el('question').value==='custom'){if(lastPartner)applyResult(lastPartner);return;}steps=valid(data.queries[+el('question').value].paper_ids);mode='practice';el('status').textContent='';render();}
+function applyResult(obj){
+ let list=Array.isArray(obj)?obj:obj.steps||obj.paper_ids;
+ if(!Array.isArray(list))throw Error('Expected five IDs or a list of reading-plan steps.');
+ const checked=valid(list);steps=checked;lastPartner=checked;mode=checked.some(x=>x.reason||x.quote||x.role)?'plan':'custom';
+ if(!el('question').querySelector('[value=custom]'))el('question').add(new Option('Partner result','custom'));
+ el('question').value='custom';el('status').textContent='';render();
+}
+function loadText(value){
+ let obj;if(/^\s*[\[{]/.test(value))obj=JSON.parse(value);else obj=value.trim().split(/[\s,]+/);
+ const isBook=obj&&typeof obj==='object'&&!Array.isArray(obj)&&!obj.steps&&!obj.paper_ids;
+ if(isBook){const keys=Object.keys(obj);if(!keys.length)throw Error('The plan file is empty.');applyResult(obj[keys[0]]);planBook=obj;el('saved').replaceChildren(...keys.map(k=>new Option(k,k)));el('saved').hidden=false;}
+ else{applyResult(obj);planBook=null;el('saved').hidden=true;}
+}
+function showError(err){el('status').textContent=err.message;}
+data.queries.forEach((q,i)=>el('question').add(new Option(q.question,i)));
+el('question').onchange=loadPractice;el('projection').onchange=render;el('apply').onclick=()=>{try{loadText(el('ids').value)}catch(err){showError(err)}};
+el('file').onchange=async e=>{try{if(e.target.files.length)loadText(await e.target.files[0].text())}catch(err){showError(err)}};
+el('saved').onchange=()=>{try{applyResult(planBook[el('saved').value])}catch(err){showError(err)}};
+loadPractice();
+</script></body></html>
