@@ -1,0 +1,6 @@
+* text=auto
+# The frozen handoff includes byte-level checksums across operating systems.
+shared/** -text
+*.npy binary
+*.pdf binary
+*.png binary

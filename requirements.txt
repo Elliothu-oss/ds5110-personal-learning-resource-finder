@@ -1,0 +1,10 @@
+-r shared/requirements.txt
+scikit-learn==1.7.2
+scipy==1.16.3
+numpy==2.3.5
+numba==0.62.1
+umap-learn==0.5.9.post2
+pynndescent==0.5.13
+matplotlib>=3.9,<4
+plotly>=6,<7
+threadpoolctl>=3,<4
