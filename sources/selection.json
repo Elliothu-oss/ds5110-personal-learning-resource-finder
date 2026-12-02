@@ -1,0 +1,631 @@
+{
+  "strategy": "Purposeful selection of topical methods, benchmarks and 3–4 survey or guide papers per topic. Selection was made before running the map. Topic labels are assigned for this collection.",
+  "candidate_occurrences": 120,
+  "unique_candidates": 119,
+  "metadata_read_unique": 118,
+  "retained": 100,
+  "screened_ids": [
+    "2308.11432",
+    "2503.21460",
+    "2503.23037",
+    "2210.03629",
+    "2302.04761",
+    "2305.16291",
+    "2305.15334",
+    "2303.11366",
+    "2303.17580",
+    "2308.08155",
+    "2308.03688",
+    "2306.06070",
+    "2307.13854",
+    "2308.00352",
+    "2304.08244",
+    "2304.03442",
+    "2310.06770",
+    "2310.04406",
+    "2305.14257",
+    "2204.01691",
+    "2305.10601",
+    "2402.14034",
+    "2312.10997",
+    "2504.14891",
+    "2506.00054",
+    "2005.11401",
+    "2002.08909",
+    "2004.04906",
+    "2004.12832",
+    "2007.01282",
+    "2112.04426",
+    "2208.03299",
+    "2212.10509",
+    "2305.06983",
+    "2310.11511",
+    "2401.15884",
+    "2401.18059",
+    "2403.14403",
+    "2404.16130",
+    "2212.09741",
+    "2305.18290",
+    "2309.01431",
+    "2306.15595",
+    "2301.12652",
+    "2403.14608",
+    "2303.15647",
+    "2504.14117",
+    "2106.09685",
+    "2305.14314",
+    "2303.10512",
+    "2402.09353",
+    "2309.12307",
+    "2402.12354",
+    "1902.00751",
+    "2101.00190",
+    "2104.08691",
+    "2110.07602",
+    "2205.05638",
+    "2205.12410",
+    "2110.04366",
+    "2106.10199",
+    "2304.01933",
+    "2308.07323",
+    "2306.07967",
+    "2210.04880",
+    "2410.19878",
+    "2406.06608",
+    "2402.07927",
+    "2212.09597",
+    "2201.11903",
+    "2203.11171",
+    "2205.11916",
+    "2205.10625",
+    "2211.10435",
+    "2210.03493",
+    "2211.12588",
+    "2305.10601",
+    "2308.09687",
+    "2303.17651",
+    "2305.04091",
+    "2302.00923",
+    "2203.14465",
+    "2210.03057",
+    "2302.12813",
+    "2309.11495",
+    "2310.06117",
+    "2210.07128",
+    "2211.01910",
+    "2307.03109",
+    "2311.05232",
+    "2303.08896",
+    "2009.03300",
+    "2109.07958",
+    "2211.09110",
+    "2206.04615",
+    "2306.05685",
+    "2305.14251",
+    "2311.12983",
+    "2310.06742",
+    "2311.01431",
+    "2303.08858",
+    "2305.00048",
+    "2009.11462",
+    "2010.00133",
+    "2101.11718",
+    "2302.08582",
+    "2206.11251",
+    "2104.08758",
+    "2310.12970",
+    "2304.06364",
+    "2308.05374",
+    "2401.05561",
+    "2110.08193",
+    "2305.11747",
+    "2403.04132",
+    "2305.11391",
+    "2305.14233",
+    "2304.10553",
+    "2311.09476",
+    "2005.00614"
+  ],
+  "frozen": [
+    {
+      "paper_id": "2308.11432",
+      "version": "v7",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2503.21460",
+      "version": "v1",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2503.23037",
+      "version": "v3",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2210.03629",
+      "version": "v3",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2302.04761",
+      "version": "v1",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2305.16291",
+      "version": "v2",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2305.15334",
+      "version": "v1",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2303.11366",
+      "version": "v4",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2303.17580",
+      "version": "v4",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2308.08155",
+      "version": "v2",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2308.03688",
+      "version": "v3",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2306.06070",
+      "version": "v3",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2307.13854",
+      "version": "v4",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2308.00352",
+      "version": "v7",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2304.08244",
+      "version": "v2",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2304.03442",
+      "version": "v2",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2310.04406",
+      "version": "v3",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2305.14257",
+      "version": "v3",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2204.01691",
+      "version": "v2",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2402.14034",
+      "version": "v2",
+      "topic": "AI agents and tool use"
+    },
+    {
+      "paper_id": "2312.10997",
+      "version": "v5",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2504.14891",
+      "version": "v1",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2506.00054",
+      "version": "v1",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2005.11401",
+      "version": "v4",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2002.08909",
+      "version": "v1",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2004.04906",
+      "version": "v3",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2004.12832",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2007.01282",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2112.04426",
+      "version": "v3",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2208.03299",
+      "version": "v3",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2212.10509",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2305.06983",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2310.11511",
+      "version": "v1",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2401.15884",
+      "version": "v3",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2401.18059",
+      "version": "v1",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2403.14403",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2404.16130",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2311.09476",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2309.01431",
+      "version": "v2",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2301.12652",
+      "version": "v4",
+      "topic": "Retrieval-augmented generation"
+    },
+    {
+      "paper_id": "2403.14608",
+      "version": "v7",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2303.15647",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2504.14117",
+      "version": "v1",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2106.09685",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2305.14314",
+      "version": "v1",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2303.10512",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2402.09353",
+      "version": "v6",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2309.12307",
+      "version": "v3",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2402.12354",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "1902.00751",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2101.00190",
+      "version": "v1",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2104.08691",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2110.07602",
+      "version": "v3",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2205.05638",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2205.12410",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2110.04366",
+      "version": "v3",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2106.10199",
+      "version": "v5",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2304.01933",
+      "version": "v3",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2306.07967",
+      "version": "v2",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2410.19878",
+      "version": "v3",
+      "topic": "Efficient fine-tuning"
+    },
+    {
+      "paper_id": "2406.06608",
+      "version": "v6",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2402.07927",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2212.09597",
+      "version": "v8",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2201.11903",
+      "version": "v6",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2203.11171",
+      "version": "v4",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2205.11916",
+      "version": "v4",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2205.10625",
+      "version": "v3",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2211.10435",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2210.03493",
+      "version": "v1",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2211.12588",
+      "version": "v4",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2305.10601",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2308.09687",
+      "version": "v4",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2303.17651",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2305.04091",
+      "version": "v3",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2302.00923",
+      "version": "v5",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2203.14465",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2210.03057",
+      "version": "v1",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2309.11495",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2310.06117",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2211.01910",
+      "version": "v2",
+      "topic": "Reasoning and prompting"
+    },
+    {
+      "paper_id": "2307.03109",
+      "version": "v9",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2311.05232",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2308.05374",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2305.11391",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2303.08896",
+      "version": "v3",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2009.03300",
+      "version": "v3",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2109.07958",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2211.09110",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2306.05685",
+      "version": "v4",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2305.14251",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2311.12983",
+      "version": "v1",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2009.11462",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2010.00133",
+      "version": "v1",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2101.11718",
+      "version": "v1",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2304.06364",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2401.05561",
+      "version": "v6",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2110.08193",
+      "version": "v2",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2305.11747",
+      "version": "v3",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2403.04132",
+      "version": "v1",
+      "topic": "Evaluation and safety"
+    },
+    {
+      "paper_id": "2005.00614",
+      "version": "v1",
+      "topic": "Evaluation and safety"
+    }
+  ]
+}
