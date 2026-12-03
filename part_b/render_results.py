@@ -36,8 +36,8 @@ def search_table(m):
         rows.append(f"| {label} | {pct(test['topic_precision_at_3'][method], 1)} | {pct(test['topic_precision_at_5'][method], 1)} | "
                     f"{pct(human[method], 1)}{rater_suffix(human)} | {pct(ai.get(method), 1)}{rater_suffix(ai)} |")
     note = (f"\nTopic precision uses the {test['n_questions']} test questions and the frozen topic label of each paper. "
-            f"The two methods share {num(test['top5_shared_mean'], 1)} of five papers on average and return the same first paper for "
-            f"{pct(test['same_top_paper_rate'])} of the questions. Human precision uses people's blinded judgments "
+            f"The two methods share {num(test['top5_shared_mean'], 2)} of five papers on average and return the same first paper for "
+            f"{pct(test['same_top_paper_rate'])} of the questions. Human precision uses people’s blinded judgments "
             f"(human-rated questions: {human['n_questions']}). AI-rater precision uses the blinded judgments of AI reference raters "
             f"and is not a human measure.")
     if ai.get("inter_rater_label_agreement") is not None:

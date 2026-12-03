@@ -10,7 +10,7 @@
 | TF-IDF | 83.3% | 81.0% | pending | 70.0% (20 questions, 2 raters) |
 | Embedding (shared DistilBERT) | 61.7% | 54.0% | pending | 35.8% (20 questions, 2 raters) |
 
-Topic precision uses the 20 test questions and the frozen topic label of each paper. The two methods share 1.1 of five papers on average and return the same first paper for 15% of the questions. Human precision uses people's blinded judgments (human-rated questions: 0). AI-rater precision uses the blinded judgments of AI reference raters and is not a human measure. The AI raters give the same label to 93% of the 107 papers they both judged.
+Topic precision uses the 20 test questions and the frozen topic label of each paper. The two methods share 1.15 of five papers on average and return the same first paper for 15% of the questions. Human precision uses people’s blinded judgments (human-rated questions: 0). AI-rater precision uses the blinded judgments of AI reference raters and is not a human measure. The AI raters give the same label to 93% of the 107 papers they both judged.
 <!-- /table:search -->
 
 **Speaker note.** TF-IDF wins on topic match, and by a wider margin under the blinded AI-rater labels (70% against 36% at three), because the base encoder has no sentence-similarity training. The map and the plan use the embedding search anyway, so both parts run on one shared model. The two methods share about one paper in five, which is why we judge the union of both top threes.
