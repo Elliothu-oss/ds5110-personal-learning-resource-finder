@@ -30,7 +30,12 @@ def viewer_function():
 
 
 def main():
-    plans = json.loads((HERE / "plans.json").read_text(encoding="utf-8"))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plans", default=str(HERE / "plans.json"))
+    parser.add_argument("--cache", default=str(HERE / "cache.json"))
+    args = parser.parse_args()
+    plans = json.loads(Path(args.plans).read_text(encoding="utf-8"))
     failures = 0
     node = shutil.which("node")
     if node:
@@ -45,7 +50,7 @@ def main():
                 "process.exit(bad?1:0)", encoding="utf-8")
             papers = Path(tmp) / "papers.json"
             papers.write_text(json.dumps(read_papers()), encoding="utf-8")
-            result = subprocess.run([node, str(script), str(papers), str(HERE / "plans.json")],
+            result = subprocess.run([node, str(script), str(papers), args.plans],
                                     capture_output=True, text=True)
             print(result.stdout.strip() or result.stderr.strip())
             failures += result.returncode != 0
@@ -53,7 +58,7 @@ def main():
         print("Node.js not found; skipped the viewer's JavaScript check.")
     try:
         from part_a.plot_map import plot_map
-        cache = json.loads((HERE / "cache.json").read_text(encoding="utf-8"))
+        cache = json.loads(Path(args.cache).read_text(encoding="utf-8"))
         demo = cache[" ".join(DEMO.split()).casefold()]
         ids = [s["paper_id"] for s in sorted(demo["steps"], key=lambda s: s["step"])]
         figure = plot_map(ids, order=ids)

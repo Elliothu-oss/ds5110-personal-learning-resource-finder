@@ -170,7 +170,13 @@ def get_plan(question, *, use_cache=True, save_cache=True, record=True, run_labe
     attempts, final = [], None
     for attempt in (1, 2):
         request = build_request(messages)
-        response = client.messages.create(**request)
+        try:
+            response = client.messages.create(**request)
+        except TypeError as exc:  # the SDK raises TypeError when it finds no credential at all
+            if "authentication method" not in str(exc):
+                raise
+            raise SystemExit("No Anthropic credential found. In your own terminal run `ant auth login` or set "
+                             "ANTHROPIC_API_KEY, then rerun this command.") from None
         text, steps, failure = parse_response(response)
         errors = [failure] if failure else validate(steps, ids, papers)
         attempts.append({"attempt": attempt, "request": request, "response": response.model_dump(mode="json"),
