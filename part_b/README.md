@@ -40,7 +40,6 @@ The model runs are done: 65 recorded calls (5 development questions, then 20 tes
 | `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Human relevance judgments: fill `human/relevance_<name>.csv` from `human/relevance_sheet.md` |
 | `plan.py` (`get_plan`), `prompt.json` (version 1, frozen 2026-12-02), `run_plans.py`, `freeze_prompt.py`, `runs/` | After the sheets: rerun `evaluate.py` and `render_results.py`, then add one sentence to `report.md` on the human comparison |
 | `plans.json`, `cache.json`, `metrics.json`, `figures/` | Team review of `report.md`, `slides.md` and the AI-use disclosure |
-| `human/rankings_ai-*.csv`, `human/relevance_ai-*.csv`: two blinded AI reference raters, reported apart from humans (human-rated questions: 0) | |
 | `evaluate.py`, `figures.py`, `render_results.py`, `check_handoff.py`, `test_plan.py`, `test_pipeline.py` | Open the pull request for `thilo/direction` |
 
 Set up once: `python -m venv .venv`, then `.venv\Scripts\python -m pip install -r part_b/requirements.txt` (already done on this machine). Then provide a credential in your own terminal: either `ant auth login` (Claude Console sign-in; `ant` is not installed on Windows by default, see the Anthropic CLI releases) or set `ANTHROPIC_API_KEY` for that terminal. Never paste a key into a file in this repository.
