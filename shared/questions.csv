@@ -1,0 +1,26 @@
+q_id,question,split
+q01,I want to learn how to build an AI agent,dev
+q02,How can I answer a question using information retrieved from external documents?,dev
+q03,How can I adapt a large language model to my task with limited GPU memory?,dev
+q04,How can a prompt help a language model solve a problem that takes several reasoning steps?,dev
+q05,How can I evaluate whether a language model makes up facts or shows social bias?,dev
+q06,How do language models learn to call external tools and APIs?,test
+q07,What does it take to build an agent that can browse websites and complete tasks on them?,test
+q08,How can several language-model agents collaborate on one task?,test
+q09,How can an agent learn from its own mistakes and improve over repeated attempts?,test
+q10,How do dense retrievers find relevant passages for open-domain question answering?,test
+q11,"When should a language model decide to retrieve, and how can it check whether the retrieved text is useful?",test
+q12,How do I evaluate a retrieval-augmented generation system?,test
+q13,How can I give a language model access to a large document collection without retraining it?,test
+q14,What is low-rank adaptation and how does it reduce the cost of fine-tuning?,test
+q15,How do adapters and prefix tuning compare with full fine-tuning?,test
+q16,Can I fine-tune a large model on a single consumer GPU using quantization?,test
+q17,"Which parameter-efficient fine-tuning method should I choose for my project, and how do the main families differ?",test
+q18,"How does chain-of-thought prompting work, and does it need worked examples in the prompt?",test
+q19,How can a language model explore several reasoning paths instead of committing to one?,test
+q20,How can a model use a program interpreter to solve math word problems?,test
+q21,How can a model check and refine its own answers to reduce mistakes?,test
+q22,Which datasets measure toxicity and social bias in open-ended text generation?,test
+q23,How can I detect when a language model hallucinates without access to its internals?,test
+q24,How are large language models compared on broad benchmarks and leaderboards?,test
+q25,Can one language model be used as a judge to grade another model's answers?,test
