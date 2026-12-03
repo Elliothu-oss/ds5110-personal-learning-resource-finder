@@ -84,9 +84,9 @@ def human_order_table(m):
             f"| Similarity-first | {pct(p['similarity_first'], 1)} |",
             f"| Random order (1,000 draws) | {pct(p['random'], 1)} |"]
     raters = "; ".join(f"{name}: {v['n_questions']} questions" for name, v in h["per_rater"].items())
-    rows.append(f"\nHuman-rated questions: {h['n_questions']} ({h['n_judgments']} rankings from {h['n_raters']} rater"
+    rows.append((f"\nHuman-rated questions: {h['n_questions']} ({h['n_judgments']} rankings from {h['n_raters']} rater"
                 f"{'s' if h['n_raters'] != 1 else ''}; {raters}). "
-                + (f"The two raters agree with each other on {pct(h['inter_rater_agreement'], 1)} of the pairs." if h["inter_rater_agreement"] is not None else ""))
+                + (f"The raters agree with each other on {pct(h['inter_rater_agreement'], 1)} of the pairs." if h["inter_rater_agreement"] is not None else "")).rstrip())
     return "\n".join(rows)
 
 

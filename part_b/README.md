@@ -32,15 +32,16 @@ When the demo question works, push your branch with `git push -u origin thilo/di
 
 ## Status on 2 December 2026 and how to run
 
-The model runs are done: 65 recorded calls (5 development questions, then 20 test questions three times each) with Claude Opus 5.5 under prompt version 1, frozen on 2026-12-02. Every answer passed validation at the first attempt. `plans.json` (25 questions), `cache.json` (offline demo), `runs/` (full requests and raw responses, including the tuning run `runs/dev-v1`) and `metrics.json` are committed, and the merge check accepts all 25 plans in the viewer and in `plot_map`. What remains is human work.
+The model runs are done: 65 recorded calls (5 development questions, then 20 test questions three times each) with Claude Opus 5.5 under prompt version 1, frozen on 2026-12-02. Every answer passed validation at the first attempt. `plans.json` (25 questions), `cache.json` (offline demo), `runs/` (full requests and raw responses, including the tuning run `runs/dev-v1`) and `metrics.json` are committed, and the merge check accepts all 25 plans in the viewer and in `plot_map`. Thilo’s human ratings are in; what remains is optional and review work.
 
 | Done | Pending |
 | --- | --- |
-| `shared/questions.csv` (5 dev, 20 test, locked in commit `2a651c8`) and `question_topics.csv` | Human reading orders: fill `human/rankings_<name>.csv` from `human/ranking_sheet.md` (you and Yanglin, independently, before looking at any plan) |
-| `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Human relevance judgments: fill `human/relevance_<name>.csv` from `human/relevance_sheet.md` |
-| `plan.py` (`get_plan`), `prompt.json` (version 1, frozen 2026-12-02), `run_plans.py`, `freeze_prompt.py`, `runs/` | After the sheets: rerun `evaluate.py` and `render_results.py`, then add one sentence to `report.md` on the human comparison |
-| `plans.json`, `cache.json`, `metrics.json`, `figures/` | Team review of `report.md`, `slides.md` and the AI-use disclosure |
-| `evaluate.py`, `figures.py`, `render_results.py`, `check_handoff.py`, `test_plan.py`, `test_pipeline.py` | Open the pull request for `thilo/direction` |
+| `shared/questions.csv` (5 dev, 20 test, locked in commit `2a651c8`) and `question_topics.csv` | Yanglin’s sheets, optional second rater: `human/rankings_yanglin.csv` and `human/relevance_yanglin.csv`, independently and before looking at any plan, then rerun `evaluate.py` and `render_results.py` |
+| `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Team review of `report.md`, `slides.md` and the AI-use disclosure |
+| `plan.py` (`get_plan`), `prompt.json` (version 1, frozen 2026-12-02), `run_plans.py`, `freeze_prompt.py`, `runs/` | Open the pull request for `thilo/direction` |
+| `plans.json`, `cache.json`, `metrics.json`, `figures/` | |
+| `evaluate.py`, `figures.py`, `render_results.py`, `check_handoff.py`, `test_plan.py`, `test_pipeline.py` | |
+| `human/rankings_thilo.csv` (10 reading orders) and `human/relevance_thilo.csv` (107 relevance judgments), filled blind on 2 December 2026 | |
 
 Set up once: `python -m venv .venv`, then `.venv\Scripts\python -m pip install -r part_b/requirements.txt` (already done on this machine). Then provide a credential in your own terminal: either `ant auth login` (Claude Console sign-in; `ant` is not installed on Windows by default, see the Anthropic CLI releases) or set `ANTHROPIC_API_KEY` for that terminal. Never paste a key into a file in this repository.
 

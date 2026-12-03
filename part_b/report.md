@@ -13,13 +13,13 @@ We judge relevance in two ways. The topic proxy counts a retrieved paper as rele
 <!-- table:search -->
 | Method | Topic precision at 3 | Topic precision at 5 | Human precision at 3 |
 | --- | ---: | ---: | ---: |
-| TF-IDF | 83.3% | 81.0% | pending |
-| Embedding (shared DistilBERT) | 61.7% | 54.0% | pending |
+| TF-IDF | 83.3% | 81.0% | 51.7% (20 questions, 1 rater) |
+| Embedding (shared DistilBERT) | 61.7% | 54.0% | 28.3% (20 questions, 1 rater) |
 
 Topic precision uses the 20 test questions and the frozen topic label of each paper. The two methods share 1.15 of five papers on average and return the same first paper for 15% of the questions.
 <!-- /table:search -->
 
-TF-IDF is the better retriever on this collection by the topic proxy: 83.3% of its top three share the question’s topic against 61.7% for the embedding search, and the gap is similar at five. The base DistilBERT encoder has no sentence-similarity training, as the Landscape section notes, and its centered mean-pooled vectors favor general phrasing over the specific terms a question names. The two methods are largely different: they share 1.15 of five papers on average and return the same first paper for 15% of the test questions. The reading plans below order the embedding top five, because that is the shared search behind the map; the TF-IDF comparison stays as the small table the project promised.
+TF-IDF is the better retriever on this collection by the topic proxy: 83.3% of its top three share the question’s topic against 61.7% for the embedding search, and the gap is similar at five. The base DistilBERT encoder has no sentence-similarity training, as the Landscape section notes, and its centered mean-pooled vectors favor general phrasing over the specific terms a question names. The two methods are largely different: they share 1.15 of five papers on average and return the same first paper for 15% of the test questions. The reading plans below order the embedding top five, because that is the shared search behind the map; the TF-IDF comparison stays as the small table the project promised. Under Thilo’s blinded relevance judgments on all 20 test questions TF-IDF reaches 51.7% precision at three against 28.3% for the embedding search; both are below the topic proxy, which counts topic match rather than usefulness, but the ranking of the two methods is the same.
 
 ## Reading plan
 
@@ -31,7 +31,7 @@ Validation checks every answer against the frozen corpus: steps numbered 1 to 5,
 
 - **Faithfulness.** Over all recorded runs: the share of first answers that pass validation, the share of paper-ID sets that are exactly the retrieved five, the share of quotes found verbatim in the right abstract, retries, fallbacks, quote length and whether the reason is one sentence.
 - **Repeatability.** Each test question ran three times with the frozen prompt. We report the mean pairwise order agreement between runs, the share of questions with three identical orders, and whether the first paper and the roles stay the same.
-- **Order quality.** Pairwise order agreement is the share of the ten paper pairs that two orders place the same way (0.5 for an unrelated order). For the human comparison, two raters independently order the same ten held-out test sets from `part_b/human/ranking_sheet.md` before seeing any model order. We compare the LLM plan, oldest-first, similarity-first and 1,000 random orders against each human order and report the number of human-rated questions and the agreement between the two raters.
+- **Order quality.** Pairwise order agreement is the share of the ten paper pairs that two orders place the same way (0.5 for an unrelated order). For the human comparison, each rater independently orders the same ten held-out test sets from `part_b/human/ranking_sheet.md` before seeing any model order. We compare the LLM plan, oldest-first, similarity-first and 1,000 random orders against each human order and report the number of human-rated questions and raters, and the agreement between raters when there is more than one.
 - **Baseline coincidence.** Without human data, agreement between the LLM order and the two rule-based orders shows whether the model merely reproduces chronology or search rank.
 
 ## Results
@@ -63,12 +63,20 @@ Across the three runs the first paper stays the same for 90% of the questions an
 <!-- /table:repeatability -->
 
 <!-- table:human_order -->
-Pending: no human reading orders yet. Fill `part_b/human/rankings_<name>.csv` from `part_b/human/ranking_sheet.md`, then rerun `python part_b/evaluate.py`. Human-rated questions so far: 0.
+| Order | Agreement with the human order |
+| --- | ---: |
+| LLM plan (first run) | 73.0% |
+| LLM plan (mean of three runs) | 73.7% |
+| Oldest-first | 50.0% |
+| Similarity-first | 67.0% |
+| Random order (1,000 draws) | 49.8% |
+
+Human-rated questions: 10 (10 rankings from 1 rater; thilo: 10 questions).
 <!-- /table:human_order -->
 
 Faithfulness is not the weak point. All 65 recorded answers passed validation at the first attempt, so the retry and the fallback were never used, and all 325 quotes were found verbatim in the right abstract. The soft misses are small: 8% of the quotes run past 25 words (the longest is 29) and one reason has two sentences. The frozen prompt is also stable. Three runs of the same test question agree on 96% of the paper pairs, 15 of the 20 questions received the identical order three times, and the first paper changed for only two questions. The order is not a copy of either rule: the plan agrees with oldest-first on 62% of pairs and with similarity-first on 63%, only 3 of the 60 test runs reproduce the oldest-first order exactly, and none reproduces the search ranking. The model usually opens with a theory paper (59 of 65 runs), which is what the prompt asks for and also explains the moderate overlap with chronology, since surveys and foundational papers tend to be older. Whether the model’s order is closer to a reader’s judgment than the two rules is the question the human comparison answers once the rating sheets are filled.
 
-<!-- After the human sheets: add one sentence on whether the plan beats oldest-first and similarity-first against the human orders, with the number of rated questions and raters. -->
+Against the one human rater so far, Thilo’s reading orders on the ten held-out questions, the plan agrees on 73.0% of pairs (73.7% averaged over the three runs), against 50.0% for oldest-first, 67.0% for similarity-first and 49.8% for a random order, so the plan is closer to the human order than either rule, with similarity-first a clear second and chronology no better than chance. One rater and ten questions make this indicative rather than conclusive.
 
 ![Search precision for the two methods](figures/search_precision.png)
 
@@ -76,8 +84,8 @@ Faithfulness is not the weak point. All 65 recorded answers passed validation at
 
 ## Limitations
 
-The embedding search behind the plan is the weakest link: with the base encoder, one or two of the five papers are often off topic, and the plan can only order what it is given. The topic proxy measures topic match, not usefulness for the question, so the blinded human precision is the number to trust. Reading order has no ground truth; agreement with the authors’ own orders on ten questions is a small, noisy reference, and the two raters are also the people who built the system. The quote check proves that a quote exists verbatim, not that it represents the paper fairly. The model has no sampling controls, so repeatability reflects its own variation. All plans come from one model and one frozen prompt; another model or prompt could order differently. Finally, every number here comes from 25 questions on a 100-paper library built for this course.
+The embedding search behind the plan is the weakest link: with the base encoder, one or two of the five papers are often off topic, and the plan can only order what it is given. The topic proxy measures topic match, not usefulness for the question, so the blinded human precision is the number to trust. Reading order has no ground truth; agreement with one author’s own orders on ten questions is a small, noisy reference, and the rater is also one of the people who built the system. The quote check proves that a quote exists verbatim, not that it represents the paper fairly. The model has no sampling controls, so repeatability reflects its own variation. All plans come from one model and one frozen prompt; another model or prompt could order differently. Finally, every number here comes from 25 questions on a 100-paper library built for this course.
 
 ## Suggested AI-use disclosure for Thilo to review
 
-Claude Code (Claude Fable 5.1) wrote the Direction code, the blinded rating sheets, the evaluation and figure scripts, and drafted this section and the slides under Thilo’s direction. The reading plans themselves are generated by Claude Opus 5.5 through the Anthropic API with the frozen prompt in `part_b/prompt.json`, and every call is saved under `part_b/runs/`. The reported numbers come from the saved program outputs. The human reading orders and relevance judgments are Thilo’s and Yanglin’s own. Add the team’s review and edits before submission, following the course disclosure instructions.
+Claude Code (Claude Fable 5.1) wrote the Direction code, the blinded rating sheets, the evaluation and figure scripts, and drafted this section and the slides under Thilo’s direction. The reading plans themselves are generated by Claude Opus 5.5 through the Anthropic API with the frozen prompt in `part_b/prompt.json`, and every call is saved under `part_b/runs/`. The reported numbers come from the saved program outputs. The human reading orders and relevance judgments are Thilo’s own. Add the team’s review and edits before submission, following the course disclosure instructions.

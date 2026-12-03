@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T05:31:34+00:00",
+  "generated": "2026-12-03T05:54:34+00:00",
   "model": "claude-opus-5-5",
   "effort": "high",
   "prompt_version": 1,
@@ -36,11 +36,17 @@
       "same_top_paper_rate": 0.0
     },
     "human_precision_at_3": {
-      "n_raters": 0,
-      "n_questions": 0,
-      "per_rater": {},
-      "tfidf": null,
-      "embedding": null
+      "n_raters": 1,
+      "n_questions": 20,
+      "per_rater": {
+        "thilo": {
+          "n_questions": 20,
+          "tfidf": 0.5166666666666666,
+          "embedding": 0.2833333333333333
+        }
+      },
+      "tfidf": 0.5166666666666666,
+      "embedding": 0.2833333333333333
     }
   },
   "plans": {
@@ -121,16 +127,25 @@
       "oldest_first_vs_similarity_first": 0.515
     },
     "human_order_agreement": {
-      "n_raters": 0,
-      "n_questions": 0,
-      "n_judgments": 0,
-      "per_rater": {},
+      "n_raters": 1,
+      "n_questions": 10,
+      "n_judgments": 10,
+      "per_rater": {
+        "thilo": {
+          "n_questions": 10,
+          "llm_run1": 0.73,
+          "llm_mean_over_runs": 0.7366666666666667,
+          "oldest_first": 0.5,
+          "similarity_first": 0.67,
+          "random": 0.49800000000000005
+        }
+      },
       "pooled": {
-        "llm_run1": null,
-        "llm_mean_over_runs": null,
-        "oldest_first": null,
-        "similarity_first": null,
-        "random": null
+        "llm_run1": 0.73,
+        "llm_mean_over_runs": 0.7366666666666667,
+        "oldest_first": 0.5,
+        "similarity_first": 0.67,
+        "random": 0.49800000000000005
       },
       "inter_rater_agreement": null,
       "inter_rater_pairs": 0

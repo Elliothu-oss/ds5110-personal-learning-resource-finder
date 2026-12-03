@@ -7,13 +7,13 @@
 <!-- table:search -->
 | Method | Topic precision at 3 | Topic precision at 5 | Human precision at 3 |
 | --- | ---: | ---: | ---: |
-| TF-IDF | 83.3% | 81.0% | pending |
-| Embedding (shared DistilBERT) | 61.7% | 54.0% | pending |
+| TF-IDF | 83.3% | 81.0% | 51.7% (20 questions, 1 rater) |
+| Embedding (shared DistilBERT) | 61.7% | 54.0% | 28.3% (20 questions, 1 rater) |
 
 Topic precision uses the 20 test questions and the frozen topic label of each paper. The two methods share 1.15 of five papers on average and return the same first paper for 15% of the questions.
 <!-- /table:search -->
 
-**Speaker note.** TF-IDF wins on topic match because the base encoder has no sentence-similarity training. The map and the plan use the embedding search anyway, so both parts run on one shared model. The two methods share about one paper in five, which is why we judge the union of both top threes.
+**Speaker note.** TF-IDF wins on topic match and under Thilo’s blinded relevance judgments (52% against 28% at three) because the base encoder has no sentence-similarity training. The map and the plan use the embedding search anyway, so both parts run on one shared model. The two methods share about one paper in five, which is why we judge the union of both top threes.
 
 ---
 
@@ -46,7 +46,7 @@ Model claude-opus-5-5, prompt version 1, run 2026-12-03.
 
 - Faithfulness: did the model use real IDs and real quotes at the first attempt?
 - Repeatability: three runs per test question with the frozen prompt.
-- Order quality: pairwise agreement with the authors’ own reading orders on ten held-out questions, against oldest-first, similarity-first and random.
+- Order quality: pairwise agreement with a human reading order on ten held-out questions, against oldest-first, similarity-first and random.
 
 <!-- table:repeatability -->
 | Comparison | Pairwise order agreement | Identical orders |
@@ -60,12 +60,20 @@ Across the three runs the first paper stays the same for 90% of the questions an
 <!-- /table:repeatability -->
 
 <!-- table:human_order -->
-Pending: no human reading orders yet. Fill `part_b/human/rankings_<name>.csv` from `part_b/human/ranking_sheet.md`, then rerun `python part_b/evaluate.py`. Human-rated questions so far: 0.
+| Order | Agreement with the human order |
+| --- | ---: |
+| LLM plan (first run) | 73.0% |
+| LLM plan (mean of three runs) | 73.7% |
+| Oldest-first | 50.0% |
+| Similarity-first | 67.0% |
+| Random order (1,000 draws) | 49.8% |
+
+Human-rated questions: 10 (10 rankings from 1 rater; thilo: 10 questions).
 <!-- /table:human_order -->
 
 ![Pairwise order agreement](figures/order_agreement.png)
 
-**Speaker note.** Pairwise agreement is the share of the ten paper pairs that two orders place the same way; an unrelated order scores 50%. State the number of human-rated questions and raters next to every human number. If the human sheets are incomplete, say so and show the repeatability and baseline rows only. Numbers to say: 65 recorded calls, all valid at the first attempt, no retry or fallback; three runs agree on 96% of pairs and give the identical order for 15 of 20 questions; the plan agrees with oldest-first on 62% of pairs and with similarity-first on 63%, so it is not a copy of either rule.
+**Speaker note.** Pairwise agreement is the share of the ten paper pairs that two orders place the same way; an unrelated order scores 50%. State the number of human-rated questions and raters next to every human number. If the human sheets are incomplete, say so and show the repeatability and baseline rows only. Numbers to say: 65 recorded calls, all valid at the first attempt, no retry or fallback; three runs agree on 96% of pairs and give the identical order for 15 of 20 questions; the plan agrees with oldest-first on 62% of pairs and with similarity-first on 63%, so it is not a copy of either rule. Against Thilo’s own orders on ten questions the plan scores 73%, similarity-first 67%, oldest-first 50% and random 50%.
 
 ---
 
