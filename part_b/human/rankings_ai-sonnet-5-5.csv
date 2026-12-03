@@ -1,0 +1,11 @@
+rater,q_id,order
+ai-sonnet-5-5,q06,A B D E C
+ai-sonnet-5-5,q07,E A B D C
+ai-sonnet-5-5,q08,D E A B C
+ai-sonnet-5-5,q09,A E B D C
+ai-sonnet-5-5,q13,C B D A E
+ai-sonnet-5-5,q14,E C B D A
+ai-sonnet-5-5,q16,B A D E C
+ai-sonnet-5-5,q17,B E A C D
+ai-sonnet-5-5,q22,D B A E C
+ai-sonnet-5-5,q23,A D E B C

@@ -82,10 +82,17 @@ def agreement_figure(metrics):
                  ("Oldest-first vs human order", human["pooled"]["oldest_first"]),
                  ("Similarity-first vs human order", human["pooled"]["similarity_first"]),
                  ("Random order vs human order", human["pooled"]["random"])]
+    ai = human.get("ai_raters", {"n_questions": 0})
+    if ai["n_questions"]:
+        n = f"{ai['n_questions']} questions, {ai['n_raters']} rater{'s' if ai['n_raters'] != 1 else ''}"
+        rows += [(f"LLM plan vs AI reference order ({n})", ai["pooled"]["llm_run1"]),
+                 ("Oldest-first vs AI reference order", ai["pooled"]["oldest_first"]),
+                 ("Similarity-first vs AI reference order", ai["pooled"]["similarity_first"]),
+                 ("Random order vs AI reference order", ai["pooled"]["random"])]
     rows += [(f"LLM run vs LLM run ({rep['n_questions']} questions, 3 runs)", rep["pairwise_order_agreement"]),
              ("LLM plan vs oldest-first", base["agreement_with_oldest_first"]),
              ("LLM plan vs similarity-first", base["agreement_with_similarity_first"])]
-    fig, ax = plt.subplots(figsize=(7.8, 0.5 * len(rows) + 1.5), dpi=160)
+    fig, ax = plt.subplots(figsize=(8.6, 0.5 * len(rows) + 1.5), dpi=160)
     ys = list(range(len(rows)))[::-1]
     ax.barh(ys, [v for _, v in rows], height=0.5, color=BAR, linewidth=0)
     for y, (_, v) in zip(ys, rows):

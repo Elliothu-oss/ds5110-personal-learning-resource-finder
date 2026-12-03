@@ -1,7 +1,8 @@
 """Measure the Direction part: search precision, plan faithfulness, repeatability, and order agreement.
 
 Reads retrieved.csv, the frozen-prompt runs under runs/dev and runs/test, and any completed human
-sheets under human/ (rankings_<name>.csv, relevance_<name>.csv). Writes metrics.json.
+sheets under human/ (rankings_<name>.csv, relevance_<name>.csv). A name that starts with ai- marks an AI
+reference rater, reported apart from the human raters. Writes metrics.json.
 
     python part_b/evaluate.py
 """
@@ -197,55 +198,100 @@ def human_orders(keys):
     return result
 
 
+AI_PREFIX = "ai-"
+ORDER_KEYS = ("llm_run1", "llm_mean_over_runs", "oldest_first", "similarity_first", "random")
+
+
+def rater_kind(name):
+    """Sheets filled by a person are human; files named rankings_ai-<model>.csv hold AI reference ratings."""
+    return "ai" if name.startswith(AI_PREFIX) else "human"
+
+
 def human_order_agreement(runs, papers, keys):
+    """Pairwise agreement of each candidate order with the rater orders, by rater kind.
+
+    The top-level fields are the human measure the README asks for. AI reference raters are
+    reported under "ai_raters" and are never counted as human.
+    """
     orders = human_orders(keys)
     rng = random.Random(SEED)
-    per_rater, pooled = {}, {"llm_run1": [], "llm_mean_over_runs": [], "oldest_first": [], "similarity_first": [], "random": []}
+    per_rater = {}
+    pooled = {"human": {k: [] for k in ORDER_KEYS}, "ai": {k: [] for k in ORDER_KEYS}}
     for rater, by_q in orders.items():
-        scores = {k: [] for k in pooled}
-        for q_id, human in by_q.items():
+        kind = rater_kind(rater)
+        scores = {k: [] for k in ORDER_KEYS}
+        for q_id, reference in by_q.items():
             if q_id not in runs:
                 continue
             recs = runs[q_id]
             ids = [h["paper_id"] for h in recs[min(recs)]["retrieved"]]
-            scores["llm_run1"].append(pair_agreement(order_of(recs[min(recs)]), human))
-            scores["llm_mean_over_runs"].append(mean(pair_agreement(order_of(r), human) for r in recs.values()))
-            scores["oldest_first"].append(pair_agreement(oldest_first(ids, papers), human))
-            scores["similarity_first"].append(pair_agreement(ids, human))
-            scores["random"].append(mean(pair_agreement(rng.sample(ids, len(ids)), human) for _ in range(RANDOM_ORDERS)))
-        per_rater[rater] = {"n_questions": len(scores["llm_run1"]), **{k: mean(v) for k, v in scores.items()}}
+            scores["llm_run1"].append(pair_agreement(order_of(recs[min(recs)]), reference))
+            scores["llm_mean_over_runs"].append(mean(pair_agreement(order_of(r), reference) for r in recs.values()))
+            scores["oldest_first"].append(pair_agreement(oldest_first(ids, papers), reference))
+            scores["similarity_first"].append(pair_agreement(ids, reference))
+            scores["random"].append(mean(pair_agreement(rng.sample(ids, len(ids)), reference) for _ in range(RANDOM_ORDERS)))
+        per_rater[rater] = {"kind": kind, "n_questions": len(scores["llm_run1"]), **{k: mean(v) for k, v in scores.items()}}
         for k, v in scores.items():
-            pooled[k] += v
-    inter = []
-    for a, b in itertools.combinations(orders, 2):
-        inter += [pair_agreement(orders[a][q], orders[b][q]) for q in orders[a] if q in orders[b]]
-    return {"n_raters": len(orders), "n_questions": len({q for by_q in orders.values() for q in by_q}),
-            "n_judgments": sum(len(v) for v in orders.values()), "per_rater": per_rater,
-            "pooled": {k: mean(v) for k, v in pooled.items()},
-            "inter_rater_agreement": mean(inter), "inter_rater_pairs": len(inter)}
+            pooled[kind][k] += v
+
+    def block(kind):
+        names = [r for r in orders if rater_kind(r) == kind]
+        inter = [pair_agreement(orders[a][q], orders[b][q])
+                 for a, b in itertools.combinations(names, 2) for q in orders[a] if q in orders[b]]
+        return {"n_raters": len(names), "n_questions": len({q for r in names for q in orders[r]}),
+                "n_judgments": sum(len(orders[r]) for r in names),
+                "pooled": {k: mean(v) for k, v in pooled[kind].items()},
+                "inter_rater_agreement": mean(inter), "inter_rater_pairs": len(inter)}
+
+    cross = [pair_agreement(orders[a][q], orders[b][q]) for a in orders for b in orders
+             if rater_kind(a) == "human" and rater_kind(b) == "ai" for q in orders[a] if q in orders[b]]
+    return {**block("human"), "per_rater": per_rater, "ai_raters": block("ai"),
+            "human_vs_ai_agreement": mean(cross), "human_vs_ai_pairs": len(cross)}
 
 
 def human_precision(hits, keys):
-    per_rater, pooled = {}, {m: [] for m in METHODS}
+    """Precision at three of each search method under the rater labels, by rater kind (top level: human)."""
+    per_rater, labels_by = {}, {}
+    pooled = {"human": {m: [] for m in METHODS}, "ai": {m: [] for m in METHODS}}
+    questions_by = {"human": set(), "ai": set()}
     for rater, rows in human_files("relevance").items():
+        kind = rater_kind(rater)
         judged = {}
         for row in rows:
             pid = keys["relevance"].get(row["q_id"], {}).get(row["label"].strip().upper())
             if pid is None or row["relevant"].strip() not in ("0", "1"):
                 raise SystemExit(f"{rater} {row['q_id']} {row['label']}: relevant must be 0 or 1 for a listed label.")
             judged.setdefault(row["q_id"], {})[pid] = int(row["relevant"])
+        labels_by[rater] = judged
         scores = {m: [] for m in METHODS}
         for q_id, labels in judged.items():
             top3 = {m: hits[(q_id, m)][:3] for m in METHODS}
             if any(pid not in labels for m in METHODS for pid in top3[m]):
                 continue  # the question is only partly judged
+            questions_by[kind].add(q_id)
             for m in METHODS:
                 scores[m].append(mean(labels[pid] for pid in top3[m]))
-        per_rater[rater] = {"n_questions": len(scores[METHODS[0]]), **{m: mean(v) for m, v in scores.items()}}
+        per_rater[rater] = {"kind": kind, "n_questions": len(scores[METHODS[0]]), **{m: mean(v) for m, v in scores.items()}}
         for m in METHODS:
-            pooled[m] += scores[m]
-    return {"n_raters": len(per_rater), "n_questions": len(pooled[METHODS[0]]), "per_rater": per_rater,
-            **{m: mean(v) for m, v in pooled.items()}}
+            pooled[kind][m] += scores[m]
+
+    def label_agreement(names):
+        same = []
+        for a, b in itertools.combinations(names, 2):
+            for q_id, labels in labels_by[a].items():
+                other = labels_by[b].get(q_id, {})
+                same += [labels[p] == other[p] for p in labels if p in other]
+        return mean(same), len(same)
+
+    def block(kind):
+        names = [r for r in per_rater if per_rater[r]["kind"] == kind]
+        agree, n = label_agreement(names)
+        return {"n_raters": len(names), "n_questions": len(questions_by[kind]),
+                "n_question_ratings": len(pooled[kind][METHODS[0]]),
+                **{m: mean(v) for m, v in pooled[kind].items()},
+                "inter_rater_label_agreement": agree, "inter_rater_labels": n}
+
+    return {**block("human"), "per_rater": per_rater, "ai_raters": block("ai")}
 
 
 def search_metrics(questions, hits, topics, papers):
@@ -320,7 +366,7 @@ def main():
     }
     Path(args.out).write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     summary = {k: v for k, v in metrics["plans"].items() if k != "human_order_agreement"}
-    summary["human_order_agreement"] = {k: metrics["plans"]["human_order_agreement"][k] for k in ("n_raters", "n_questions", "pooled")}
+    summary["human_order_agreement"] = {k: metrics["plans"]["human_order_agreement"][k] for k in ("n_raters", "n_questions", "pooled", "ai_raters")}
     summary["search"] = metrics["search"]
     print(json.dumps(summary, indent=2))
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T04:34:44+00:00",
+  "generated": "2026-12-03T05:11:11+00:00",
   "model": "claude-opus-5-5",
   "effort": "high",
   "prompt_version": 1,
@@ -38,9 +38,34 @@
     "human_precision_at_3": {
       "n_raters": 0,
       "n_questions": 0,
-      "per_rater": {},
+      "n_question_ratings": 0,
       "tfidf": null,
-      "embedding": null
+      "embedding": null,
+      "inter_rater_label_agreement": null,
+      "inter_rater_labels": 0,
+      "per_rater": {
+        "ai-fable-5-1": {
+          "kind": "ai",
+          "n_questions": 20,
+          "tfidf": 0.6666666666666666,
+          "embedding": 0.31666666666666665
+        },
+        "ai-sonnet-5-5": {
+          "kind": "ai",
+          "n_questions": 20,
+          "tfidf": 0.7333333333333333,
+          "embedding": 0.4
+        }
+      },
+      "ai_raters": {
+        "n_raters": 2,
+        "n_questions": 20,
+        "n_question_ratings": 40,
+        "tfidf": 0.7,
+        "embedding": 0.3583333333333333,
+        "inter_rater_label_agreement": 0.9252336448598131,
+        "inter_rater_labels": 107
+      }
     }
   },
   "plans": {
@@ -124,7 +149,6 @@
       "n_raters": 0,
       "n_questions": 0,
       "n_judgments": 0,
-      "per_rater": {},
       "pooled": {
         "llm_run1": null,
         "llm_mean_over_runs": null,
@@ -133,7 +157,43 @@
         "random": null
       },
       "inter_rater_agreement": null,
-      "inter_rater_pairs": 0
+      "inter_rater_pairs": 0,
+      "per_rater": {
+        "ai-fable-5-1": {
+          "kind": "ai",
+          "n_questions": 10,
+          "llm_run1": 0.8400000000000001,
+          "llm_mean_over_runs": 0.8333333333333334,
+          "oldest_first": 0.65,
+          "similarity_first": 0.6,
+          "random": 0.49688
+        },
+        "ai-sonnet-5-5": {
+          "kind": "ai",
+          "n_questions": 10,
+          "llm_run1": 0.86,
+          "llm_mean_over_runs": 0.86,
+          "oldest_first": 0.61,
+          "similarity_first": 0.6599999999999999,
+          "random": 0.5001
+        }
+      },
+      "ai_raters": {
+        "n_raters": 2,
+        "n_questions": 10,
+        "n_judgments": 20,
+        "pooled": {
+          "llm_run1": 0.85,
+          "llm_mean_over_runs": 0.8466666666666667,
+          "oldest_first": 0.63,
+          "similarity_first": 0.63,
+          "random": 0.49849
+        },
+        "inter_rater_agreement": 0.86,
+        "inter_rater_pairs": 10
+      },
+      "human_vs_ai_agreement": null,
+      "human_vs_ai_pairs": 0
     }
   },
   "per_question": [
