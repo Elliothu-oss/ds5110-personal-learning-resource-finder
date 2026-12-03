@@ -1,0 +1,189 @@
+{
+  "question": "Which parameter-efficient fine-tuning method should I choose for my project, and how do the main families differ?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2303.15647",
+      "score": 0.32638436555862427
+    },
+    {
+      "paper_id": "2402.12354",
+      "score": 0.27976641058921814
+    },
+    {
+      "paper_id": "2106.10199",
+      "score": 0.2750805914402008
+    },
+    {
+      "paper_id": "2402.09353",
+      "score": 0.26647108793258667
+    },
+    {
+      "paper_id": "1902.00751",
+      "score": 0.25581616163253784
+    }
+  ],
+  "presented_order": [
+    "2402.09353",
+    "1902.00751",
+    "2106.10199",
+    "2303.15647",
+    "2402.12354"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2303.15647",
+      "role": "theory",
+      "reason": "This survey gives the taxonomy of PEFT families and practical recommendations, directly answering which method to choose and framing the rest of the reading.",
+      "quote": "We provide a taxonomy that covers a broad range of methods and present a detailed method comparison with a specific focus on real-life efficiency"
+    },
+    {
+      "step": 2,
+      "paper_id": "1902.00751",
+      "role": "method",
+      "reason": "Adapters are the foundational additive PEFT family, introducing the core idea of freezing the base model and adding few trainable parameters per task.",
+      "quote": "Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones."
+    },
+    {
+      "step": 3,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit represents the selective/sparse family, contrasting with adapters by tuning only existing bias terms rather than adding modules.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    },
+    {
+      "step": 4,
+      "paper_id": "2402.12354",
+      "role": "method",
+      "reason": "LoRA+ explains a key training detail of the popular low-rank reparameterization family and offers a cheap fix, useful once the LoRA idea is understood.",
+      "quote": "this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen ratio"
+    },
+    {
+      "step": 5,
+      "paper_id": "2402.09353",
+      "role": "method",
+      "reason": "DoRA extends LoRA further by analyzing its gap with full fine-tuning and evaluating across LLM and vision-language tasks, so it is best read last as an advanced variant.",
+      "quote": "DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates"
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:31:28+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Which parameter-efficient fine-tuning method should I choose for my project, and how do the main families differ?\n\nRetrieved papers (in no particular order):\n\n[2402.09353] DoRA: Weight-Decomposed Low-Rank Adaptation (2024)\nAbstract: Among the widely used parameter-efficient fine-tuning (PEFT) methods, LoRA and its variants have gained considerable popularity because of avoiding additional inference costs. However, there still often exists an accuracy gap between these methods and full fine-tuning (FT). In this work, we first introduce a novel weight decomposition analysis to investigate the inherent differences between FT and LoRA. Aiming to resemble the learning capacity of FT from the findings, we propose Weight-Decomposed Low-Rank Adaptation (DoRA). DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates to efficiently minimize the number of trainable parameters. By employing \\ours, we enhance both the learning capacity and training stability of LoRA while avoiding any additional inference overhead. \\ours~consistently outperforms LoRA on fine-tuning LLaMA, LLaVA, and VL-BART on various downstream tasks, such as commonsense reasoning, visual instruction tuning, and image/video-text understanding. Code is available at this https URL.\n\n[1902.00751] Parameter-Efficient Transfer Learning for NLP (2019)\nAbstract: Fine-tuning large pre-trained models is an effective transfer mechanism in NLP. However, in the presence of many downstream tasks, fine-tuning is parameter inefficient: an entire new model is required for every task. As an alternative, we propose transfer with adapter modules. Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones. The parameters of the original network remain fixed, yielding a high degree of parameter sharing. To demonstrate adapter's effectiveness, we transfer the recently proposed BERT Transformer model to 26 diverse text classification tasks, including the GLUE benchmark. Adapters attain near state-of-the-art performance, whilst adding only a few parameters per task. On GLUE, we attain within 0.4% of the performance of full fine-tuning, adding only 3.6% parameters per task. By contrast, fine-tuning trains 100% of the parameters per task.\n\n[2106.10199] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models (2021)\nAbstract: We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.\n\n[2303.15647] Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning (2023)\nAbstract: This paper presents a systematic overview of parameter-efficient fine-tuning methods, covering over 50 papers published between early 2019 and mid-2024. These methods aim to address the challenges of fine-tuning large language models by training only a small subset of parameters. We provide a taxonomy that covers a broad range of methods and present a detailed method comparison with a specific focus on real-life efficiency in fine-tuning multibillion-scale language models. We also conduct an extensive head-to-head experimental comparison of 15 diverse PEFT methods, evaluating their performance and efficiency on models up to 11B parameters. Our findings reveal that methods previously shown to surpass a strong LoRA baseline face difficulties in resource-constrained settings, where hyperparameter optimization is limited and the network is fine-tuned only for a few epochs. Finally, we provide a set of practical recommendations for using PEFT methods and outline potential future research directions.\n\n[2402.12354] LoRA+: Efficient Low Rank Adaptation of Large Models (2024)\nAbstract: In this paper, we show that Low Rank Adaptation (LoRA) as originally introduced in Hu et al. (2021) leads to suboptimal finetuning of models with large width (embedding dimension). This is due to the fact that adapter matrices A and B in LoRA are updated with the same learning rate. Using scaling arguments for large width networks, we demonstrate that using the same learning rate for A and B does not allow efficient feature learning. We then show that this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen ratio. We call this proposed algorithm LoRA$+$. In our extensive experiments, LoRA$+$ improves performance (1-2 $\\%$ improvements) and finetuning speed (up to $\\sim$ 2X SpeedUp), at the same computational cost as LoRA."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAYWGziXGdMmY8jfkMR",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2303.15647\",\"role\":\"theory\",\"reason\":\"This survey gives the taxonomy of PEFT families and practical recommendations, directly answering which method to choose and framing the rest of the reading.\",\"quote\":\"We provide a taxonomy that covers a broad range of methods and present a detailed method comparison with a specific focus on real-life efficiency\"},{\"step\":2,\"paper_id\":\"1902.00751\",\"role\":\"method\",\"reason\":\"Adapters are the foundational additive PEFT family, introducing the core idea of freezing the base model and adding few trainable parameters per task.\",\"quote\":\"Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones.\"},{\"step\":3,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit represents the selective/sparse family, contrasting with adapters by tuning only existing bias terms rather than adding modules.\",\"quote\":\"We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified.\"},{\"step\":4,\"paper_id\":\"2402.12354\",\"role\":\"method\",\"reason\":\"LoRA+ explains a key training detail of the popular low-rank reparameterization family and offers a cheap fix, useful once the LoRA idea is understood.\",\"quote\":\"this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen ratio\"},{\"step\":5,\"paper_id\":\"2402.09353\",\"role\":\"method\",\"reason\":\"DoRA extends LoRA further by analyzing its gap with full fine-tuning and evaluating across LLM and vision-language tasks, so it is best read last as an advanced variant.\",\"quote\":\"DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2740,
+          "output_tokens": 661,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2303.15647\",\"role\":\"theory\",\"reason\":\"This survey gives the taxonomy of PEFT families and practical recommendations, directly answering which method to choose and framing the rest of the reading.\",\"quote\":\"We provide a taxonomy that covers a broad range of methods and present a detailed method comparison with a specific focus on real-life efficiency\"},{\"step\":2,\"paper_id\":\"1902.00751\",\"role\":\"method\",\"reason\":\"Adapters are the foundational additive PEFT family, introducing the core idea of freezing the base model and adding few trainable parameters per task.\",\"quote\":\"Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones.\"},{\"step\":3,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit represents the selective/sparse family, contrasting with adapters by tuning only existing bias terms rather than adding modules.\",\"quote\":\"We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified.\"},{\"step\":4,\"paper_id\":\"2402.12354\",\"role\":\"method\",\"reason\":\"LoRA+ explains a key training detail of the popular low-rank reparameterization family and offers a cheap fix, useful once the LoRA idea is understood.\",\"quote\":\"this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen ratio\"},{\"step\":5,\"paper_id\":\"2402.09353\",\"role\":\"method\",\"reason\":\"DoRA extends LoRA further by analyzing its gap with full fine-tuning and evaluating across LLM and vision-language tasks, so it is best read last as an advanced variant.\",\"quote\":\"DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates\"}]}",
+      "errors": []
+    }
+  ]
+}

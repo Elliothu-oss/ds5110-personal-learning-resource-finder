@@ -32,24 +32,23 @@ When the demo question works, push your branch with `git push -u origin thilo/di
 
 ## Status on 2 December 2026 and how to run
 
-Everything that does not need the language model is done and tested. The model runs need an Anthropic credential, which this machine did not have, so `plans.json`, `cache.json`, `runs/` and the model-dependent numbers in `metrics.json`, `report.md` and `slides.md` are still marked pending.
+The model runs are done: 65 recorded calls (5 development questions, then 20 test questions three times each) with Claude Opus 5.5 under prompt version 1, frozen on 2026-12-02. Every answer passed validation at the first attempt. `plans.json` (25 questions), `cache.json` (offline demo), `runs/` (full requests and raw responses, including the tuning run `runs/dev-v1`) and `metrics.json` are committed, and the merge check accepts all 25 plans in the viewer and in `plot_map`. What remains is human work.
 
 | Done | Pending |
 | --- | --- |
-| `shared/questions.csv` (5 dev, 20 test, locked in commit `2a651c8`) and `question_topics.csv` | Model runs: `python part_b/run_all.py` after setting a credential |
-| `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Human reading orders: fill `human/rankings_<name>.csv` from `human/ranking_sheet.md` (you and Yanglin, independently, before looking at any plan) |
-| `plan.py` (`get_plan`), `prompt.json` (version 1, not yet frozen), `run_plans.py`, `freeze_prompt.py` | Human relevance judgments: fill `human/relevance_<name>.csv` from `human/relevance_sheet.md` |
-| `evaluate.py` → `metrics.json` (search numbers are final; plan numbers fill in after the runs) | Two or three sentences in `report.md` that interpret the plan tables |
-| `human/make_sheets.py` and the blinded sheets, `figures.py`, `render_results.py`, `check_handoff.py` | Push `thilo/direction` and open the pull request once the demo question works |
-| `test_plan.py` and `test_pipeline.py` (offline checks with stubs and synthetic runs) | |
+| `shared/questions.csv` (5 dev, 20 test, locked in commit `2a651c8`) and `question_topics.csv` | Human reading orders: fill `human/rankings_<name>.csv` from `human/ranking_sheet.md` (you and Yanglin, independently, before looking at any plan) |
+| `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Human relevance judgments: fill `human/relevance_<name>.csv` from `human/relevance_sheet.md` |
+| `plan.py` (`get_plan`), `prompt.json` (version 1, frozen 2026-12-02), `run_plans.py`, `freeze_prompt.py`, `runs/` | After the sheets: rerun `evaluate.py` and `render_results.py`, then add one sentence to `report.md` on the human comparison |
+| `plans.json`, `cache.json`, `metrics.json`, `figures/` | Team review of `report.md`, `slides.md` and the AI-use disclosure |
+| `evaluate.py`, `figures.py`, `render_results.py`, `check_handoff.py`, `test_plan.py`, `test_pipeline.py` | Open the pull request for `thilo/direction` |
 
 Set up once: `python -m venv .venv`, then `.venv\Scripts\python -m pip install -r part_b/requirements.txt` (already done on this machine). Then provide a credential in your own terminal: either `ant auth login` (Claude Console sign-in; `ant` is not installed on Windows by default, see the Anthropic CLI releases) or set `ANTHROPIC_API_KEY` for that terminal. Never paste a key into a file in this repository.
 
 ```text
-.venv\Scripts\python part_b\run_all.py        # dev run, freeze, dev again, test x3, metrics, figures, tables, merge check
-.venv\Scripts\python part_b\plan.py "I want to learn how to build an AI agent"   # served from cache afterwards
+.venv\Scripts\python part_b\plan.py "I want to learn how to build an AI agent"   # demo, served from cache.json, no credential needed
 .venv\Scripts\python part_b\evaluate.py && .venv\Scripts\python part_b\render_results.py   # rerun after the human sheets
 .venv\Scripts\python part_b\check_handoff.py  # viewer validation of plans.json plus plot_map
+.venv\Scripts\python part_b\run_all.py        # whole pipeline; recorded runs are skipped, so this only repeats the checks
 ```
 
 `run_all.py` first records a development run under `runs/dev-v1` for inspection, then freezes the prompt, reruns the development questions under `runs/dev`, and runs every test question three times under `runs/test`. To change the prompt after inspecting the development run, stop there, run `python part_b/freeze_prompt.py --unfreeze`, edit `prompt.json`, delete `runs/dev` and `runs/test`, and start again. Test outputs must not inform prompt changes.

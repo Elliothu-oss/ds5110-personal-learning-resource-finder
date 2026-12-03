@@ -1,0 +1,189 @@
+{
+  "question": "How are large language models compared on broad benchmarks and leaderboards?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2007.01282",
+      "score": 0.33139628171920776
+    },
+    {
+      "paper_id": "2212.09597",
+      "score": 0.32030773162841797
+    },
+    {
+      "paper_id": "2210.03057",
+      "score": 0.2759090065956116
+    },
+    {
+      "paper_id": "2303.15647",
+      "score": 0.25425735116004944
+    },
+    {
+      "paper_id": "2308.03688",
+      "score": 0.24520862102508545
+    }
+  ],
+  "presented_order": [
+    "2212.09597",
+    "2308.03688",
+    "2303.15647",
+    "2007.01282",
+    "2210.03057"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the student background on LLM reasoning abilities and prompting, which are the capabilities most broad benchmarks try to measure and compare.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2303.15647",
+      "role": "theory",
+      "reason": "This overview shows how a systematic head-to-head comparison of many methods across model scales is run, a useful frame before reading about benchmark design.",
+      "quote": "We also conduct an extensive head-to-head experimental comparison of 15 diverse PEFT methods, evaluating their performance and efficiency on models up to 11B parameters."
+    },
+    {
+      "step": 3,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "This paper introduces a retrieval-augmented method and shows how results are reported against standard open benchmarks, illustrating benchmark-driven model comparison.",
+      "quote": "We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2210.03057",
+      "role": "application",
+      "reason": "This paper builds a new benchmark (MGSM) and uses it to compare models across scales and languages, showing how benchmark results expose emergent abilities.",
+      "quote": "We find that the ability to solve MGSM problems via chain-of-thought prompting emerges with increasing model scale"
+    },
+    {
+      "step": 5,
+      "paper_id": "2308.03688",
+      "role": "application",
+      "reason": "This paper answers the question most directly: it is a broad multi-environment benchmark that ranks many commercial and open-source LLMs, so it is best read last as the culmination.",
+      "quote": "We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to assess LLM-as-Agent's reasoning and decision-making abilities."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:34:00+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How are large language models compared on broad benchmarks and leaderboards?\n\nRetrieved papers (in no particular order):\n\n[2212.09597] Reasoning with Language Model Prompting: A Survey (2022)\nAbstract: Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at this https URL (updated periodically).\n\n[2308.03688] AgentBench: Evaluating LLMs as Agents (2023)\nAbstract: The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environments. We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to assess LLM-as-Agent's reasoning and decision-making abilities. Our extensive test over \\num API-based and open-sourced (OSS) LLMs shows that, while top commercial LLMs present a strong ability of acting as agents in complex environments, there is a significant disparity in performance between them and many OSS competitors that are no larger than 70B. We identify the typical reasons of failures in environments and LLMs, showing that poor long-term reasoning, decision-making, and instruction following abilities are the main obstacles for developing usable LLM agents. Improving instruction following and training on high quality multi-round alignment data could improve agent performance. And different from existing assumptions, training on code present ambivalent impacts on different agent tasks. Datasets, environments, and an integrated evaluation package for AgentBench are released at this https URL.\n\n[2303.15647] Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning (2023)\nAbstract: This paper presents a systematic overview of parameter-efficient fine-tuning methods, covering over 50 papers published between early 2019 and mid-2024. These methods aim to address the challenges of fine-tuning large language models by training only a small subset of parameters. We provide a taxonomy that covers a broad range of methods and present a detailed method comparison with a specific focus on real-life efficiency in fine-tuning multibillion-scale language models. We also conduct an extensive head-to-head experimental comparison of 15 diverse PEFT methods, evaluating their performance and efficiency on models up to 11B parameters. Our findings reveal that methods previously shown to surpass a strong LoRA baseline face difficulties in resource-constrained settings, where hyperparameter optimization is limited and the network is fine-tuned only for a few epochs. Finally, we provide a set of practical recommendations for using PEFT methods and outline potential future research directions.\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2210.03057] Language Models are Multilingual Chain-of-Thought Reasoners (2022)\nAbstract: We evaluate the reasoning abilities of large language models in multilingual settings. We introduce the Multilingual Grade School Math (MGSM) benchmark, by manually translating 250 grade-school math problems from the GSM8K dataset (Cobbe et al., 2021) into ten typologically diverse languages. We find that the ability to solve MGSM problems via chain-of-thought prompting emerges with increasing model scale, and that models have strikingly strong multilingual reasoning abilities, even in underrepresented languages such as Bengali and Swahili. Finally, we show that the multilingual reasoning abilities of language models extend to other tasks such as commonsense reasoning and word-in-context semantic judgment. The MGSM benchmark is publicly available at this https URL."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAjiJ7EmHRLwW4vz8qg",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the student background on LLM reasoning abilities and prompting, which are the capabilities most broad benchmarks try to measure and compare.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2303.15647\",\"role\":\"theory\",\"reason\":\"This overview shows how a systematic head-to-head comparison of many methods across model scales is run, a useful frame before reading about benchmark design.\",\"quote\":\"We also conduct an extensive head-to-head experimental comparison of 15 diverse PEFT methods, evaluating their performance and efficiency on models up to 11B parameters.\"},{\"step\":3,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"This paper introduces a retrieval-augmented method and shows how results are reported against standard open benchmarks, illustrating benchmark-driven model comparison.\",\"quote\":\"We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks.\"},{\"step\":4,\"paper_id\":\"2210.03057\",\"role\":\"application\",\"reason\":\"This paper builds a new benchmark (MGSM) and uses it to compare models across scales and languages, showing how benchmark results expose emergent abilities.\",\"quote\":\"We find that the ability to solve MGSM problems via chain-of-thought prompting emerges with increasing model scale\"},{\"step\":5,\"paper_id\":\"2308.03688\",\"role\":\"application\",\"reason\":\"This paper answers the question most directly: it is a broad multi-environment benchmark that ranks many commercial and open-source LLMs, so it is best read last as the culmination.\",\"quote\":\"We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to assess LLM-as-Agent's reasoning and decision-making abilities.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2503,
+          "output_tokens": 645,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the student background on LLM reasoning abilities and prompting, which are the capabilities most broad benchmarks try to measure and compare.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2303.15647\",\"role\":\"theory\",\"reason\":\"This overview shows how a systematic head-to-head comparison of many methods across model scales is run, a useful frame before reading about benchmark design.\",\"quote\":\"We also conduct an extensive head-to-head experimental comparison of 15 diverse PEFT methods, evaluating their performance and efficiency on models up to 11B parameters.\"},{\"step\":3,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"This paper introduces a retrieval-augmented method and shows how results are reported against standard open benchmarks, illustrating benchmark-driven model comparison.\",\"quote\":\"We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks.\"},{\"step\":4,\"paper_id\":\"2210.03057\",\"role\":\"application\",\"reason\":\"This paper builds a new benchmark (MGSM) and uses it to compare models across scales and languages, showing how benchmark results expose emergent abilities.\",\"quote\":\"We find that the ability to solve MGSM problems via chain-of-thought prompting emerges with increasing model scale\"},{\"step\":5,\"paper_id\":\"2308.03688\",\"role\":\"application\",\"reason\":\"This paper answers the question most directly: it is a broad multi-environment benchmark that ranks many commercial and open-source LLMs, so it is best read last as the culmination.\",\"quote\":\"We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to assess LLM-as-Agent's reasoning and decision-making abilities.\"}]}",
+      "errors": []
+    }
+  ]
+}

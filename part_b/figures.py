@@ -85,20 +85,22 @@ def agreement_figure(metrics):
     rows += [(f"LLM run vs LLM run ({rep['n_questions']} questions, 3 runs)", rep["pairwise_order_agreement"]),
              ("LLM plan vs oldest-first", base["agreement_with_oldest_first"]),
              ("LLM plan vs similarity-first", base["agreement_with_similarity_first"])]
-    fig, ax = plt.subplots(figsize=(7.2, 0.5 * len(rows) + 1.4), dpi=160)
+    fig, ax = plt.subplots(figsize=(7.8, 0.5 * len(rows) + 1.5), dpi=160)
     ys = list(range(len(rows)))[::-1]
     ax.barh(ys, [v for _, v in rows], height=0.5, color=BAR, linewidth=0)
     for y, (_, v) in zip(ys, rows):
         ax.text(v + 0.01, y, pct(v), va="center", fontsize=9, color=INK)
     ax.axvline(0.5, color=MUTED, linewidth=1)
-    ax.text(0.5, len(rows) - 0.35, "chance (50%)", fontsize=8, color=MUTED, ha="center")
+    ax.set_ylim(-0.6, len(rows) - 0.05)
+    ax.text(0.5, len(rows) - 0.35, "chance (50%)", fontsize=8, color=MUTED, ha="center", va="center",
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
     ax.set_yticks(ys, [label for label, _ in rows])
     ax.set_xlim(0, 1.08)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
     ax.grid(axis="x", color=GRID, linewidth=1)
     style(ax)
-    ax.set_title("Pairwise order agreement: share of the ten paper pairs placed in the same order", loc="left",
-                 fontsize=10, color=INK)
+    ax.set_title("Pairwise order agreement" + '\n' + "share of the ten paper pairs placed the same way",
+                 loc="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(FIG / "order_agreement.png")
     plt.close(fig)

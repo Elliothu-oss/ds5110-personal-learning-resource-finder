@@ -1,0 +1,194 @@
+{
+  "question": "How do adapters and prefix tuning compare with full fine-tuning?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2110.07602",
+      "score": 0.40574967861175537
+    },
+    {
+      "paper_id": "2104.08691",
+      "score": 0.3378469944000244
+    },
+    {
+      "paper_id": "2106.10199",
+      "score": 0.3297467529773712
+    },
+    {
+      "paper_id": "2101.00190",
+      "score": 0.3048621416091919
+    },
+    {
+      "paper_id": "2402.09353",
+      "score": 0.26569420099258423
+    }
+  ],
+  "presented_order": [
+    "2101.00190",
+    "2106.10199",
+    "2402.09353",
+    "2110.07602",
+    "2104.08691"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Start here because it explains why full fine-tuning is costly and introduces prefix-tuning, one of the two techniques named in your question, with direct comparisons to fine-tuning.",
+      "quote": "it modifies all the language model parameters and therefore necessitates storing a full copy for each task"
+    },
+    {
+      "step": 2,
+      "paper_id": "2104.08691",
+      "role": "method",
+      "reason": "This paper simplifies prefix-tuning into soft prompt tuning and shows how its gap with full model tuning narrows as models grow, which builds directly on the first paper.",
+      "quote": "through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale"
+    },
+    {
+      "step": 3,
+      "paper_id": "2110.07602",
+      "role": "application",
+      "reason": "Read this next because it adapts deep prefix-style prompt tuning to NLU and tests whether it can match fine-tuning across model scales and tasks, extending the first two papers' comparisons.",
+      "quote": "It matches the performance of finetuning while having only 0.1%-3% tuned parameters."
+    },
+    {
+      "step": 4,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit offers a contrasting parameter-efficient approach that updates only bias terms, and it also suggests why fine-tuning only a small subset of parameters can work at all.",
+      "quote": "applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model"
+    },
+    {
+      "step": 5,
+      "paper_id": "2402.09353",
+      "role": "method",
+      "reason": "Finish with this recent work, which analyzes how low-rank adapter-style updates differ from full fine-tuning and proposes DoRA to close the remaining accuracy gap.",
+      "quote": "we first introduce a novel weight decomposition analysis to investigate the inherent differences between FT and LoRA"
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:30:25+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How do adapters and prefix tuning compare with full fine-tuning?\n\nRetrieved papers (in no particular order):\n\n[2101.00190] Prefix-Tuning: Optimizing Continuous Prompts for Generation (2021)\nAbstract: Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.\n\n[2106.10199] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models (2021)\nAbstract: We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.\n\n[2402.09353] DoRA: Weight-Decomposed Low-Rank Adaptation (2024)\nAbstract: Among the widely used parameter-efficient fine-tuning (PEFT) methods, LoRA and its variants have gained considerable popularity because of avoiding additional inference costs. However, there still often exists an accuracy gap between these methods and full fine-tuning (FT). In this work, we first introduce a novel weight decomposition analysis to investigate the inherent differences between FT and LoRA. Aiming to resemble the learning capacity of FT from the findings, we propose Weight-Decomposed Low-Rank Adaptation (DoRA). DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates to efficiently minimize the number of trainable parameters. By employing \\ours, we enhance both the learning capacity and training stability of LoRA while avoiding any additional inference overhead. \\ours~consistently outperforms LoRA on fine-tuning LLaMA, LLaVA, and VL-BART on various downstream tasks, such as commonsense reasoning, visual instruction tuning, and image/video-text understanding. Code is available at this https URL.\n\n[2110.07602] P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks (2021)\nAbstract: Prompt tuning, which only tunes continuous prompts with a frozen language model, substantially reduces per-task storage and memory usage at training. However, in the context of NLU, prior work reveals that prompt tuning does not perform well for normal-sized pretrained models. We also find that existing methods of prompt tuning cannot handle hard sequence labeling tasks, indicating a lack of universality. We present a novel empirical finding that properly optimized prompt tuning can be universally effective across a wide range of model scales and NLU tasks. It matches the performance of finetuning while having only 0.1%-3% tuned parameters. Our method P-Tuning v2 is an implementation of Deep Prompt Tuning \\cite{li2021prefix,qin2021learning} optimized and adapted for NLU. Given the universality and simplicity of P-Tuning v2, we believe it can serve as an alternative to finetuning and a strong baseline for future this http URL code and data are released at this https URL.\n\n[2104.08691] The Power of Scale for Parameter-Efficient Prompt Tuning (2021)\nAbstract: In this work, we explore \"prompt tuning\", a simple yet effective mechanism for learning \"soft prompts\" to condition frozen language models to perform specific downstream tasks. Unlike the discrete text prompts used by GPT-3, soft prompts are learned through backpropagation and can be tuned to incorporate signal from any number of labeled examples. Our end-to-end learned approach outperforms GPT-3's \"few-shot\" learning by a large margin. More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method \"closes the gap\" and matches the strong performance of model tuning (where all model weights are tuned). This finding is especially relevant in that large models are costly to share and serve, and the ability to reuse one frozen model for multiple downstream tasks can ease this burden. Our method can be seen as a simplification of the recently proposed \"prefix tuning\" of Li and Liang (2021), and we provide a comparison to this and other similar approaches. Finally, we show that conditioning a frozen model with soft prompts confers benefits in robustness to domain transfer, as compared to full model tuning."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheATuHDF8Y6izM7LNMeG",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Start here because it explains why full fine-tuning is costly and introduces prefix-tuning, one of the two techniques named in your question, with direct comparisons to fine-tuning.\",\"quote\":\"it modifies all the language model parameters and therefore necessitates storing a full copy for each task\"},{\"step\":2,\"paper_id\":\"2104.08691\",\"role\":\"method\",\"reason\":\"This paper simplifies prefix-tuning into soft prompt tuning and shows how its gap with full model tuning narrows as models grow, which builds directly on the first paper.\",\"quote\":\"through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale\"},{\"step\":3,\"paper_id\":\"2110.07602\",\"role\":\"application\",\"reason\":\"Read this next because it adapts deep prefix-style prompt tuning to NLU and tests whether it can match fine-tuning across model scales and tasks, extending the first two papers' comparisons.\",\"quote\":\"It matches the performance of finetuning while having only 0.1%-3% tuned parameters.\"},{\"step\":4,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit offers a contrasting parameter-efficient approach that updates only bias terms, and it also suggests why fine-tuning only a small subset of parameters can work at all.\",\"quote\":\"applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model\"},{\"step\":5,\"paper_id\":\"2402.09353\",\"role\":\"method\",\"reason\":\"Finish with this recent work, which analyzes how low-rank adapter-style updates differ from full fine-tuning and proposes DoRA to close the remaining accuracy gap.\",\"quote\":\"we first introduce a novel weight decomposition analysis to investigate the inherent differences between FT and LoRA\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2835,
+          "output_tokens": 1344,
+          "output_tokens_details": {
+            "thinking_tokens": 711
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Start here because it explains why full fine-tuning is costly and introduces prefix-tuning, one of the two techniques named in your question, with direct comparisons to fine-tuning.\",\"quote\":\"it modifies all the language model parameters and therefore necessitates storing a full copy for each task\"},{\"step\":2,\"paper_id\":\"2104.08691\",\"role\":\"method\",\"reason\":\"This paper simplifies prefix-tuning into soft prompt tuning and shows how its gap with full model tuning narrows as models grow, which builds directly on the first paper.\",\"quote\":\"through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale\"},{\"step\":3,\"paper_id\":\"2110.07602\",\"role\":\"application\",\"reason\":\"Read this next because it adapts deep prefix-style prompt tuning to NLU and tests whether it can match fine-tuning across model scales and tasks, extending the first two papers' comparisons.\",\"quote\":\"It matches the performance of finetuning while having only 0.1%-3% tuned parameters.\"},{\"step\":4,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit offers a contrasting parameter-efficient approach that updates only bias terms, and it also suggests why fine-tuning only a small subset of parameters can work at all.\",\"quote\":\"applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model\"},{\"step\":5,\"paper_id\":\"2402.09353\",\"role\":\"method\",\"reason\":\"Finish with this recent work, which analyzes how low-rank adapter-style updates differ from full fine-tuning and proposes DoRA to close the remaining accuracy gap.\",\"quote\":\"we first introduce a novel weight decomposition analysis to investigate the inherent differences between FT and LoRA\"}]}",
+      "errors": []
+    }
+  ]
+}

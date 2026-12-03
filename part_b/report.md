@@ -37,18 +37,38 @@ Validation checks every answer against the frozen corpus: steps numbered 1 to 5,
 ## Results
 
 <!-- table:faithfulness -->
-Pending: no model runs yet. Run `python part_b/run_all.py`.
+| Check | All runs | Test runs |
+| --- | ---: | ---: |
+| Runs recorded | 65 | 60 |
+| Valid at the first attempt | 100.0% | 100.0% |
+| Valid after one retry | 100.0% | 100.0% |
+| Oldest-first fallbacks | 0 | 0 |
+| Paper ID sets correct at the first attempt | 100.0% | 100.0% |
+| Quotes found verbatim at the first attempt | 100.0% (325 quotes) | 100.0% (300 quotes) |
+| Quote length within 8 to 25 words | 92.3% | 91.7% |
+| Reason is one sentence | 99.7% | 99.7% |
+
+Roles over all steps: application 57, method 198, theory 70. Role of the first step: application 1, method 5, theory 59.
 <!-- /table:faithfulness -->
 
 <!-- table:repeatability -->
-Pending: no test runs yet.
+| Comparison | Pairwise order agreement | Identical orders |
+| --- | ---: | ---: |
+| LLM run vs LLM run (20 questions, 3 runs each) | 96.3% | 75.0% |
+| LLM plan vs oldest-first | 61.5% | 5.0% |
+| LLM plan vs similarity-first | 62.7% | 0.0% |
+| Oldest-first vs similarity-first | 51.5% | |
+
+Across the three runs the first paper stays the same for 90% of the questions and a paper keeps its role for 82% of the paper-question pairs.
 <!-- /table:repeatability -->
 
 <!-- table:human_order -->
 Pending: no human reading orders yet. Fill `part_b/human/rankings_<name>.csv` from `part_b/human/ranking_sheet.md`, then rerun `python part_b/evaluate.py`. Human-rated questions so far: 0.
 <!-- /table:human_order -->
 
-<!-- After python part_b/run_all.py and the human sheets: add two or three sentences here that read the tables, for example whether the plan beats oldest-first against the human orders and how often the model kept the same order across runs. -->
+Faithfulness is not the weak point. All 65 recorded answers passed validation at the first attempt, so the retry and the fallback were never used, and all 325 quotes were found verbatim in the right abstract. The soft misses are small: 8% of the quotes run past 25 words (the longest is 29) and one reason has two sentences. The frozen prompt is also stable. Three runs of the same test question agree on 96% of the paper pairs, 15 of the 20 questions received the identical order three times, and the first paper changed for only two questions. The order is not a copy of either rule: the plan agrees with oldest-first on 62% of pairs and with similarity-first on 63%, only 3 of the 60 test runs reproduce the oldest-first order exactly, and none reproduces the search ranking. The model usually opens with a theory paper (59 of 65 runs), which is what the prompt asks for and also explains the moderate overlap with chronology, since surveys and foundational papers tend to be older. Whether the model’s order is closer to a reader’s judgment than the two rules is the question the human comparison answers once the rating sheets are filled.
+
+<!-- After the human sheets: add one sentence on whether the plan beats oldest-first and similarity-first against the human orders, with the number of rated questions and raters. -->
 
 ![Search precision for the two methods](figures/search_precision.png)
 

@@ -1,0 +1,194 @@
+{
+  "question": "What does it take to build an agent that can browse websites and complete tasks on them?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2308.08155",
+      "score": 0.38982725143432617
+    },
+    {
+      "paper_id": "2302.04761",
+      "score": 0.38745564222335815
+    },
+    {
+      "paper_id": "2306.06070",
+      "score": 0.33129146695137024
+    },
+    {
+      "paper_id": "2305.15334",
+      "score": 0.25623446702957153
+    },
+    {
+      "paper_id": "2402.14034",
+      "score": 0.2277648150920868
+    }
+  ],
+  "presented_order": [
+    "2302.04761",
+    "2305.15334",
+    "2308.08155",
+    "2402.14034",
+    "2306.06070"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2306.06070",
+      "role": "theory",
+      "reason": "This paper addresses web agents most directly: it lays out what a generalist web agent needs and the practical challenges, such as oversized HTML, so it frames the rest of the reading.",
+      "quote": "Mind2Web provides three necessary ingredients for building generalist web agents: 1) diverse domains, websites, and tasks, 2) use of real-world websites"
+    },
+    {
+      "step": 2,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "A web agent must decide when and how to call external actions, and Toolformer introduces this core idea of language models learning to use tools.",
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass"
+    },
+    {
+      "step": 3,
+      "paper_id": "2305.15334",
+      "role": "method",
+      "reason": "Building on Toolformer, Gorilla tackles a reliability problem that also matters for browsing agents: producing accurate, non-hallucinated action calls.",
+      "quote": "largely due to their inability to generate accurate input arguments and their tendency to hallucinate the wrong usage of an API call"
+    },
+    {
+      "step": 4,
+      "paper_id": "2308.08155",
+      "role": "method",
+      "reason": "With tool use understood, AutoGen shows how to assemble LLMs, tools and human input into conversable agents that carry out multi-step tasks.",
+      "quote": "AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools."
+    },
+    {
+      "step": 5,
+      "paper_id": "2402.14034",
+      "role": "application",
+      "reason": "AgentScope comes last because it covers the engineering needed to deploy such agents robustly, including fault tolerance and distributed operation.",
+      "quote": "Towards robust and flexible multi-agent application, AgentScope provides both built-in and customizable fault tolerance mechanisms."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:27:35+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: What does it take to build an agent that can browse websites and complete tasks on them?\n\nRetrieved papers (in no particular order):\n\n[2302.04761] Toolformer: Language Models Can Teach Themselves to Use Tools (2023)\nAbstract: Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar. Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.\n\n[2305.15334] Gorilla: Large Language Model Connected with Massive APIs (2023)\nAbstract: Large Language Models (LLMs) have seen an impressive wave of advances recently, with models now excelling in a variety of tasks, such as mathematical reasoning and program synthesis. However, their potential to effectively use tools via API calls remains unfulfilled. This is a challenging task even for today's state-of-the-art LLMs such as GPT-4, largely due to their inability to generate accurate input arguments and their tendency to hallucinate the wrong usage of an API call. We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls. When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes. It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly. To evaluate the model's ability, we introduce APIBench, a comprehensive dataset consisting of HuggingFace, TorchHub, and TensorHub APIs. The successful integration of the retrieval system with Gorilla demonstrates the potential for LLMs to use tools more accurately, keep up with frequently updated documentation, and consequently increase the reliability and applicability of their outputs. Gorilla's code, model, data, and demo are available at this https URL\n\n[2308.08155] AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (2023)\nAbstract: AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks. AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools. Using AutoGen, developers can also flexibly define agent interaction behaviors. Both natural language and computer code can be used to program flexible conversation patterns for different applications. AutoGen serves as a generic infrastructure to build diverse applications of various complexities and LLM capacities. Empirical studies demonstrate the effectiveness of the framework in many example applications, with domains ranging from mathematics, coding, question answering, operations research, online decision-making, entertainment, etc.\n\n[2402.14034] AgentScope: A Flexible yet Robust Multi-Agent Platform (2024)\nAbstract: With the rapid advancement of Large Language Models (LLMs), significant progress has been made in multi-agent applications. However, the complexities in coordinating agents' cooperation and LLMs' erratic performance pose notable challenges in developing robust and efficient multi-agent applications. To tackle these challenges, we propose AgentScope, a developer-centric multi-agent platform with message exchange as its core communication mechanism. The abundant syntactic tools, built-in agents and service functions, user-friendly interfaces for application demonstration and utility monitor, zero-code programming workstation, and automatic prompt tuning mechanism significantly lower the barriers to both development and deployment. Towards robust and flexible multi-agent application, AgentScope provides both built-in and customizable fault tolerance mechanisms. At the same time, it is also armed with system-level support for managing and utilizing multi-modal data, tools, and external knowledge. Additionally, we design an actor-based distribution framework, enabling easy conversion between local and distributed deployments and automatic parallel optimization without extra effort. With these features, AgentScope empowers developers to build applications that fully realize the potential of intelligent agents. We have released AgentScope at this https URL, and hope AgentScope invites wider participation and innovation in this fast-moving field.\n\n[2306.06070] Mind2Web: Towards a Generalist Agent for the Web (2023)\nAbstract: We introduce Mind2Web, the first dataset for developing and evaluating generalist agents for the web that can follow language instructions to complete complex tasks on any website. Existing datasets for web agents either use simulated websites or only cover a limited set of websites and tasks, thus not suitable for generalist web agents. With over 2,000 open-ended tasks collected from 137 websites spanning 31 domains and crowdsourced action sequences for the tasks, Mind2Web provides three necessary ingredients for building generalist web agents: 1) diverse domains, websites, and tasks, 2) use of real-world websites instead of simulated and simplified ones, and 3) a broad spectrum of user interaction patterns. Based on Mind2Web, we conduct an initial exploration of using large language models (LLMs) for building generalist web agents. While the raw HTML of real-world websites are often too large to be fed to LLMs, we show that first filtering it with a small LM significantly improves the effectiveness and efficiency of LLMs. Our solution demonstrates a decent level of performance, even on websites or entire domains the model has never seen before, but there is still a substantial room to improve towards truly generalizable agents. We open-source our dataset, model implementation, and trained models (this https URL) to facilitate further research on building a generalist agent for the web."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAFMYv7B36YDxqrpFXg",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2306.06070\",\"role\":\"theory\",\"reason\":\"This paper addresses web agents most directly: it lays out what a generalist web agent needs and the practical challenges, such as oversized HTML, so it frames the rest of the reading.\",\"quote\":\"Mind2Web provides three necessary ingredients for building generalist web agents: 1) diverse domains, websites, and tasks, 2) use of real-world websites\"},{\"step\":2,\"paper_id\":\"2302.04761\",\"role\":\"method\",\"reason\":\"A web agent must decide when and how to call external actions, and Toolformer introduces this core idea of language models learning to use tools.\",\"quote\":\"We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass\"},{\"step\":3,\"paper_id\":\"2305.15334\",\"role\":\"method\",\"reason\":\"Building on Toolformer, Gorilla tackles a reliability problem that also matters for browsing agents: producing accurate, non-hallucinated action calls.\",\"quote\":\"largely due to their inability to generate accurate input arguments and their tendency to hallucinate the wrong usage of an API call\"},{\"step\":4,\"paper_id\":\"2308.08155\",\"role\":\"method\",\"reason\":\"With tool use understood, AutoGen shows how to assemble LLMs, tools and human input into conversable agents that carry out multi-step tasks.\",\"quote\":\"AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools.\"},{\"step\":5,\"paper_id\":\"2402.14034\",\"role\":\"application\",\"reason\":\"AgentScope comes last because it covers the engineering needed to deploy such agents robustly, including fault tolerance and distributed operation.\",\"quote\":\"Towards robust and flexible multi-agent application, AgentScope provides both built-in and customizable fault tolerance mechanisms.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 3065,
+          "output_tokens": 1219,
+          "output_tokens_details": {
+            "thinking_tokens": 585
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2306.06070\",\"role\":\"theory\",\"reason\":\"This paper addresses web agents most directly: it lays out what a generalist web agent needs and the practical challenges, such as oversized HTML, so it frames the rest of the reading.\",\"quote\":\"Mind2Web provides three necessary ingredients for building generalist web agents: 1) diverse domains, websites, and tasks, 2) use of real-world websites\"},{\"step\":2,\"paper_id\":\"2302.04761\",\"role\":\"method\",\"reason\":\"A web agent must decide when and how to call external actions, and Toolformer introduces this core idea of language models learning to use tools.\",\"quote\":\"We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass\"},{\"step\":3,\"paper_id\":\"2305.15334\",\"role\":\"method\",\"reason\":\"Building on Toolformer, Gorilla tackles a reliability problem that also matters for browsing agents: producing accurate, non-hallucinated action calls.\",\"quote\":\"largely due to their inability to generate accurate input arguments and their tendency to hallucinate the wrong usage of an API call\"},{\"step\":4,\"paper_id\":\"2308.08155\",\"role\":\"method\",\"reason\":\"With tool use understood, AutoGen shows how to assemble LLMs, tools and human input into conversable agents that carry out multi-step tasks.\",\"quote\":\"AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools.\"},{\"step\":5,\"paper_id\":\"2402.14034\",\"role\":\"application\",\"reason\":\"AgentScope comes last because it covers the engineering needed to deploy such agents robustly, including fault tolerance and distributed operation.\",\"quote\":\"Towards robust and flexible multi-agent application, AgentScope provides both built-in and customizable fault tolerance mechanisms.\"}]}",
+      "errors": []
+    }
+  ]
+}

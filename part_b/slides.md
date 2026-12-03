@@ -24,7 +24,18 @@ Topic precision uses the 20 test questions and the frozen topic label of each pa
 - Every answer is checked against the frozen corpus: five steps, each ID once, quote found character for character. One retry, then an explicitly labeled oldest-first fallback.
 
 <!-- table:demo_plan -->
-Pending: the demo question has not been run yet.
+Model claude-opus-5-5, prompt version 1, run 2026-12-03.
+
+1. **Reasoning with Language Model Prompting: A Survey** (2022, theory). This survey on reasoning with language model prompting gives the foundational background on how LLMs reason, which is the core 'brain' of any AI agent.  
+   “This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.”
+2. **Toolformer: Language Models Can Teach Themselves to Use Tools** (2023, method). Once reasoning is understood, Toolformer shows how a language model learns to call external tools, a key capability that turns an LLM into an agent.  
+   “We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass”
+3. **AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation** (2023, method). AutoGen directly answers the question by providing a practical framework for building agents that combine LLMs, tools and human input, building on the reasoning and tool-use ideas.  
+   “AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.”
+4. **WebArena: A Realistic Web Environment for Building Autonomous Agents** (2023, application). WebArena provides a realistic environment to test agents you build on long-horizon web tasks, showing how far current agents fall short.  
+   “We experiment with several baseline agents, integrating recent techniques such as reasoning before acting.”
+5. **GAIA: a benchmark for General AI Assistants** (2023, application). GAIA closes the path with a general benchmark for evaluating assistant agents across reasoning, browsing and tool use, helping you measure your agent's robustness.  
+   “GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.”
 <!-- /table:demo_plan -->
 
 **Speaker note.** Read the demo plan aloud: the order and the quotes come from the saved run, not from a live call. The prompt was tuned on the five development questions only and frozen before the twenty test questions ran. Every call, including failed attempts, is saved with the model, prompt hash and date.
@@ -38,7 +49,14 @@ Pending: the demo question has not been run yet.
 - Order quality: pairwise agreement with the authors’ own reading orders on ten held-out questions, against oldest-first, similarity-first and random.
 
 <!-- table:repeatability -->
-Pending: no test runs yet.
+| Comparison | Pairwise order agreement | Identical orders |
+| --- | ---: | ---: |
+| LLM run vs LLM run (20 questions, 3 runs each) | 96.3% | 75.0% |
+| LLM plan vs oldest-first | 61.5% | 5.0% |
+| LLM plan vs similarity-first | 62.7% | 0.0% |
+| Oldest-first vs similarity-first | 51.5% | |
+
+Across the three runs the first paper stays the same for 90% of the questions and a paper keeps its role for 82% of the paper-question pairs.
 <!-- /table:repeatability -->
 
 <!-- table:human_order -->
@@ -47,7 +65,7 @@ Pending: no human reading orders yet. Fill `part_b/human/rankings_<name>.csv` fr
 
 ![Pairwise order agreement](figures/order_agreement.png)
 
-**Speaker note.** Pairwise agreement is the share of the ten paper pairs that two orders place the same way; an unrelated order scores 50%. State the number of human-rated questions and raters next to every human number. If the human sheets are incomplete, say so and show the repeatability and baseline rows only.
+**Speaker note.** Pairwise agreement is the share of the ten paper pairs that two orders place the same way; an unrelated order scores 50%. State the number of human-rated questions and raters next to every human number. If the human sheets are incomplete, say so and show the repeatability and baseline rows only. Numbers to say: 65 recorded calls, all valid at the first attempt, no retry or fallback; three runs agree on 96% of pairs and give the identical order for 15 of 20 questions; the plan agrees with oldest-first on 62% of pairs and with similarity-first on 63%, so it is not a copy of either rule.
 
 ---
 

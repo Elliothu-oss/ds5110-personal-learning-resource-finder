@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-03T04:04:34+00:00",
+  "generated": "2026-12-03T04:34:44+00:00",
   "model": "claude-opus-5-5",
   "effort": "high",
   "prompt_version": 1,
-  "prompt_frozen_on": null,
+  "prompt_frozen_on": "2026-12-02",
   "questions": {
     "dev": 5,
     "test": 20
@@ -45,58 +45,80 @@
   },
   "plans": {
     "runs_per_split": {
-      "dev": 0,
-      "test": 0
+      "dev": 5,
+      "test": 60
     },
     "faithfulness_all_runs": {
-      "n_runs": 0,
-      "first_attempt_valid_rate": null,
-      "final_valid_rate": null,
+      "n_runs": 65,
+      "first_attempt_valid_rate": 1.0,
+      "final_valid_rate": 1.0,
       "fallbacks": 0,
       "retries": 0,
       "first_attempt_error_kinds": {},
-      "first_attempt_id_set_correct_rate": null,
-      "first_attempt_quote_exact_rate": null,
-      "first_attempt_quotes_checked": 0,
-      "quote_words_mean": null,
-      "quote_words_range": null,
-      "quote_within_8_to_25_words_rate": null,
-      "reason_one_sentence_rate": null,
-      "role_counts": {},
-      "first_step_role_counts": {}
+      "first_attempt_id_set_correct_rate": 1.0,
+      "first_attempt_quote_exact_rate": 1.0,
+      "first_attempt_quotes_checked": 325,
+      "quote_words_mean": 19.695384615384615,
+      "quote_words_range": [
+        12,
+        29
+      ],
+      "quote_within_8_to_25_words_rate": 0.9230769230769231,
+      "reason_one_sentence_rate": 0.9969230769230769,
+      "role_counts": {
+        "theory": 70,
+        "method": 198,
+        "application": 57
+      },
+      "first_step_role_counts": {
+        "theory": 59,
+        "method": 5,
+        "application": 1
+      }
     },
     "faithfulness_test_runs": {
-      "n_runs": 0,
-      "first_attempt_valid_rate": null,
-      "final_valid_rate": null,
+      "n_runs": 60,
+      "first_attempt_valid_rate": 1.0,
+      "final_valid_rate": 1.0,
       "fallbacks": 0,
       "retries": 0,
       "first_attempt_error_kinds": {},
-      "first_attempt_id_set_correct_rate": null,
-      "first_attempt_quote_exact_rate": null,
-      "first_attempt_quotes_checked": 0,
-      "quote_words_mean": null,
-      "quote_words_range": null,
-      "quote_within_8_to_25_words_rate": null,
-      "reason_one_sentence_rate": null,
-      "role_counts": {},
-      "first_step_role_counts": {}
+      "first_attempt_id_set_correct_rate": 1.0,
+      "first_attempt_quote_exact_rate": 1.0,
+      "first_attempt_quotes_checked": 300,
+      "quote_words_mean": 19.793333333333333,
+      "quote_words_range": [
+        12,
+        29
+      ],
+      "quote_within_8_to_25_words_rate": 0.9166666666666666,
+      "reason_one_sentence_rate": 0.9966666666666667,
+      "role_counts": {
+        "theory": 65,
+        "method": 184,
+        "application": 51
+      },
+      "first_step_role_counts": {
+        "theory": 54,
+        "method": 5,
+        "application": 1
+      }
     },
     "repeatability_test": {
-      "n_questions": 0,
-      "runs_per_question": 0,
-      "pairwise_order_agreement": null,
-      "identical_order_rate": null,
-      "same_first_paper_rate": null,
-      "same_role_rate": null
+      "n_questions": 20,
+      "runs_per_question": 3,
+      "pairwise_order_agreement": 0.9633333333333333,
+      "identical_order_rate": 0.75,
+      "same_first_paper_rate": 0.9,
+      "same_role_rate": 0.82
     },
     "baseline_coincidence_test": {
-      "n_runs": 0,
-      "agreement_with_oldest_first": null,
-      "agreement_with_similarity_first": null,
-      "identical_to_oldest_first_rate": null,
-      "identical_to_similarity_first_rate": null,
-      "oldest_first_vs_similarity_first": null
+      "n_runs": 60,
+      "agreement_with_oldest_first": 0.615,
+      "agreement_with_similarity_first": 0.6266666666666667,
+      "identical_to_oldest_first_rate": 0.05,
+      "identical_to_similarity_first_rate": 0.0,
+      "oldest_first_vs_similarity_first": 0.515
     },
     "human_order_agreement": {
       "n_raters": 0,
@@ -114,5 +136,1266 @@
       "inter_rater_pairs": 0
     }
   },
-  "per_question": []
+  "per_question": [
+    {
+      "q_id": "q01",
+      "split": "dev",
+      "topic": "AI agents and tool use",
+      "retrieved_topics": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2212.09597",
+          "2302.04761",
+          "2308.08155",
+          "2307.13854",
+          "2311.12983"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "application",
+        "application"
+      ],
+      "fallback": {
+        "r1": false
+      },
+      "attempts": {
+        "r1": 1
+      },
+      "agreement_with_oldest_first_r1": 0.9,
+      "agreement_with_similarity_first_r1": 0.5
+    },
+    {
+      "q_id": "q02",
+      "split": "dev",
+      "topic": "Retrieval-augmented generation",
+      "retrieved_topics": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2109.07958",
+          "2007.01282",
+          "2305.06983",
+          "2309.11495",
+          "2311.12983"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false
+      },
+      "attempts": {
+        "r1": 1
+      },
+      "agreement_with_oldest_first_r1": 0.9,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q03",
+      "split": "dev",
+      "topic": "Efficient fine-tuning",
+      "retrieved_topics": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "1902.00751",
+          "2101.00190",
+          "2112.04426",
+          "2302.04761",
+          "2308.08155"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false
+      },
+      "attempts": {
+        "r1": 1
+      },
+      "agreement_with_oldest_first_r1": 1.0,
+      "agreement_with_similarity_first_r1": 0.5
+    },
+    {
+      "q_id": "q04",
+      "split": "dev",
+      "topic": "Reasoning and prompting",
+      "retrieved_topics": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2201.11903",
+          "2309.11495",
+          "2305.14257",
+          "2302.04761",
+          "2106.10199"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false
+      },
+      "attempts": {
+        "r1": 1
+      },
+      "agreement_with_oldest_first_r1": 0.3,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q05",
+      "split": "dev",
+      "topic": "Evaluation and safety",
+      "retrieved_topics": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2005.00614",
+          "2010.00133",
+          "2110.08193",
+          "2109.07958",
+          "2309.11495"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "application",
+        "application",
+        "method"
+      ],
+      "fallback": {
+        "r1": false
+      },
+      "attempts": {
+        "r1": 1
+      },
+      "agreement_with_oldest_first_r1": 0.9,
+      "agreement_with_similarity_first_r1": 0.5
+    },
+    {
+      "q_id": "q06",
+      "split": "test",
+      "topic": "AI agents and tool use",
+      "retrieved_topics": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2212.09597",
+          "2201.11903",
+          "2302.04761",
+          "2301.12652",
+          "2308.08155"
+        ],
+        "r2": [
+          "2212.09597",
+          "2201.11903",
+          "2302.04761",
+          "2301.12652",
+          "2308.08155"
+        ],
+        "r3": [
+          "2212.09597",
+          "2201.11903",
+          "2302.04761",
+          "2301.12652",
+          "2308.08155"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.8,
+      "agreement_with_similarity_first_r1": 0.4
+    },
+    {
+      "q_id": "q07",
+      "split": "test",
+      "topic": "AI agents and tool use",
+      "retrieved_topics": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2302.04761",
+          "2305.15334",
+          "2308.08155",
+          "2402.14034",
+          "2306.06070"
+        ],
+        "r2": [
+          "2306.06070",
+          "2302.04761",
+          "2305.15334",
+          "2308.08155",
+          "2402.14034"
+        ],
+        "r3": [
+          "2306.06070",
+          "2302.04761",
+          "2305.15334",
+          "2308.08155",
+          "2402.14034"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.8,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q08",
+      "split": "test",
+      "topic": "AI agents and tool use",
+      "retrieved_topics": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2201.11903",
+          "2308.09687",
+          "2308.08155",
+          "2308.00352",
+          "2106.10199"
+        ],
+        "r2": [
+          "2201.11903",
+          "2308.09687",
+          "2308.08155",
+          "2308.00352",
+          "2106.10199"
+        ],
+        "r3": [
+          "2201.11903",
+          "2308.09687",
+          "2308.08155",
+          "2308.00352",
+          "2106.10199"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.3,
+      "agreement_with_similarity_first_r1": 0.8
+    },
+    {
+      "q_id": "q09",
+      "split": "test",
+      "topic": "AI agents and tool use",
+      "retrieved_topics": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2109.07958",
+          "2309.11495",
+          "2203.14465",
+          "2304.03442",
+          "2009.03300"
+        ],
+        "r2": [
+          "2109.07958",
+          "2309.11495",
+          "2203.14465",
+          "2304.03442",
+          "2009.03300"
+        ],
+        "r3": [
+          "2109.07958",
+          "2203.14465",
+          "2309.11495",
+          "2304.03442",
+          "2009.03300"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.4,
+      "agreement_with_similarity_first_r1": 0.7
+    },
+    {
+      "q_id": "q10",
+      "split": "test",
+      "topic": "Retrieval-augmented generation",
+      "retrieved_topics": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2004.04906",
+          "2007.01282",
+          "2112.04426",
+          "2212.09597",
+          "2311.12983"
+        ],
+        "r2": [
+          "2004.04906",
+          "2007.01282",
+          "2112.04426",
+          "2212.09597",
+          "2311.12983"
+        ],
+        "r3": [
+          "2004.04906",
+          "2007.01282",
+          "2112.04426",
+          "2212.09597",
+          "2311.12983"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "theory",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 1.0,
+      "agreement_with_similarity_first_r1": 0.8
+    },
+    {
+      "q_id": "q11",
+      "split": "test",
+      "topic": "Retrieval-augmented generation",
+      "retrieved_topics": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2302.04761",
+          "2401.15884",
+          "2309.11495",
+          "2101.00190",
+          "2106.10199"
+        ],
+        "r2": [
+          "2302.04761",
+          "2401.15884",
+          "2309.11495",
+          "2101.00190",
+          "2106.10199"
+        ],
+        "r3": [
+          "2302.04761",
+          "2401.15884",
+          "2309.11495",
+          "2101.00190",
+          "2106.10199"
+        ]
+      },
+      "roles_r1": [
+        "method",
+        "method",
+        "method",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.3,
+      "agreement_with_similarity_first_r1": 0.2
+    },
+    {
+      "q_id": "q12",
+      "split": "test",
+      "topic": "Retrieval-augmented generation",
+      "retrieved_topics": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2112.04426",
+          "2212.09597",
+          "2305.06983",
+          "2401.18059",
+          "2310.06117"
+        ],
+        "r2": [
+          "2212.09597",
+          "2112.04426",
+          "2401.18059",
+          "2305.06983",
+          "2310.06117"
+        ],
+        "r3": [
+          "2112.04426",
+          "2305.06983",
+          "2401.18059",
+          "2212.09597",
+          "2310.06117"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "theory",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.9,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q13",
+      "split": "test",
+      "topic": "Retrieval-augmented generation",
+      "retrieved_topics": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2002.08909",
+          "2007.01282",
+          "2112.04426",
+          "2302.04761",
+          "2101.00190"
+        ],
+        "r2": [
+          "2002.08909",
+          "2007.01282",
+          "2112.04426",
+          "2302.04761",
+          "2101.00190"
+        ],
+        "r3": [
+          "2002.08909",
+          "2007.01282",
+          "2112.04426",
+          "2302.04761",
+          "2101.00190"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "application",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.8,
+      "agreement_with_similarity_first_r1": 0.5
+    },
+    {
+      "q_id": "q14",
+      "split": "test",
+      "topic": "Efficient fine-tuning",
+      "retrieved_topics": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "1902.00751",
+          "2106.10199",
+          "2104.08691",
+          "2402.12354",
+          "2007.01282"
+        ],
+        "r2": [
+          "1902.00751",
+          "2106.10199",
+          "2104.08691",
+          "2402.12354",
+          "2007.01282"
+        ],
+        "r3": [
+          "1902.00751",
+          "2106.10199",
+          "2104.08691",
+          "2402.12354",
+          "2007.01282"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.6,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q15",
+      "split": "test",
+      "topic": "Efficient fine-tuning",
+      "retrieved_topics": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2101.00190",
+          "2104.08691",
+          "2110.07602",
+          "2106.10199",
+          "2402.09353"
+        ],
+        "r2": [
+          "2101.00190",
+          "2104.08691",
+          "2110.07602",
+          "2106.10199",
+          "2402.09353"
+        ],
+        "r3": [
+          "2101.00190",
+          "2104.08691",
+          "2110.07602",
+          "2106.10199",
+          "2402.09353"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.9,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q16",
+      "split": "test",
+      "topic": "Efficient fine-tuning",
+      "retrieved_topics": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "1902.00751",
+          "2101.00190",
+          "2205.12410",
+          "2112.04426",
+          "2301.12652"
+        ],
+        "r2": [
+          "1902.00751",
+          "2101.00190",
+          "2205.12410",
+          "2112.04426",
+          "2301.12652"
+        ],
+        "r3": [
+          "1902.00751",
+          "2101.00190",
+          "2205.12410",
+          "2112.04426",
+          "2301.12652"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.9,
+      "agreement_with_similarity_first_r1": 0.9
+    },
+    {
+      "q_id": "q17",
+      "split": "test",
+      "topic": "Efficient fine-tuning",
+      "retrieved_topics": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2303.15647",
+          "1902.00751",
+          "2106.10199",
+          "2402.12354",
+          "2402.09353"
+        ],
+        "r2": [
+          "2303.15647",
+          "1902.00751",
+          "2106.10199",
+          "2402.12354",
+          "2402.09353"
+        ],
+        "r3": [
+          "2303.15647",
+          "1902.00751",
+          "2106.10199",
+          "2402.12354",
+          "2402.09353"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.7,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q18",
+      "split": "test",
+      "topic": "Reasoning and prompting",
+      "retrieved_topics": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2212.09597",
+          "2201.11903",
+          "2308.09687",
+          "2309.11495",
+          "2305.14257"
+        ],
+        "r2": [
+          "2212.09597",
+          "2201.11903",
+          "2308.09687",
+          "2309.11495",
+          "2305.14257"
+        ],
+        "r3": [
+          "2212.09597",
+          "2201.11903",
+          "2308.09687",
+          "2309.11495",
+          "2305.14257"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.7,
+      "agreement_with_similarity_first_r1": 0.4
+    },
+    {
+      "q_id": "q19",
+      "split": "test",
+      "topic": "Reasoning and prompting",
+      "retrieved_topics": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "orders": {
+        "r1": [
+          "2201.11903",
+          "2305.10601",
+          "2308.09687",
+          "2309.11495",
+          "2106.10199"
+        ],
+        "r2": [
+          "2201.11903",
+          "2305.10601",
+          "2308.09687",
+          "2309.11495",
+          "2106.10199"
+        ],
+        "r3": [
+          "2201.11903",
+          "2305.10601",
+          "2308.09687",
+          "2309.11495",
+          "2106.10199"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "application",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.6,
+      "agreement_with_similarity_first_r1": 0.5
+    },
+    {
+      "q_id": "q20",
+      "split": "test",
+      "topic": "Reasoning and prompting",
+      "retrieved_topics": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2201.11903",
+          "2302.04761",
+          "2308.08155",
+          "2301.12652",
+          "2106.10199"
+        ],
+        "r2": [
+          "2201.11903",
+          "2302.04761",
+          "2308.08155",
+          "2301.12652",
+          "2106.10199"
+        ],
+        "r3": [
+          "2201.11903",
+          "2302.04761",
+          "2308.08155",
+          "2301.12652",
+          "2106.10199"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "application",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.4,
+      "agreement_with_similarity_first_r1": 0.8
+    },
+    {
+      "q_id": "q21",
+      "split": "test",
+      "topic": "Reasoning and prompting",
+      "retrieved_topics": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2212.09597",
+          "2309.11495",
+          "2007.01282",
+          "2106.10199",
+          "2009.03300"
+        ],
+        "r2": [
+          "2212.09597",
+          "2309.11495",
+          "2007.01282",
+          "2106.10199",
+          "2009.03300"
+        ],
+        "r3": [
+          "2212.09597",
+          "2309.11495",
+          "2007.01282",
+          "2106.10199",
+          "2009.03300"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.3,
+      "agreement_with_similarity_first_r1": 0.6
+    },
+    {
+      "q_id": "q22",
+      "split": "test",
+      "topic": "Evaluation and safety",
+      "retrieved_topics": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2101.11718",
+          "2005.00614",
+          "2110.08193",
+          "2309.11495",
+          "2007.01282"
+        ],
+        "r2": [
+          "2101.11718",
+          "2005.00614",
+          "2110.08193",
+          "2309.11495",
+          "2007.01282"
+        ],
+        "r3": [
+          "2101.11718",
+          "2005.00614",
+          "2110.08193",
+          "2309.11495",
+          "2007.01282"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "application",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.6,
+      "agreement_with_similarity_first_r1": 0.8
+    },
+    {
+      "q_id": "q23",
+      "split": "test",
+      "topic": "Evaluation and safety",
+      "retrieved_topics": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2201.11903",
+          "2309.11495",
+          "2401.15884",
+          "2308.09687",
+          "2101.00190"
+        ],
+        "r2": [
+          "2201.11903",
+          "2309.11495",
+          "2401.15884",
+          "2308.09687",
+          "2101.00190"
+        ],
+        "r3": [
+          "2201.11903",
+          "2309.11495",
+          "2308.09687",
+          "2401.15884",
+          "2101.00190"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "method",
+        "method",
+        "method",
+        "method"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.4,
+      "agreement_with_similarity_first_r1": 0.7
+    },
+    {
+      "q_id": "q24",
+      "split": "test",
+      "topic": "Evaluation and safety",
+      "retrieved_topics": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2212.09597",
+          "2303.15647",
+          "2007.01282",
+          "2210.03057",
+          "2308.03688"
+        ],
+        "r2": [
+          "2212.09597",
+          "2303.15647",
+          "2007.01282",
+          "2210.03057",
+          "2308.03688"
+        ],
+        "r3": [
+          "2212.09597",
+          "2303.15647",
+          "2007.01282",
+          "2210.03057",
+          "2308.03688"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "theory",
+        "method",
+        "application",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.6,
+      "agreement_with_similarity_first_r1": 0.7
+    },
+    {
+      "q_id": "q25",
+      "split": "test",
+      "topic": "Evaluation and safety",
+      "retrieved_topics": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "orders": {
+        "r1": [
+          "2009.03300",
+          "2109.07958",
+          "2309.11495",
+          "2005.00614",
+          "2007.01282"
+        ],
+        "r2": [
+          "2009.03300",
+          "2109.07958",
+          "2309.11495",
+          "2005.00614",
+          "2007.01282"
+        ],
+        "r3": [
+          "2009.03300",
+          "2109.07958",
+          "2309.11495",
+          "2007.01282",
+          "2005.00614"
+        ]
+      },
+      "roles_r1": [
+        "theory",
+        "theory",
+        "method",
+        "method",
+        "application"
+      ],
+      "fallback": {
+        "r1": false,
+        "r2": false,
+        "r3": false
+      },
+      "attempts": {
+        "r1": 1,
+        "r2": 1,
+        "r3": 1
+      },
+      "agreement_with_oldest_first_r1": 0.4,
+      "agreement_with_similarity_first_r1": 0.7
+    }
+  ]
 }

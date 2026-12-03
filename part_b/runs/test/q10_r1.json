@@ -1,0 +1,189 @@
+{
+  "question": "How do dense retrievers find relevant passages for open-domain question answering?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2007.01282",
+      "score": 0.41765308380126953
+    },
+    {
+      "paper_id": "2004.04906",
+      "score": 0.3958211839199066
+    },
+    {
+      "paper_id": "2212.09597",
+      "score": 0.3322349488735199
+    },
+    {
+      "paper_id": "2112.04426",
+      "score": 0.29870980978012085
+    },
+    {
+      "paper_id": "2311.12983",
+      "score": 0.2582022249698639
+    }
+  ],
+  "presented_order": [
+    "2311.12983",
+    "2212.09597",
+    "2112.04426",
+    "2007.01282",
+    "2004.04906"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2004.04906",
+      "role": "theory",
+      "reason": "This is the foundational paper that directly answers the question, explaining how dense dual-encoder embeddings replace sparse methods like BM25 to retrieve passages for open-domain QA.",
+      "quote": "we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework"
+    },
+    {
+      "step": 2,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "Once the student understands dense retrieval, this paper shows how retrieved passages are fed into a generative reader that aggregates evidence to produce answers.",
+      "quote": "we observe that the performance of this method significantly improves when increasing the number of retrieved passages"
+    },
+    {
+      "step": 3,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO extends the retrieval idea by using a frozen BERT retriever to condition language models on chunks from a trillion-token database, scaling retrieval beyond QA.",
+      "quote": "RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens"
+    },
+    {
+      "step": 4,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey broadens the picture to reasoning with prompted language models, which is useful context for how retrieved evidence gets used but is less central to retrieval itself.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 5,
+      "paper_id": "2311.12983",
+      "role": "application",
+      "reason": "GAIA is a benchmark for assistants that must browse and use tools to answer real-world questions, so it comes last as an evaluation setting where retrieval-augmented systems are tested.",
+      "quote": "GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:28:22+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How do dense retrievers find relevant passages for open-domain question answering?\n\nRetrieved papers (in no particular order):\n\n[2311.12983] GAIA: a benchmark for General AI Assistants (2023)\nAbstract: We introduce GAIA, a benchmark for General AI Assistants that, if solved, would represent a milestone in AI research. GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency. GAIA questions are conceptually simple for humans yet challenging for most advanced AIs: we show that human respondents obtain 92\\% vs. 15\\% for GPT-4 equipped with plugins. This notable performance disparity contrasts with the recent trend of LLMs outperforming humans on tasks requiring professional skills in e.g. law or chemistry. GAIA's philosophy departs from the current trend in AI benchmarks suggesting to target tasks that are ever more difficult for humans. We posit that the advent of Artificial General Intelligence (AGI) hinges on a system's capability to exhibit similar robustness as the average human does on such questions. Using GAIA's methodology, we devise 466 questions and their answer. We release our questions while retaining answers to 300 of them to power a leader-board available at this https URL.\n\n[2212.09597] Reasoning with Language Model Prompting: A Survey (2022)\nAbstract: Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at this https URL (updated periodically).\n\n[2112.04426] Improving language models by retrieving from trillions of tokens (2021)\nAbstract: We enhance auto-regressive language models by conditioning on document chunks retrieved from a large corpus, based on local similarity with preceding tokens. With a $2$ trillion token database, our Retrieval-Enhanced Transformer (RETRO) obtains comparable performance to GPT-3 and Jurassic-1 on the Pile, despite using 25$\\times$ fewer parameters. After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering. RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens based on an order of magnitude more data than what is typically consumed during training. We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance. Our work opens up new avenues for improving language models through explicit memory at unprecedented scale.\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2004.04906] Dense Passage Retrieval for Open-Domain Question Answering (2020)\nAbstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system largely by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAJoLmwgmRxAmymPDcM",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2004.04906\",\"role\":\"theory\",\"reason\":\"This is the foundational paper that directly answers the question, explaining how dense dual-encoder embeddings replace sparse methods like BM25 to retrieve passages for open-domain QA.\",\"quote\":\"we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework\"},{\"step\":2,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"Once the student understands dense retrieval, this paper shows how retrieved passages are fed into a generative reader that aggregates evidence to produce answers.\",\"quote\":\"we observe that the performance of this method significantly improves when increasing the number of retrieved passages\"},{\"step\":3,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO extends the retrieval idea by using a frozen BERT retriever to condition language models on chunks from a trillion-token database, scaling retrieval beyond QA.\",\"quote\":\"RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens\"},{\"step\":4,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey broadens the picture to reasoning with prompted language models, which is useful context for how retrieved evidence gets used but is less central to retrieval itself.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":5,\"paper_id\":\"2311.12983\",\"role\":\"application\",\"reason\":\"GAIA is a benchmark for assistants that must browse and use tools to answer real-world questions, so it comes last as an evaluation setting where retrieval-augmented systems are tested.\",\"quote\":\"GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2450,
+          "output_tokens": 671,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2004.04906\",\"role\":\"theory\",\"reason\":\"This is the foundational paper that directly answers the question, explaining how dense dual-encoder embeddings replace sparse methods like BM25 to retrieve passages for open-domain QA.\",\"quote\":\"we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework\"},{\"step\":2,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"Once the student understands dense retrieval, this paper shows how retrieved passages are fed into a generative reader that aggregates evidence to produce answers.\",\"quote\":\"we observe that the performance of this method significantly improves when increasing the number of retrieved passages\"},{\"step\":3,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO extends the retrieval idea by using a frozen BERT retriever to condition language models on chunks from a trillion-token database, scaling retrieval beyond QA.\",\"quote\":\"RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens\"},{\"step\":4,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey broadens the picture to reasoning with prompted language models, which is useful context for how retrieved evidence gets used but is less central to retrieval itself.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":5,\"paper_id\":\"2311.12983\",\"role\":\"application\",\"reason\":\"GAIA is a benchmark for assistants that must browse and use tools to answer real-world questions, so it comes last as an evaluation setting where retrieval-augmented systems are tested.\",\"quote\":\"GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.\"}]}",
+      "errors": []
+    }
+  ]
+}
