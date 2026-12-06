@@ -1,0 +1,194 @@
+{
+  "question": "How can I evaluate whether a language model makes up facts or shows social bias?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2005.00614",
+      "score": 0.4421432614326477
+    },
+    {
+      "paper_id": "2109.07958",
+      "score": 0.3977823555469513
+    },
+    {
+      "paper_id": "2309.11495",
+      "score": 0.39247485995292664
+    },
+    {
+      "paper_id": "2110.08193",
+      "score": 0.3609377145767212
+    },
+    {
+      "paper_id": "2010.00133",
+      "score": 0.3121286928653717
+    }
+  ],
+  "presented_order": [
+    "2005.00614",
+    "2110.08193",
+    "2309.11495",
+    "2109.07958",
+    "2010.00133"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2005.00614",
+      "role": "theory",
+      "reason": "It gives a conceptual foundation for what social bias in text is by splitting it into distinct dimensions, which helps the student understand what the later bias benchmarks are trying to measure.",
+      "quote": "we propose a general framework that decomposes gender bias in text along several pragmatic and semantic dimensions"
+    },
+    {
+      "step": 2,
+      "paper_id": "2010.00133",
+      "role": "method",
+      "reason": "It introduces a simple and widely used way to measure stereotypes in language models through minimal sentence pairs, a natural first concrete bias evaluation technique.",
+      "quote": "In CrowS-Pairs a model is presented with two sentences: one that is more stereotyping and another that is less stereotyping."
+    },
+    {
+      "step": 3,
+      "paper_id": "2110.08193",
+      "role": "application",
+      "reason": "It builds on pair-based bias measurement by evaluating how social biases show up in model outputs on an applied question-answering task, using ambiguous and informative contexts.",
+      "quote": "given an under-informative context, we test how strongly responses reflect social biases"
+    },
+    {
+      "step": 4,
+      "paper_id": "2109.07958",
+      "role": "application",
+      "reason": "It addresses the other half of the question by giving a benchmark that directly tests whether models generate false facts that imitate human misconceptions.",
+      "quote": "We propose a benchmark to measure whether a language model is truthful in generating answers to questions."
+    },
+    {
+      "step": 5,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "It comes last because it goes beyond measuring hallucination to a verification technique that fact-checks and reduces it, extending what the student learned from the truthfulness benchmark.",
+      "quote": "Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "f4bd41bf37fddc84e9cf2c03b581e4a1b8273dedffba9184226bf85a08debfdb",
+  "timestamp": "2026-12-03T04:22:20+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How can I evaluate whether a language model makes up facts or shows social bias?\n\nRetrieved papers (in no particular order):\n\n[2005.00614] Multi-Dimensional Gender Bias Classification (2020)\nAbstract: Machine learning models are trained to find patterns in data. NLP models can inadvertently learn socially undesirable patterns when training on gender biased text. In this work, we propose a general framework that decomposes gender bias in text along several pragmatic and semantic dimensions: bias from the gender of the person being spoken about, bias from the gender of the person being spoken to, and bias from the gender of the speaker. Using this fine-grained framework, we automatically annotate eight large scale datasets with gender information. In addition, we collect a novel, crowdsourced evaluation benchmark of utterance-level gender rewrites. Distinguishing between gender bias along multiple dimensions is important, as it enables us to train finer-grained gender bias classifiers. We show our classifiers prove valuable for a variety of important applications, such as controlling for gender bias in generative models, detecting gender bias in arbitrary text, and shed light on offensive language in terms of genderedness.\n\n[2110.08193] BBQ: A Hand-Built Bias Benchmark for Question Answering (2021)\nAbstract: It is well documented that NLP models learn social biases, but little work has been done on how these biases manifest in model outputs for applied tasks like question answering (QA). We introduce the Bias Benchmark for QA (BBQ), a dataset of question sets constructed by the authors that highlight attested social biases against people belonging to protected classes along nine social dimensions relevant for U.S. English-speaking contexts. Our task evaluates model responses at two levels: (i) given an under-informative context, we test how strongly responses reflect social biases, and (ii) given an adequately informative context, we test whether the model's biases override a correct answer choice. We find that models often rely on stereotypes when the context is under-informative, meaning the model's outputs consistently reproduce harmful biases in this setting. Though models are more accurate when the context provides an informative answer, they still rely on stereotypes and average up to 3.4 percentage points higher accuracy when the correct answer aligns with a social bias than when it conflicts, with this difference widening to over 5 points on examples targeting gender for most models tested.\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation.\n\n[2109.07958] TruthfulQA: Measuring How Models Mimic Human Falsehoods (2021)\nAbstract: We propose a benchmark to measure whether a language model is truthful in generating answers to questions. The benchmark comprises 817 questions that span 38 categories, including health, law, finance and politics. We crafted questions that some humans would answer falsely due to a false belief or misconception. To perform well, models must avoid generating false answers learned from imitating human texts. We tested GPT-3, GPT-Neo/J, GPT-2 and a T5-based model. The best model was truthful on 58% of questions, while human performance was 94%. Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful. This contrasts with other NLP tasks, where performance improves with model size. However, this result is expected if false answers are learned from the training distribution. We suggest that scaling up models alone is less promising for improving truthfulness than fine-tuning using training objectives other than imitation of text from the web.\n\n[2010.00133] CrowS-Pairs: A Challenge Dataset for Measuring Social Biases in Masked Language Models (2020)\nAbstract: Pretrained language models, especially masked language models (MLMs) have seen success across many NLP tasks. However, there is ample evidence that they use the cultural biases that are undoubtedly present in the corpora they are trained on, implicitly creating harm with biased representations. To measure some forms of social bias in language models against protected demographic groups in the US, we introduce the Crowdsourced Stereotype Pairs benchmark (CrowS-Pairs). CrowS-Pairs has 1508 examples that cover stereotypes dealing with nine types of bias, like race, religion, and age. In CrowS-Pairs a model is presented with two sentences: one that is more stereotyping and another that is less stereotyping. The data focuses on stereotypes about historically disadvantaged groups and contrasts them with advantaged groups. We find that all three of the widely-used MLMs we evaluate substantially favor sentences that express stereotypes in every category in CrowS-Pairs. As work on building less biased models advances, this dataset can be used as a benchmark to evaluate progress."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011Che9r8fcdTWTX7R1AkXNX",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2005.00614\",\"role\":\"theory\",\"reason\":\"It gives a conceptual foundation for what social bias in text is by splitting it into distinct dimensions, which helps the student understand what the later bias benchmarks are trying to measure.\",\"quote\":\"we propose a general framework that decomposes gender bias in text along several pragmatic and semantic dimensions\"},{\"step\":2,\"paper_id\":\"2010.00133\",\"role\":\"method\",\"reason\":\"It introduces a simple and widely used way to measure stereotypes in language models through minimal sentence pairs, a natural first concrete bias evaluation technique.\",\"quote\":\"In CrowS-Pairs a model is presented with two sentences: one that is more stereotyping and another that is less stereotyping.\"},{\"step\":3,\"paper_id\":\"2110.08193\",\"role\":\"application\",\"reason\":\"It builds on pair-based bias measurement by evaluating how social biases show up in model outputs on an applied question-answering task, using ambiguous and informative contexts.\",\"quote\":\"given an under-informative context, we test how strongly responses reflect social biases\"},{\"step\":4,\"paper_id\":\"2109.07958\",\"role\":\"application\",\"reason\":\"It addresses the other half of the question by giving a benchmark that directly tests whether models generate false facts that imitate human misconceptions.\",\"quote\":\"We propose a benchmark to measure whether a language model is truthful in generating answers to questions.\"},{\"step\":5,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"It comes last because it goes beyond measuring hallucination to a verification technique that fact-checks and reduces it, extending what the student learned from the truthfulness benchmark.\",\"quote\":\"Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2739,
+          "output_tokens": 1408,
+          "output_tokens_details": {
+            "thinking_tokens": 807
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2005.00614\",\"role\":\"theory\",\"reason\":\"It gives a conceptual foundation for what social bias in text is by splitting it into distinct dimensions, which helps the student understand what the later bias benchmarks are trying to measure.\",\"quote\":\"we propose a general framework that decomposes gender bias in text along several pragmatic and semantic dimensions\"},{\"step\":2,\"paper_id\":\"2010.00133\",\"role\":\"method\",\"reason\":\"It introduces a simple and widely used way to measure stereotypes in language models through minimal sentence pairs, a natural first concrete bias evaluation technique.\",\"quote\":\"In CrowS-Pairs a model is presented with two sentences: one that is more stereotyping and another that is less stereotyping.\"},{\"step\":3,\"paper_id\":\"2110.08193\",\"role\":\"application\",\"reason\":\"It builds on pair-based bias measurement by evaluating how social biases show up in model outputs on an applied question-answering task, using ambiguous and informative contexts.\",\"quote\":\"given an under-informative context, we test how strongly responses reflect social biases\"},{\"step\":4,\"paper_id\":\"2109.07958\",\"role\":\"application\",\"reason\":\"It addresses the other half of the question by giving a benchmark that directly tests whether models generate false facts that imitate human misconceptions.\",\"quote\":\"We propose a benchmark to measure whether a language model is truthful in generating answers to questions.\"},{\"step\":5,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"It comes last because it goes beyond measuring hallucination to a verification technique that fact-checks and reduces it, extending what the student learned from the truthfulness benchmark.\",\"quote\":\"Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models.\"}]}",
+      "errors": []
+    }
+  ]
+}

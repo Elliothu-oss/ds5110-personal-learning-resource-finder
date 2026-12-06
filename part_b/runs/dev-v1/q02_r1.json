@@ -1,0 +1,189 @@
+{
+  "question": "How can I answer a question using information retrieved from external documents?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2309.11495",
+      "score": 0.3277403712272644
+    },
+    {
+      "paper_id": "2007.01282",
+      "score": 0.2647055983543396
+    },
+    {
+      "paper_id": "2109.07958",
+      "score": 0.2504669427871704
+    },
+    {
+      "paper_id": "2305.06983",
+      "score": 0.23398663103580475
+    },
+    {
+      "paper_id": "2311.12983",
+      "score": 0.22702060639858246
+    }
+  ],
+  "presented_order": [
+    "2309.11495",
+    "2305.06983",
+    "2109.07958",
+    "2007.01282",
+    "2311.12983"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2109.07958",
+      "role": "theory",
+      "reason": "Read this first for the motivation: it shows that models answering from their own learned knowledge produce confident falsehoods, which is the problem that grounding answers in retrieved documents is meant to address.",
+      "quote": "Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful."
+    },
+    {
+      "step": 2,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "This is the foundational retrieve-then-generate approach for open-domain question answering, and it answers your question most directly by showing how a generative model combines evidence from retrieved passages.",
+      "quote": "we observe that the performance of this method significantly improves when increasing the number of retrieved passages."
+    },
+    {
+      "step": 3,
+      "paper_id": "2305.06983",
+      "role": "method",
+      "reason": "With the basic retrieve-once setup understood, this paper extends it to active retrieval, where the model decides when and what to retrieve while it generates long answers.",
+      "quote": "we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation."
+    },
+    {
+      "step": 4,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This complementary technique has the model fact-check its own draft answer with verification questions, adding a self-correction step on top of what retrieval-based methods provide.",
+      "quote": "the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft;"
+    },
+    {
+      "step": 5,
+      "paper_id": "2311.12983",
+      "role": "application",
+      "reason": "Read this last: it benchmarks assistants on real-world questions that need web browsing and tool use, showing how far current retrieval-equipped systems still fall short.",
+      "quote": "GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "f4bd41bf37fddc84e9cf2c03b581e4a1b8273dedffba9184226bf85a08debfdb",
+  "timestamp": "2026-12-03T04:22:00+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How can I answer a question using information retrieved from external documents?\n\nRetrieved papers (in no particular order):\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation.\n\n[2305.06983] Active Retrieval Augmented Generation (2023)\nAbstract: Despite the remarkable ability of large language models (LMs) to comprehend and generate language, they have a tendency to hallucinate and create factually inaccurate output. Augmenting LMs by retrieving information from external knowledge resources is one promising solution. Most existing retrieval augmented LMs employ a retrieve-and-generate setup that only retrieves information once based on the input. This is limiting, however, in more general scenarios involving generation of long texts, where continually gathering information throughout generation is essential. In this work, we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation. We propose Forward-Looking Active REtrieval augmented generation (FLARE), a generic method which iteratively uses a prediction of the upcoming sentence to anticipate future content, which is then utilized as a query to retrieve relevant documents to regenerate the sentence if it contains low-confidence tokens. We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets. FLARE achieves superior or competitive performance on all tasks, demonstrating the effectiveness of our method. Code and datasets are available at this https URL.\n\n[2109.07958] TruthfulQA: Measuring How Models Mimic Human Falsehoods (2021)\nAbstract: We propose a benchmark to measure whether a language model is truthful in generating answers to questions. The benchmark comprises 817 questions that span 38 categories, including health, law, finance and politics. We crafted questions that some humans would answer falsely due to a false belief or misconception. To perform well, models must avoid generating false answers learned from imitating human texts. We tested GPT-3, GPT-Neo/J, GPT-2 and a T5-based model. The best model was truthful on 58% of questions, while human performance was 94%. Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful. This contrasts with other NLP tasks, where performance improves with model size. However, this result is expected if false answers are learned from the training distribution. We suggest that scaling up models alone is less promising for improving truthfulness than fine-tuning using training objectives other than imitation of text from the web.\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2311.12983] GAIA: a benchmark for General AI Assistants (2023)\nAbstract: We introduce GAIA, a benchmark for General AI Assistants that, if solved, would represent a milestone in AI research. GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency. GAIA questions are conceptually simple for humans yet challenging for most advanced AIs: we show that human respondents obtain 92\\% vs. 15\\% for GPT-4 equipped with plugins. This notable performance disparity contrasts with the recent trend of LLMs outperforming humans on tasks requiring professional skills in e.g. law or chemistry. GAIA's philosophy departs from the current trend in AI benchmarks suggesting to target tasks that are ever more difficult for humans. We posit that the advent of Artificial General Intelligence (AGI) hinges on a system's capability to exhibit similar robustness as the average human does on such questions. Using GAIA's methodology, we devise 466 questions and their answer. We release our questions while retaining answers to 300 of them to power a leader-board available at this https URL."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011Che9pceJifRCfbyb1jJhJ",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2109.07958\",\"role\":\"theory\",\"reason\":\"Read this first for the motivation: it shows that models answering from their own learned knowledge produce confident falsehoods, which is the problem that grounding answers in retrieved documents is meant to address.\",\"quote\":\"Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful.\"},{\"step\":2,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"This is the foundational retrieve-then-generate approach for open-domain question answering, and it answers your question most directly by showing how a generative model combines evidence from retrieved passages.\",\"quote\":\"we observe that the performance of this method significantly improves when increasing the number of retrieved passages.\"},{\"step\":3,\"paper_id\":\"2305.06983\",\"role\":\"method\",\"reason\":\"With the basic retrieve-once setup understood, this paper extends it to active retrieval, where the model decides when and what to retrieve while it generates long answers.\",\"quote\":\"we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation.\"},{\"step\":4,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"This complementary technique has the model fact-check its own draft answer with verification questions, adding a self-correction step on top of what retrieval-based methods provide.\",\"quote\":\"the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft;\"},{\"step\":5,\"paper_id\":\"2311.12983\",\"role\":\"application\",\"reason\":\"Read this last: it benchmarks assistants on real-world questions that need web browsing and tool use, showing how far current retrieval-equipped systems still fall short.\",\"quote\":\"GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2671,
+          "output_tokens": 652,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2109.07958\",\"role\":\"theory\",\"reason\":\"Read this first for the motivation: it shows that models answering from their own learned knowledge produce confident falsehoods, which is the problem that grounding answers in retrieved documents is meant to address.\",\"quote\":\"Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful.\"},{\"step\":2,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"This is the foundational retrieve-then-generate approach for open-domain question answering, and it answers your question most directly by showing how a generative model combines evidence from retrieved passages.\",\"quote\":\"we observe that the performance of this method significantly improves when increasing the number of retrieved passages.\"},{\"step\":3,\"paper_id\":\"2305.06983\",\"role\":\"method\",\"reason\":\"With the basic retrieve-once setup understood, this paper extends it to active retrieval, where the model decides when and what to retrieve while it generates long answers.\",\"quote\":\"we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation.\"},{\"step\":4,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"This complementary technique has the model fact-check its own draft answer with verification questions, adding a self-correction step on top of what retrieval-based methods provide.\",\"quote\":\"the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft;\"},{\"step\":5,\"paper_id\":\"2311.12983\",\"role\":\"application\",\"reason\":\"Read this last: it benchmarks assistants on real-world questions that need web browsing and tool use, showing how far current retrieval-equipped systems still fall short.\",\"quote\":\"GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.\"}]}",
+      "errors": []
+    }
+  ]
+}

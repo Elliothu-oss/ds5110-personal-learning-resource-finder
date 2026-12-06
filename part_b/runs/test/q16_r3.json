@@ -1,0 +1,194 @@
+{
+  "question": "Can I fine-tune a large model on a single consumer GPU using quantization?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "1902.00751",
+      "score": 0.35778260231018066
+    },
+    {
+      "paper_id": "2101.00190",
+      "score": 0.33219069242477417
+    },
+    {
+      "paper_id": "2205.12410",
+      "score": 0.2912622392177582
+    },
+    {
+      "paper_id": "2301.12652",
+      "score": 0.2835647761821747
+    },
+    {
+      "paper_id": "2112.04426",
+      "score": 0.26999735832214355
+    }
+  ],
+  "presented_order": [
+    "2205.12410",
+    "2101.00190",
+    "1902.00751",
+    "2301.12652",
+    "2112.04426"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "1902.00751",
+      "role": "theory",
+      "reason": "None of these papers covers quantization, so start with adapters: they establish the core idea behind single-GPU fine-tuning, which is to freeze the big model and train only a few small added parameters.",
+      "quote": "Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones."
+    },
+    {
+      "step": 2,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is a second frozen-model technique that trains only a tiny prompt-like vector, which broadens your sense of how little you need to train.",
+      "quote": "which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    },
+    {
+      "step": 3,
+      "paper_id": "2205.12410",
+      "role": "method",
+      "reason": "AdaMix builds on adapters and LoRA, the low-rank method that quantized fine-tuning setups usually pair with, so it is easiest to follow after the first two papers.",
+      "quote": "By only tuning 0.1-0.2% of PLM parameters, we show that AdaMix outperforms SOTA parameter-efficient fine-tuning and full model fine-tuning for both NLU and NLG tasks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO is only loosely related to your question, but it shows that a smaller model with retrieval can match much larger ones, which is worth knowing when GPU memory is your limit.",
+      "quote": "We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance."
+    },
+    {
+      "step": 5,
+      "paper_id": "2301.12652",
+      "role": "application",
+      "reason": "Read REPLUG last as an alternative to fine-tuning: it improves a frozen model by adding retrieved documents and tuning only the retriever, with no change to the model's weights.",
+      "quote": "REPLUG simply prepends retrieved documents to the input for the frozen black-box LM."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:31:04+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Can I fine-tune a large model on a single consumer GPU using quantization?\n\nRetrieved papers (in no particular order):\n\n[2205.12410] AdaMix: Mixture-of-Adaptations for Parameter-efficient Model Tuning (2022)\nAbstract: Standard fine-tuning of large pre-trained language models (PLMs) for downstream tasks requires updating hundreds of millions to billions of parameters, and storing a large copy of the PLM weights for every task resulting in increased cost for storing, sharing and serving the models. To address this, parameter-efficient fine-tuning (PEFT) techniques were introduced where small trainable components are injected in the PLM and updated during fine-tuning. We propose AdaMix as a general PEFT method that tunes a mixture of adaptation modules -- given the underlying PEFT method of choice -- introduced in each Transformer layer while keeping most of the PLM weights frozen. For instance, AdaMix can leverage a mixture of adapters like Houlsby or a mixture of low rank decomposition matrices like LoRA to improve downstream task performance over the corresponding PEFT methods for fully supervised and few-shot NLU and NLG tasks. Further, we design AdaMix such that it matches the same computational cost and the number of tunable parameters as the underlying PEFT method. By only tuning 0.1-0.2% of PLM parameters, we show that AdaMix outperforms SOTA parameter-efficient fine-tuning and full model fine-tuning for both NLU and NLG tasks.\n\n[2101.00190] Prefix-Tuning: Optimizing Continuous Prompts for Generation (2021)\nAbstract: Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.\n\n[1902.00751] Parameter-Efficient Transfer Learning for NLP (2019)\nAbstract: Fine-tuning large pre-trained models is an effective transfer mechanism in NLP. However, in the presence of many downstream tasks, fine-tuning is parameter inefficient: an entire new model is required for every task. As an alternative, we propose transfer with adapter modules. Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones. The parameters of the original network remain fixed, yielding a high degree of parameter sharing. To demonstrate adapter's effectiveness, we transfer the recently proposed BERT Transformer model to 26 diverse text classification tasks, including the GLUE benchmark. Adapters attain near state-of-the-art performance, whilst adding only a few parameters per task. On GLUE, we attain within 0.4% of the performance of full fine-tuning, adding only 3.6% parameters per task. By contrast, fine-tuning trains 100% of the parameters per task.\n\n[2301.12652] REPLUG: Retrieval-Augmented Black-Box Language Models (2023)\nAbstract: We introduce REPLUG, a retrieval-augmented language modeling framework that treats the language model (LM) as a black box and augments it with a tuneable retrieval model. Unlike prior retrieval-augmented LMs that train language models with special cross attention mechanisms to encode the retrieved text, REPLUG simply prepends retrieved documents to the input for the frozen black-box LM. This simple design can be easily applied to any existing retrieval and language models. Furthermore, we show that the LM can be used to supervise the retrieval model, which can then find documents that help the LM make better predictions. Our experiments demonstrate that REPLUG with the tuned retriever significantly improves the performance of GPT-3 (175B) on language modeling by 6.3%, as well as the performance of Codex on five-shot MMLU by 5.1%.\n\n[2112.04426] Improving language models by retrieving from trillions of tokens (2021)\nAbstract: We enhance auto-regressive language models by conditioning on document chunks retrieved from a large corpus, based on local similarity with preceding tokens. With a $2$ trillion token database, our Retrieval-Enhanced Transformer (RETRO) obtains comparable performance to GPT-3 and Jurassic-1 on the Pile, despite using 25$\\times$ fewer parameters. After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering. RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens based on an order of magnitude more data than what is typically consumed during training. We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance. Our work opens up new avenues for improving language models through explicit memory at unprecedented scale."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAWm4goj1Us1v9UX58F",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"1902.00751\",\"role\":\"theory\",\"reason\":\"None of these papers covers quantization, so start with adapters: they establish the core idea behind single-GPU fine-tuning, which is to freeze the big model and train only a few small added parameters.\",\"quote\":\"Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones.\"},{\"step\":2,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is a second frozen-model technique that trains only a tiny prompt-like vector, which broadens your sense of how little you need to train.\",\"quote\":\"which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)\"},{\"step\":3,\"paper_id\":\"2205.12410\",\"role\":\"method\",\"reason\":\"AdaMix builds on adapters and LoRA, the low-rank method that quantized fine-tuning setups usually pair with, so it is easiest to follow after the first two papers.\",\"quote\":\"By only tuning 0.1-0.2% of PLM parameters, we show that AdaMix outperforms SOTA parameter-efficient fine-tuning and full model fine-tuning for both NLU and NLG tasks.\"},{\"step\":4,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO is only loosely related to your question, but it shows that a smaller model with retrieval can match much larger ones, which is worth knowing when GPU memory is your limit.\",\"quote\":\"We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance.\"},{\"step\":5,\"paper_id\":\"2301.12652\",\"role\":\"application\",\"reason\":\"Read REPLUG last as an alternative to fine-tuning: it improves a frozen model by adding retrieved documents and tuning only the retriever, with no change to the model's weights.\",\"quote\":\"REPLUG simply prepends retrieved documents to the input for the frozen black-box LM.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2834,
+          "output_tokens": 1324,
+          "output_tokens_details": {
+            "thinking_tokens": 628
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"1902.00751\",\"role\":\"theory\",\"reason\":\"None of these papers covers quantization, so start with adapters: they establish the core idea behind single-GPU fine-tuning, which is to freeze the big model and train only a few small added parameters.\",\"quote\":\"Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones.\"},{\"step\":2,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is a second frozen-model technique that trains only a tiny prompt-like vector, which broadens your sense of how little you need to train.\",\"quote\":\"which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)\"},{\"step\":3,\"paper_id\":\"2205.12410\",\"role\":\"method\",\"reason\":\"AdaMix builds on adapters and LoRA, the low-rank method that quantized fine-tuning setups usually pair with, so it is easiest to follow after the first two papers.\",\"quote\":\"By only tuning 0.1-0.2% of PLM parameters, we show that AdaMix outperforms SOTA parameter-efficient fine-tuning and full model fine-tuning for both NLU and NLG tasks.\"},{\"step\":4,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO is only loosely related to your question, but it shows that a smaller model with retrieval can match much larger ones, which is worth knowing when GPU memory is your limit.\",\"quote\":\"We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance.\"},{\"step\":5,\"paper_id\":\"2301.12652\",\"role\":\"application\",\"reason\":\"Read REPLUG last as an alternative to fine-tuning: it improves a frozen model by adding retrieved documents and tuning only the retriever, with no change to the model's weights.\",\"quote\":\"REPLUG simply prepends retrieved documents to the input for the frozen black-box LM.\"}]}",
+      "errors": []
+    }
+  ]
+}

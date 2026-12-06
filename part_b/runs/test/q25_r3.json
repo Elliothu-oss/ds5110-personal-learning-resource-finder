@@ -1,0 +1,194 @@
+{
+  "question": "Can one language model be used as a judge to grade another model's answers?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2109.07958",
+      "score": 0.39657485485076904
+    },
+    {
+      "paper_id": "2309.11495",
+      "score": 0.3571556806564331
+    },
+    {
+      "paper_id": "2005.00614",
+      "score": 0.3037721812725067
+    },
+    {
+      "paper_id": "2009.03300",
+      "score": 0.29445940256118774
+    },
+    {
+      "paper_id": "2007.01282",
+      "score": 0.28222185373306274
+    }
+  ],
+  "presented_order": [
+    "2007.01282",
+    "2109.07958",
+    "2005.00614",
+    "2009.03300",
+    "2309.11495"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2009.03300",
+      "role": "theory",
+      "reason": "Start here to learn how model answers are normally graded against fixed benchmarks, and why such tests leave gaps that model-based judges might fill.",
+      "quote": "By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks"
+    },
+    {
+      "step": 2,
+      "paper_id": "2109.07958",
+      "role": "theory",
+      "reason": "This paper shows why grading free-form answers is hard: plausible but false answers can fool readers, which is the problem any automated judge must handle.",
+      "quote": "Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans."
+    },
+    {
+      "step": 3,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This is the closest of the five to the question, since it has a language model check answers by fact-checking a draft before giving a final response.",
+      "quote": "plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses"
+    },
+    {
+      "step": 4,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "This paper shows how retrieved evidence improves generated answers, a useful idea for grounding a judge's verdicts in external passages.",
+      "quote": "This is evidence that generative models are good at aggregating and combining evidence from multiple passages."
+    },
+    {
+      "step": 5,
+      "paper_id": "2005.00614",
+      "role": "application",
+      "reason": "Read this last as an example of trained classifiers that automatically assess other models' generated text along a specific dimension, gender bias.",
+      "quote": "We show our classifiers prove valuable for a variety of important applications, such as controlling for gender bias in generative models, detecting gender bias in arbitrary text"
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:34:31+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Can one language model be used as a judge to grade another model's answers?\n\nRetrieved papers (in no particular order):\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2109.07958] TruthfulQA: Measuring How Models Mimic Human Falsehoods (2021)\nAbstract: We propose a benchmark to measure whether a language model is truthful in generating answers to questions. The benchmark comprises 817 questions that span 38 categories, including health, law, finance and politics. We crafted questions that some humans would answer falsely due to a false belief or misconception. To perform well, models must avoid generating false answers learned from imitating human texts. We tested GPT-3, GPT-Neo/J, GPT-2 and a T5-based model. The best model was truthful on 58% of questions, while human performance was 94%. Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful. This contrasts with other NLP tasks, where performance improves with model size. However, this result is expected if false answers are learned from the training distribution. We suggest that scaling up models alone is less promising for improving truthfulness than fine-tuning using training objectives other than imitation of text from the web.\n\n[2005.00614] Multi-Dimensional Gender Bias Classification (2020)\nAbstract: Machine learning models are trained to find patterns in data. NLP models can inadvertently learn socially undesirable patterns when training on gender biased text. In this work, we propose a general framework that decomposes gender bias in text along several pragmatic and semantic dimensions: bias from the gender of the person being spoken about, bias from the gender of the person being spoken to, and bias from the gender of the speaker. Using this fine-grained framework, we automatically annotate eight large scale datasets with gender information. In addition, we collect a novel, crowdsourced evaluation benchmark of utterance-level gender rewrites. Distinguishing between gender bias along multiple dimensions is important, as it enables us to train finer-grained gender bias classifiers. We show our classifiers prove valuable for a variety of important applications, such as controlling for gender bias in generative models, detecting gender bias in arbitrary text, and shed light on offensive language in terms of genderedness.\n\n[2009.03300] Measuring Massive Multitask Language Understanding (2020)\nAbstract: We propose a new test to measure a text model's multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAmzVVtmajug7E3Xcuw",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2009.03300\",\"role\":\"theory\",\"reason\":\"Start here to learn how model answers are normally graded against fixed benchmarks, and why such tests leave gaps that model-based judges might fill.\",\"quote\":\"By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks\"},{\"step\":2,\"paper_id\":\"2109.07958\",\"role\":\"theory\",\"reason\":\"This paper shows why grading free-form answers is hard: plausible but false answers can fool readers, which is the problem any automated judge must handle.\",\"quote\":\"Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans.\"},{\"step\":3,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"This is the closest of the five to the question, since it has a language model check answers by fact-checking a draft before giving a final response.\",\"quote\":\"plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses\"},{\"step\":4,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"This paper shows how retrieved evidence improves generated answers, a useful idea for grounding a judge's verdicts in external passages.\",\"quote\":\"This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\"},{\"step\":5,\"paper_id\":\"2005.00614\",\"role\":\"application\",\"reason\":\"Read this last as an example of trained classifiers that automatically assess other models' generated text along a specific dimension, gender bias.\",\"quote\":\"We show our classifiers prove valuable for a variety of important applications, such as controlling for gender bias in generative models, detecting gender bias in arbitrary text\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2499,
+          "output_tokens": 1301,
+          "output_tokens_details": {
+            "thinking_tokens": 716
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2009.03300\",\"role\":\"theory\",\"reason\":\"Start here to learn how model answers are normally graded against fixed benchmarks, and why such tests leave gaps that model-based judges might fill.\",\"quote\":\"By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks\"},{\"step\":2,\"paper_id\":\"2109.07958\",\"role\":\"theory\",\"reason\":\"This paper shows why grading free-form answers is hard: plausible but false answers can fool readers, which is the problem any automated judge must handle.\",\"quote\":\"Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans.\"},{\"step\":3,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"This is the closest of the five to the question, since it has a language model check answers by fact-checking a draft before giving a final response.\",\"quote\":\"plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses\"},{\"step\":4,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"This paper shows how retrieved evidence improves generated answers, a useful idea for grounding a judge's verdicts in external passages.\",\"quote\":\"This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\"},{\"step\":5,\"paper_id\":\"2005.00614\",\"role\":\"application\",\"reason\":\"Read this last as an example of trained classifiers that automatically assess other models' generated text along a specific dimension, gender bias.\",\"quote\":\"We show our classifiers prove valuable for a variety of important applications, such as controlling for gender bias in generative models, detecting gender bias in arbitrary text\"}]}",
+      "errors": []
+    }
+  ]
+}

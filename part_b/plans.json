@@ -1,0 +1,927 @@
+{
+  "q01": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey on reasoning with language model prompting gives the foundational background on how LLMs reason, which is the core 'brain' of any AI agent.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "Once reasoning is understood, Toolformer shows how a language model learns to call external tools, a key capability that turns an LLM into an agent.",
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass"
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.08155",
+      "role": "method",
+      "reason": "AutoGen directly answers the question by providing a practical framework for building agents that combine LLMs, tools and human input, building on the reasoning and tool-use ideas.",
+      "quote": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2307.13854",
+      "role": "application",
+      "reason": "WebArena provides a realistic environment to test agents you build on long-horizon web tasks, showing how far current agents fall short.",
+      "quote": "We experiment with several baseline agents, integrating recent techniques such as reasoning before acting."
+    },
+    {
+      "step": 5,
+      "paper_id": "2311.12983",
+      "role": "application",
+      "reason": "GAIA closes the path with a general benchmark for evaluating assistant agents across reasoning, browsing and tool use, helping you measure your agent's robustness.",
+      "quote": "GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency."
+    }
+  ],
+  "q02": [
+    {
+      "step": 1,
+      "paper_id": "2109.07958",
+      "role": "theory",
+      "reason": "Start here to understand the core problem that motivates retrieval: language models answering from memory alone produce confident falsehoods, and scaling does not fix it.",
+      "quote": "Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful."
+    },
+    {
+      "step": 2,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "This is the foundational method that directly answers the question, showing how a generative model reads multiple retrieved passages to answer open-domain questions.",
+      "quote": "In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence."
+    },
+    {
+      "step": 3,
+      "paper_id": "2305.06983",
+      "role": "method",
+      "reason": "Once the basic retrieve-then-generate setup is clear, FLARE extends it by deciding when and what to retrieve repeatedly during long-form generation.",
+      "quote": "Most existing retrieval augmented LMs employ a retrieve-and-generate setup that only retrieves information once based on the input."
+    },
+    {
+      "step": 4,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This complementary technique teaches the model to fact-check its own draft answer, which pairs naturally with retrieval to reduce hallucinated answers.",
+      "quote": "the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft"
+    },
+    {
+      "step": 5,
+      "paper_id": "2311.12983",
+      "role": "application",
+      "reason": "Finish with a benchmark of real-world questions that require web browsing and tool use, showing how far retrieval-equipped assistants still fall short of humans.",
+      "quote": "GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency."
+    }
+  ],
+  "q03": [
+    {
+      "step": 1,
+      "paper_id": "1902.00751",
+      "role": "theory",
+      "reason": "This paper establishes the core idea of parameter-efficient fine-tuning, freezing the base model and training only small adapter modules, which is the foundational answer to adapting a model with limited resources.",
+      "quote": "The parameters of the original network remain fixed, yielding a high degree of parameter sharing."
+    },
+    {
+      "step": 2,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Building on the adapter idea, prefix-tuning offers an even lighter technique that trains only a small continuous prefix while keeping the language model frozen, directly addressing efficient adaptation of generative LLMs.",
+      "quote": "keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    },
+    {
+      "step": 3,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO shows an alternative route to strong performance with a much smaller model by adding retrieval, and notes that pre-trained transformers can be retrofitted, which is relevant when GPU memory limits model size.",
+      "quote": "obtains comparable performance to GPT-3 and Jurassic-1 on the Pile, despite using 25$\\times$ fewer parameters"
+    },
+    {
+      "step": 4,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "Toolformer extends task adaptation by teaching a model to call external tools with only a few demonstrations, letting smaller models compete with larger ones, though it is less directly about memory-efficient tuning.",
+      "quote": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models"
+    },
+    {
+      "step": 5,
+      "paper_id": "2308.08155",
+      "role": "application",
+      "reason": "AutoGen is read last because it is an application framework for orchestrating LLM agents on tasks without any fine-tuning, showing how adapted models can be deployed rather than how to train them under memory constraints.",
+      "quote": "AutoGen serves as a generic infrastructure to build diverse applications of various complexities and LLM capacities."
+    }
+  ],
+  "q04": [
+    {
+      "step": 1,
+      "paper_id": "2201.11903",
+      "role": "theory",
+      "reason": "This is the foundational paper that directly answers the question, showing that prompting with intermediate reasoning steps lets large models solve multi-step problems.",
+      "quote": "generating a chain of thought -- a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning"
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Building on chain-of-thought, this method structures the prompt into multiple deliberate steps of drafting and verification so the model can catch and correct its own reasoning mistakes.",
+      "quote": "the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft"
+    },
+    {
+      "step": 3,
+      "paper_id": "2305.14257",
+      "role": "method",
+      "reason": "This paper extends multi-step prompting by splitting the work across separate summarizer and actor prompts, showing how prompt decomposition helps on long, complex tasks.",
+      "quote": "we propose to first construct an action-aware observation which is more condensed and relevant with a dedicated SUMMARIZER prompt"
+    },
+    {
+      "step": 4,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "After seeing prompt-only reasoning, the student can compare it with a complementary approach in which models learn to call tools for reasoning steps they handle poorly, such as arithmetic.",
+      "quote": "They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel."
+    },
+    {
+      "step": 5,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "This fine-tuning paper is only background contrast to prompting, since it adapts model parameters instead of the prompt, so it is read last as the least relevant to the question.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    }
+  ],
+  "q05": [
+    {
+      "step": 1,
+      "paper_id": "2005.00614",
+      "role": "theory",
+      "reason": "This paper explains how models absorb bias from text and breaks bias into distinct dimensions, giving the conceptual grounding needed before reading specific bias benchmarks.",
+      "quote": "NLP models can inadvertently learn socially undesirable patterns when training on gender biased text."
+    },
+    {
+      "step": 2,
+      "paper_id": "2010.00133",
+      "role": "method",
+      "reason": "CrowS-Pairs introduces a simple paired-sentence technique for measuring stereotype preference in language models, a natural first concrete bias evaluation method.",
+      "quote": "In CrowS-Pairs a model is presented with two sentences: one that is more stereotyping and another that is less stereotyping."
+    },
+    {
+      "step": 3,
+      "paper_id": "2110.08193",
+      "role": "application",
+      "reason": "BBQ builds on sentence-level bias measurement by testing how social biases show up in applied question answering outputs, which shows bias evaluation in a realistic task.",
+      "quote": "little work has been done on how these biases manifest in model outputs for applied tasks like question answering (QA)."
+    },
+    {
+      "step": 4,
+      "paper_id": "2109.07958",
+      "role": "application",
+      "reason": "TruthfulQA turns to the other half of the question by benchmarking whether models generate false facts, and it evaluates several real models against human performance.",
+      "quote": "We propose a benchmark to measure whether a language model is truthful in generating answers to questions."
+    },
+    {
+      "step": 5,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification comes last because it moves from measuring hallucination to reducing it, which is easiest to appreciate once you understand how fabricated facts are evaluated.",
+      "quote": "Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models."
+    }
+  ],
+  "q06": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the big picture of how prompting unlocks reasoning in language models, which is the background needed before studying how models decide to invoke tools.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2201.11903",
+      "role": "method",
+      "reason": "Chain-of-thought prompting introduces the few-shot demonstration technique for eliciting intermediate steps, and tool-use methods build on this idea.",
+      "quote": "a simple method called chain of thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting"
+    },
+    {
+      "step": 3,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "Toolformer answers the question most directly, showing how a model learns in a self-supervised way which APIs to call, when to call them and with what arguments.",
+      "quote": "a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results"
+    },
+    {
+      "step": 4,
+      "paper_id": "2301.12652",
+      "role": "method",
+      "reason": "REPLUG covers a related way of augmenting a frozen LM with one specific external tool, a retriever, which helps contrast it with Toolformer's general API calling.",
+      "quote": "REPLUG simply prepends retrieved documents to the input for the frozen black-box LM."
+    },
+    {
+      "step": 5,
+      "paper_id": "2308.08155",
+      "role": "application",
+      "reason": "AutoGen comes last because it deploys tool-using LLMs in a practical multi-agent framework, showing how tool calling is used in real applications.",
+      "quote": "AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools."
+    }
+  ],
+  "q07": [
+    {
+      "step": 1,
+      "paper_id": "2302.04761",
+      "role": "theory",
+      "reason": "A web agent is at its core a language model that decides when and how to call external tools, and Toolformer introduces that foundational idea.",
+      "quote": "we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds"
+    },
+    {
+      "step": 2,
+      "paper_id": "2305.15334",
+      "role": "method",
+      "reason": "Building on tool use, Gorilla shows how to make an LLM produce accurate actions and calls without hallucinating, which is also a key requirement for issuing correct browser actions.",
+      "quote": "largely due to their inability to generate accurate input arguments and their tendency to hallucinate the wrong usage of an API call"
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.08155",
+      "role": "method",
+      "reason": "Once tool calling is clear, AutoGen shows how to combine LLMs, tools and human input into agents that pursue multi-step tasks, which is the scaffolding a browsing agent needs.",
+      "quote": "AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools."
+    },
+    {
+      "step": 4,
+      "paper_id": "2402.14034",
+      "role": "method",
+      "reason": "AgentScope extends the agent-framework idea with robustness and deployment features such as fault tolerance, which matter when agents act on unreliable real websites.",
+      "quote": "Towards robust and flexible multi-agent application, AgentScope provides both built-in and customizable fault tolerance mechanisms."
+    },
+    {
+      "step": 5,
+      "paper_id": "2306.06070",
+      "role": "application",
+      "reason": "Mind2Web answers the question most directly by applying LLMs to real website tasks and providing the data and evaluation needed to build and measure web agents, so it fits best once the underlying tools and frameworks are understood.",
+      "quote": "the first dataset for developing and evaluating generalist agents for the web that can follow language instructions to complete complex tasks on any website"
+    }
+  ],
+  "q08": [
+    {
+      "step": 1,
+      "paper_id": "2201.11903",
+      "role": "theory",
+      "reason": "Chain-of-thought prompting is the foundational idea of eliciting intermediate reasoning steps from LLMs, which underlies how agents reason and verify intermediate results in multi-agent systems.",
+      "quote": "generating a chain of thought -- a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning"
+    },
+    {
+      "step": 2,
+      "paper_id": "2308.09687",
+      "role": "method",
+      "reason": "Graph of Thoughts extends chain-of-thought into networks of combined LLM thoughts, a stepping stone toward thinking about how multiple reasoning units can be merged into a joint outcome.",
+      "quote": "This approach enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops."
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.08155",
+      "role": "method",
+      "reason": "AutoGen directly answers the question by introducing a generic framework where multiple LLM agents converse with each other to accomplish tasks.",
+      "quote": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2308.00352",
+      "role": "method",
+      "reason": "MetaGPT builds on conversational multi-agent systems by adding role assignment and standardized operating procedures, showing how agents can split a complex task and verify each other's work.",
+      "quote": "MetaGPT utilizes an assembly line paradigm to assign diverse roles to various agents, efficiently breaking down complex tasks into subtasks involving many agents working together."
+    },
+    {
+      "step": 5,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit is a peripheral read about parameter-efficient fine-tuning of single models, useful only as optional background on adapting the underlying language models, so it comes last.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    }
+  ],
+  "q09": [
+    {
+      "step": 1,
+      "paper_id": "2109.07958",
+      "role": "theory",
+      "reason": "Read this first to understand why models make systematic mistakes and why scaling alone does not fix them, which motivates self-correction.",
+      "quote": "We suggest that scaling up models alone is less promising for improving truthfulness than fine-tuning using training objectives other than imitation of text from the web."
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This introduces a simple inference-time loop where the model drafts, checks and revises its own answer, the most accessible form of correcting one's own mistakes.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 3,
+      "paper_id": "2203.14465",
+      "role": "method",
+      "reason": "STaR directly answers the question by showing how a model retries failed attempts and fine-tunes on its successes, improving across repeated iterations.",
+      "quote": "if the generated answers are wrong, try again to generate a rationale given the correct answer; fine-tune on all the rationales that ultimately yielded correct answers; repeat."
+    },
+    {
+      "step": 4,
+      "paper_id": "2304.03442",
+      "role": "method",
+      "reason": "This extends self-improvement to agents that store experiences and reflect on them over time to plan better future behavior.",
+      "quote": "synthesize those memories over time into higher-level reflections, and retrieve them dynamically to plan behavior."
+    },
+    {
+      "step": 5,
+      "paper_id": "2009.03300",
+      "role": "application",
+      "reason": "Finish with this benchmark, which shows how to measure whether improvements hold up and highlights that models often do not know when they are wrong.",
+      "quote": "Models also have lopsided performance and frequently do not know when they are wrong."
+    }
+  ],
+  "q10": [
+    {
+      "step": 1,
+      "paper_id": "2004.04906",
+      "role": "theory",
+      "reason": "This is the foundational paper that directly answers the question, explaining how dense dual-encoder embeddings replace sparse methods like BM25 to retrieve passages for open-domain QA.",
+      "quote": "we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework"
+    },
+    {
+      "step": 2,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "Once the student understands dense retrieval, this paper shows how retrieved passages are fed into a generative reader that aggregates evidence to produce answers.",
+      "quote": "we observe that the performance of this method significantly improves when increasing the number of retrieved passages"
+    },
+    {
+      "step": 3,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO extends the retrieval idea by using a frozen BERT retriever to condition language models on chunks from a trillion-token database, scaling retrieval beyond QA.",
+      "quote": "RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens"
+    },
+    {
+      "step": 4,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey broadens the picture to reasoning with prompted language models, which is useful context for how retrieved evidence gets used but is less central to retrieval itself.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 5,
+      "paper_id": "2311.12983",
+      "role": "application",
+      "reason": "GAIA is a benchmark for assistants that must browse and use tools to answer real-world questions, so it comes last as an evaluation setting where retrieval-augmented systems are tested.",
+      "quote": "GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency."
+    }
+  ],
+  "q11": [
+    {
+      "step": 1,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "Toolformer directly addresses the 'when to retrieve' half of the question by training a model to decide when to call tools such as search engines, giving the foundational framing.",
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass"
+    },
+    {
+      "step": 2,
+      "paper_id": "2401.15884",
+      "role": "method",
+      "reason": "CRAG answers the 'is the retrieved text useful' half by introducing a retrieval evaluator that scores retrieved documents and triggers corrective actions, building on the idea of deciding retrieval actions.",
+      "quote": "a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree"
+    },
+    {
+      "step": 3,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification extends the checking idea to verifying the model's own generated claims through planned fact-check questions, a complementary verification strategy once retrieval-based checking is understood.",
+      "quote": "plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses"
+    },
+    {
+      "step": 4,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is only tangentially related, offering a lightweight way to adapt a frozen language model that could be used to train retrieval-deciding or evaluator behaviors cheaply.",
+      "quote": "keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    },
+    {
+      "step": 5,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit is the least relevant to retrieval, but it is another parameter-efficient fine-tuning option, so it is best read last alongside prefix-tuning as optional background on cheap model adaptation.",
+      "quote": "a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified"
+    }
+  ],
+  "q12": [
+    {
+      "step": 1,
+      "paper_id": "2112.04426",
+      "role": "theory",
+      "reason": "RETRO is the foundational retrieval-augmented language model, so it explains what a RAG system is made of (retriever, chunks, conditioning) before you can decide what to evaluate in one.",
+      "quote": "We enhance auto-regressive language models by conditioning on document chunks retrieved from a large corpus, based on local similarity with preceding tokens."
+    },
+    {
+      "step": 2,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives background on how language-model reasoning is studied and compared, which helps you see why RAG evaluations often focus on reasoning-heavy and multi-step tasks.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 3,
+      "paper_id": "2305.06983",
+      "role": "method",
+      "reason": "FLARE extends basic RAG to deciding when and what to retrieve, and it shows how to evaluate a RAG system against baselines on several long-form knowledge-intensive datasets.",
+      "quote": "We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets."
+    },
+    {
+      "step": 4,
+      "paper_id": "2401.18059",
+      "role": "method",
+      "reason": "RAPTOR introduces tree-structured retrieval and demonstrates controlled experiments against traditional retrieval-augmented LMs, a useful template for designing comparative RAG evaluations.",
+      "quote": "Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks."
+    },
+    {
+      "step": 5,
+      "paper_id": "2310.06117",
+      "role": "application",
+      "reason": "Step-Back Prompting is evaluated across Knowledge QA and multi-hop benchmarks, so read it last for examples of benchmarks you could reuse to test RAG pipelines.",
+      "quote": "observe substantial performance gains on various challenging reasoning-intensive tasks including STEM, Knowledge QA, and Multi-Hop Reasoning."
+    }
+  ],
+  "q13": [
+    {
+      "step": 1,
+      "paper_id": "2002.08909",
+      "role": "theory",
+      "reason": "REALM lays out the core motivation for retrieval augmentation: knowledge stored implicitly in parameters versus a modular retriever over a large corpus, which frames the whole question.",
+      "quote": "However, this knowledge is stored implicitly in the parameters of a neural network, requiring ever-larger networks to cover more facts."
+    },
+    {
+      "step": 2,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "Fusion-in-Decoder shows a simple way to feed retrieved passages to a generative model, directly illustrating how retrieval supplies documents instead of more parameters.",
+      "quote": "In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence."
+    },
+    {
+      "step": 3,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO scales retrieval to trillions of tokens and notably shows that pre-trained transformers can be retrofitted with retrieval, closest to the 'without retraining' goal.",
+      "quote": "We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance."
+    },
+    {
+      "step": 4,
+      "paper_id": "2302.04761",
+      "role": "application",
+      "reason": "Toolformer extends the idea by letting a model call search engines and Q&A systems as tools, an alternative route to external document access once retrieval basics are clear.",
+      "quote": "We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar."
+    },
+    {
+      "step": 5,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is read last as a contrasting lightweight adaptation technique that keeps the model frozen, useful context but not itself a document-access method.",
+      "quote": "which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)."
+    }
+  ],
+  "q14": [
+    {
+      "step": 1,
+      "paper_id": "1902.00751",
+      "role": "theory",
+      "reason": "This paper lays out why full fine-tuning is costly and introduces the core idea of freezing the base model and training only small added modules, which is the foundation LoRA builds on.",
+      "quote": "However, in the presence of many downstream tasks, fine-tuning is parameter inefficient: an entire new model is required for every task."
+    },
+    {
+      "step": 2,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit shows another simple way to cut fine-tuning cost by updating only bias terms, which helps the student see the range of parameter-efficient strategies before reaching low-rank adapters.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    },
+    {
+      "step": 3,
+      "paper_id": "2104.08691",
+      "role": "method",
+      "reason": "Prompt tuning adds a further frozen-model approach and explains the serving and sharing cost benefits, so the student has fuller context for comparing LoRA with other methods.",
+      "quote": "the ability to reuse one frozen model for multiple downstream tasks can ease this burden"
+    },
+    {
+      "step": 4,
+      "paper_id": "2402.12354",
+      "role": "method",
+      "reason": "This is the paper that addresses the question most directly: it describes how LoRA trains adapter matrices A and B and how a better learning-rate choice makes it cheaper and faster.",
+      "quote": "LoRA$+$ improves performance (1-2 $\\%$ improvements) and finetuning speed (up to $\\sim$ 2X SpeedUp), at the same computational cost as LoRA."
+    },
+    {
+      "step": 5,
+      "paper_id": "2007.01282",
+      "role": "application",
+      "reason": "This retrieval-augmented question-answering paper is only loosely related to the question; it is useful mainly as optional context on why very large models are expensive to train.",
+      "quote": "this approach requires to use models with billions of parameters, which are expensive to train and query."
+    }
+  ],
+  "q15": [
+    {
+      "step": 1,
+      "paper_id": "2101.00190",
+      "role": "theory",
+      "reason": "Prefix-tuning sets up the core motivation (full fine-tuning stores a full copy per task) and directly compares a lightweight frozen-model alternative against full fine-tuning, giving the foundation for the rest.",
+      "quote": "Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters"
+    },
+    {
+      "step": 2,
+      "paper_id": "2104.08691",
+      "role": "method",
+      "reason": "Prompt tuning simplifies prefix tuning and shows how its gap to full model tuning closes with model scale, building directly on the first paper.",
+      "quote": "as models exceed billions of parameters, our method \"closes the gap\" and matches the strong performance of model tuning (where all model weights are tuned)."
+    },
+    {
+      "step": 3,
+      "paper_id": "2110.07602",
+      "role": "method",
+      "reason": "P-Tuning v2 extends deep prefix/prompt tuning to NLU and shows it can match fine-tuning across scales, resolving the scale limitation from the previous paper.",
+      "quote": "properly optimized prompt tuning can be universally effective across a wide range of model scales and NLU tasks. It matches the performance of finetuning"
+    },
+    {
+      "step": 4,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit offers a contrasting parameter-efficient approach (tuning only biases) and gives insight into why lightweight methods can rival full fine-tuning.",
+      "quote": "they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge."
+    },
+    {
+      "step": 5,
+      "paper_id": "2402.09353",
+      "role": "method",
+      "reason": "DoRA is the most recent work, analyzing the remaining accuracy gap between LoRA-style adapters and full fine-tuning and proposing a fix, so it is best read last after the earlier comparisons.",
+      "quote": "there still often exists an accuracy gap between these methods and full fine-tuning (FT). In this work, we first introduce a novel weight decomposition analysis"
+    }
+  ],
+  "q16": [
+    {
+      "step": 1,
+      "paper_id": "1902.00751",
+      "role": "theory",
+      "reason": "None of these papers covers quantization, so start here with the foundational idea that underlies memory-light fine-tuning: freeze the large model and train only small adapter modules.",
+      "quote": "The parameters of the original network remain fixed, yielding a high degree of parameter sharing."
+    },
+    {
+      "step": 2,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is another way to keep the base model frozen while training about 0.1% of its parameters, which helps explain how fine-tuning can fit on limited hardware.",
+      "quote": "keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    },
+    {
+      "step": 3,
+      "paper_id": "2205.12410",
+      "role": "method",
+      "reason": "AdaMix builds on adapters and introduces LoRA-style low-rank updates, the technique that quantized fine-tuning approaches on single GPUs build upon, so it is easier to follow after the first two papers.",
+      "quote": "AdaMix can leverage a mixture of adapters like Houlsby or a mixture of low rank decomposition matrices like LoRA"
+    },
+    {
+      "step": 4,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO shows a different way to cut hardware needs, using a smaller model plus retrieval instead of a larger model, and it can be retrofitted onto pre-trained transformers.",
+      "quote": "We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance."
+    },
+    {
+      "step": 5,
+      "paper_id": "2301.12652",
+      "role": "application",
+      "reason": "REPLUG comes last because it applies retrieval to a frozen black-box model, a cheap option worth considering when even parameter-efficient fine-tuning is not feasible on your GPU.",
+      "quote": "REPLUG simply prepends retrieved documents to the input for the frozen black-box LM."
+    }
+  ],
+  "q17": [
+    {
+      "step": 1,
+      "paper_id": "2303.15647",
+      "role": "theory",
+      "reason": "This survey gives the taxonomy of PEFT families and practical recommendations, directly answering which method to choose and how families differ.",
+      "quote": "We provide a taxonomy that covers a broad range of methods and present a detailed method comparison with a specific focus on real-life efficiency"
+    },
+    {
+      "step": 2,
+      "paper_id": "1902.00751",
+      "role": "method",
+      "reason": "The adapter paper introduces the foundational additive PEFT family and the core motivation of freezing the base model, which grounds later methods.",
+      "quote": "Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones."
+    },
+    {
+      "step": 3,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit illustrates the selective/sparse family, contrasting with adapters by tuning only existing bias terms rather than adding modules.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    },
+    {
+      "step": 4,
+      "paper_id": "2402.12354",
+      "role": "method",
+      "reason": "LoRA+ explains the low-rank reparameterization family and a simple learning-rate fix, which is easier to grasp before the more structural DoRA extension.",
+      "quote": "this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen ratio"
+    },
+    {
+      "step": 5,
+      "paper_id": "2402.09353",
+      "role": "method",
+      "reason": "DoRA extends LoRA by decomposing weights into magnitude and direction and evaluates it across LLM and vision-language tasks, making it a natural final, most advanced option to consider.",
+      "quote": "DoRA decomposes the pre-trained weight into two components, magnitude and direction, for fine-tuning, specifically employing LoRA for directional updates"
+    }
+  ],
+  "q18": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the big picture of reasoning with language model prompting, so the student has context before reading about chain-of-thought specifically.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2201.11903",
+      "role": "method",
+      "reason": "This is the original chain-of-thought paper and answers the question directly: it explains intermediate reasoning steps and shows the method relies on a few worked exemplars in the prompt.",
+      "quote": "a simple method called chain of thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting."
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.09687",
+      "role": "method",
+      "reason": "Graph of Thoughts generalizes chain-of-thought into arbitrary graphs of reasoning, so it is easiest to follow once the linear chain idea is clear.",
+      "quote": "advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT)."
+    },
+    {
+      "step": 4,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification extends the idea of step-by-step deliberation to self-checking answers, showing another way structured intermediate steps improve model outputs.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 5,
+      "paper_id": "2305.14257",
+      "role": "application",
+      "reason": "This paper applies structured multi-stage prompting to web navigation, so it works best as a final example of these ideas used in a practical domain.",
+      "quote": "we particularly demonstrate its efficacy in the complex domain of web navigation where a full observation often contains redundant and irrelevant information."
+    }
+  ],
+  "q19": [
+    {
+      "step": 1,
+      "paper_id": "2201.11903",
+      "role": "theory",
+      "reason": "Chain-of-Thought is the foundational single-path reasoning idea that the multi-path methods build on, so it should be read first.",
+      "quote": "We explore how generating a chain of thought -- a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning."
+    },
+    {
+      "step": 2,
+      "paper_id": "2305.10601",
+      "role": "method",
+      "reason": "Tree of Thoughts directly answers the question by generalizing chain of thought to explore and evaluate multiple reasoning paths with lookahead and backtracking.",
+      "quote": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action"
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.09687",
+      "role": "method",
+      "reason": "Graph of Thoughts extends the tree structure into arbitrary graphs that combine and refine thoughts, so it is easiest to understand after ToT.",
+      "quote": "advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT)."
+    },
+    {
+      "step": 4,
+      "paper_id": "2309.11495",
+      "role": "application",
+      "reason": "Chain-of-Verification applies the deliberation idea to a practical problem, hallucination, showing how a model can check and revise its own reasoning rather than trusting a single draft.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 5,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit covers parameter-efficient fine-tuning and is unrelated to exploring reasoning paths, so it is optional reading for last.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    }
+  ],
+  "q20": [
+    {
+      "step": 1,
+      "paper_id": "2201.11903",
+      "role": "theory",
+      "reason": "Chain-of-thought prompting is the foundation for step-by-step reasoning on math word problems, which program-aided approaches build on.",
+      "quote": "achieves state of the art accuracy on the GSM8K benchmark of math word problems, surpassing even finetuned GPT-3 with a verifier."
+    },
+    {
+      "step": 2,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "Toolformer shows how a language model learns to call external tools such as a calculator, the core idea behind offloading computation to an interpreter.",
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass"
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.08155",
+      "role": "application",
+      "reason": "AutoGen applies tool use and code execution in multi-agent conversations, including mathematics problem solving, showing how interpreters are used in practice.",
+      "quote": "Both natural language and computer code can be used to program flexible conversation patterns for different applications."
+    },
+    {
+      "step": 4,
+      "paper_id": "2301.12652",
+      "role": "method",
+      "reason": "REPLUG covers a different kind of augmentation, retrieval for a black-box LM, which is useful context but only tangential to interpreter use.",
+      "quote": "REPLUG simply prepends retrieved documents to the input for the frozen black-box LM."
+    },
+    {
+      "step": 5,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit concerns parameter-efficient fine-tuning and is least relevant to interpreter-based math solving, so it comes last as optional background.",
+      "quote": "a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    }
+  ],
+  "q21": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the big picture on how prompting elicits reasoning in language models, which is the background for self-checking and refinement techniques.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification answers the question most directly: the model drafts an answer, fact-checks it with verification questions, and then revises it.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 3,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "After seeing self-verification, the student can look at a complementary way to reduce errors: grounding answers in retrieved evidence passages.",
+      "quote": "we investigate how much these models can benefit from retrieving text passages, potentially containing evidence."
+    },
+    {
+      "step": 4,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit is only loosely related to self-correction, but it shows a cheap way to adapt a model, which helps the student see that fine-tuning is an alternative route to better answers.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    },
+    {
+      "step": 5,
+      "paper_id": "2009.03300",
+      "role": "application",
+      "reason": "MMLU is a benchmark for evaluating models across many tasks, and it shows that models often fail to recognize their own mistakes, which motivates checking and refining answers.",
+      "quote": "Models also have lopsided performance and frequently do not know when they are wrong."
+    }
+  ],
+  "q22": [
+    {
+      "step": 1,
+      "paper_id": "2101.11718",
+      "role": "theory",
+      "reason": "BOLD directly answers the question by introducing a dataset and metrics for toxicity and social bias in open-ended generation, giving the core framing for the rest.",
+      "quote": "we introduce the Bias in Open-Ended Language Generation Dataset (BOLD), a large-scale dataset that consists of 23,679 English text generation prompts"
+    },
+    {
+      "step": 2,
+      "paper_id": "2005.00614",
+      "role": "method",
+      "reason": "This paper deepens the student's understanding of how bias is measured by decomposing gender bias into multiple dimensions and building classifiers usable for generative models.",
+      "quote": "we propose a general framework that decomposes gender bias in text along several pragmatic and semantic dimensions"
+    },
+    {
+      "step": 3,
+      "paper_id": "2110.08193",
+      "role": "application",
+      "reason": "BBQ extends bias benchmarking to model outputs in question answering, offering a complementary dataset to compare against open-ended generation benchmarks.",
+      "quote": "We introduce the Bias Benchmark for QA (BBQ), a dataset of question sets constructed by the authors that highlight attested social biases"
+    },
+    {
+      "step": 4,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification addresses a different failure of open-ended generation, hallucination rather than bias, so it is only tangential context on evaluating and correcting generated text.",
+      "quote": "We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft"
+    },
+    {
+      "step": 5,
+      "paper_id": "2007.01282",
+      "role": "application",
+      "reason": "This retrieval-augmented QA paper is least relevant to toxicity or bias datasets and can be read last, if at all, as background on generative models.",
+      "quote": "we investigate how much these models can benefit from retrieving text passages, potentially containing evidence"
+    }
+  ],
+  "q23": [
+    {
+      "step": 1,
+      "paper_id": "2201.11903",
+      "role": "theory",
+      "reason": "Chain-of-thought prompting is the foundational black-box idea that you can elicit a model's intermediate reasoning purely through prompts, which the verification methods that follow build on.",
+      "quote": "a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning"
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This paper answers your question most directly: it uses only prompting to make the model fact-check its own draft, which detects and corrects hallucinations without touching the model's internals.",
+      "quote": "the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft"
+    },
+    {
+      "step": 3,
+      "paper_id": "2401.15884",
+      "role": "method",
+      "reason": "After self-verification, this paper shows an external check: a lightweight evaluator scores the retrieved evidence and outputs a confidence signal, which helps flag when generation is likely to go wrong.",
+      "quote": "a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree"
+    },
+    {
+      "step": 4,
+      "paper_id": "2308.09687",
+      "role": "method",
+      "reason": "Graph of Thoughts generalizes chain-of-thought into networks of thoughts with feedback loops, so it is a natural extension once you understand prompt-based reasoning and self-checking, though it is less directly about hallucination detection.",
+      "quote": "This approach enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops."
+    },
+    {
+      "step": 5,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is peripheral to your question, since it adapts a frozen model through learned prefix vectors rather than detecting hallucinations, so read it last as background on lightweight model adaptation.",
+      "quote": "keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    }
+  ],
+  "q24": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey provides background on reasoning with prompting, the abilities that many broad LLM benchmarks aim to measure, giving the student context before reading specific benchmark papers.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2303.15647",
+      "role": "theory",
+      "reason": "This overview shows how systematic head-to-head comparisons across many methods and model scales are designed, which is a useful conceptual frame for comparing models on shared benchmarks.",
+      "quote": "We also conduct an extensive head-to-head experimental comparison of 15 diverse PEFT methods, evaluating their performance and efficiency on models up to 11B parameters."
+    },
+    {
+      "step": 3,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "This paper introduces a retrieval-augmented generative method and shows how a method's performance is reported against standard open benchmarks, illustrating how leaderboard results are obtained.",
+      "quote": "We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2210.03057",
+      "role": "application",
+      "reason": "This paper builds a new benchmark (MGSM) and uses it to compare LLMs across model scales and languages, a concrete example of benchmark-based evaluation.",
+      "quote": "We introduce the Multilingual Grade School Math (MGSM) benchmark, by manually translating 250 grade-school math problems from the GSM8K dataset"
+    },
+    {
+      "step": 5,
+      "paper_id": "2308.03688",
+      "role": "application",
+      "reason": "AgentBench answers the question most directly: it is a multi-dimensional benchmark that compares many commercial and open-source LLMs side by side, so it makes a good capstone.",
+      "quote": "Our extensive test over \\num API-based and open-sourced (OSS) LLMs shows that, while top commercial LLMs present a strong ability of acting as agents"
+    }
+  ],
+  "q25": [
+    {
+      "step": 1,
+      "paper_id": "2009.03300",
+      "role": "theory",
+      "reason": "Before asking whether a model can grade another model, you need a picture of how model answers are normally scored, and this multitask benchmark shows standard fixed-answer evaluation and its limits.",
+      "quote": "By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks"
+    },
+    {
+      "step": 2,
+      "paper_id": "2109.07958",
+      "role": "theory",
+      "reason": "This benchmark moves from multiple-choice accuracy to judging whether free-form generated answers are truthful, which is exactly the kind of grading a judge model would need to do.",
+      "quote": "We propose a benchmark to measure whether a language model is truthful in generating answers to questions."
+    },
+    {
+      "step": 3,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This is the closest of the five to your question: a language model checks and corrects answers, though here it verifies its own responses rather than another model's.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 4,
+      "paper_id": "2005.00614",
+      "role": "method",
+      "reason": "This paper shows a different kind of automatic judge, trained classifiers that assess generated text along one dimension (gender bias), which broadens the idea of model-based grading beyond factual correctness.",
+      "quote": "such as controlling for gender bias in generative models, detecting gender bias in arbitrary text"
+    },
+    {
+      "step": 5,
+      "paper_id": "2007.01282",
+      "role": "application",
+      "reason": "This open-domain question-answering system says nothing about judging, but it shows the kind of answer-generating model whose outputs a judge would grade, so read it last as optional context.",
+      "quote": "This is evidence that generative models are good at aggregating and combining evidence from multiple passages."
+    }
+  ]
+}

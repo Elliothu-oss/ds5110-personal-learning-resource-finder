@@ -1,0 +1,189 @@
+{
+  "question": "How can a model check and refine its own answers to reduce mistakes?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2007.01282",
+      "score": 0.3884541392326355
+    },
+    {
+      "paper_id": "2309.11495",
+      "score": 0.27634692192077637
+    },
+    {
+      "paper_id": "2212.09597",
+      "score": 0.2507202625274658
+    },
+    {
+      "paper_id": "2009.03300",
+      "score": 0.2469368726015091
+    },
+    {
+      "paper_id": "2106.10199",
+      "score": 0.22530558705329895
+    }
+  ],
+  "presented_order": [
+    "2106.10199",
+    "2009.03300",
+    "2007.01282",
+    "2212.09597",
+    "2309.11495"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the big picture of how prompting elicits reasoning in language models, the background needed before studying self-verification techniques.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "This paper directly answers the question by introducing a method in which a model drafts, fact-checks and revises its own answer to cut hallucinations.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 3,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "Retrieving evidence passages is a complementary way to ground and correct answers, which contrasts usefully with purely self-driven verification.",
+      "quote": "we investigate how much these models can benefit from retrieving text passages, potentially containing evidence."
+    },
+    {
+      "step": 4,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit is only loosely related to self-checking; it is useful context for how cheaply a model's behavior can be adjusted through fine-tuning rather than through self-refinement.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    },
+    {
+      "step": 5,
+      "paper_id": "2009.03300",
+      "role": "application",
+      "reason": "This benchmark shows that models often fail to recognize their own errors, which motivates self-verification and provides a way to evaluate whether refinement reduces mistakes.",
+      "quote": "Models also have lopsided performance and frequently do not know when they are wrong."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:32:47+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How can a model check and refine its own answers to reduce mistakes?\n\nRetrieved papers (in no particular order):\n\n[2106.10199] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models (2021)\nAbstract: We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.\n\n[2009.03300] Measuring Massive Multitask Language Understanding (2020)\nAbstract: We propose a new test to measure a text model's multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2212.09597] Reasoning with Language Model Prompting: A Survey (2022)\nAbstract: Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at this https URL (updated periodically).\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAeNDUsGo4qEry5U2UN",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the big picture of how prompting elicits reasoning in language models, the background needed before studying self-verification techniques.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"This paper directly answers the question by introducing a method in which a model drafts, fact-checks and revises its own answer to cut hallucinations.\",\"quote\":\"We study the ability of language models to deliberate on the responses they give in order to correct their mistakes.\"},{\"step\":3,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"Retrieving evidence passages is a complementary way to ground and correct answers, which contrasts usefully with purely self-driven verification.\",\"quote\":\"we investigate how much these models can benefit from retrieving text passages, potentially containing evidence.\"},{\"step\":4,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit is only loosely related to self-checking; it is useful context for how cheaply a model's behavior can be adjusted through fine-tuning rather than through self-refinement.\",\"quote\":\"We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified.\"},{\"step\":5,\"paper_id\":\"2009.03300\",\"role\":\"application\",\"reason\":\"This benchmark shows that models often fail to recognize their own errors, which motivates self-verification and provides a way to evaluate whether refinement reduces mistakes.\",\"quote\":\"Models also have lopsided performance and frequently do not know when they are wrong.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2274,
+          "output_tokens": 576,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the big picture of how prompting elicits reasoning in language models, the background needed before studying self-verification techniques.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"This paper directly answers the question by introducing a method in which a model drafts, fact-checks and revises its own answer to cut hallucinations.\",\"quote\":\"We study the ability of language models to deliberate on the responses they give in order to correct their mistakes.\"},{\"step\":3,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"Retrieving evidence passages is a complementary way to ground and correct answers, which contrasts usefully with purely self-driven verification.\",\"quote\":\"we investigate how much these models can benefit from retrieving text passages, potentially containing evidence.\"},{\"step\":4,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit is only loosely related to self-checking; it is useful context for how cheaply a model's behavior can be adjusted through fine-tuning rather than through self-refinement.\",\"quote\":\"We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified.\"},{\"step\":5,\"paper_id\":\"2009.03300\",\"role\":\"application\",\"reason\":\"This benchmark shows that models often fail to recognize their own errors, which motivates self-verification and provides a way to evaluate whether refinement reduces mistakes.\",\"quote\":\"Models also have lopsided performance and frequently do not know when they are wrong.\"}]}",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question": "When should a language model decide to retrieve, and how can it check whether the retrieved text is useful?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2101.00190",
+      "score": 0.30754512548446655
+    },
+    {
+      "paper_id": "2106.10199",
+      "score": 0.2919546663761139
+    },
+    {
+      "paper_id": "2401.15884",
+      "score": 0.2571553885936737
+    },
+    {
+      "paper_id": "2309.11495",
+      "score": 0.24869614839553833
+    },
+    {
+      "paper_id": "2302.04761",
+      "score": 0.24210616946220398
+    }
+  ],
+  "presented_order": [
+    "2302.04761",
+    "2309.11495",
+    "2401.15884",
+    "2106.10199",
+    "2101.00190"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2302.04761",
+      "role": "theory",
+      "reason": "Toolformer establishes the foundational idea that a model can learn when to call external tools such as search engines, directly addressing the 'when to retrieve' part of the question.",
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass"
+    },
+    {
+      "step": 2,
+      "paper_id": "2401.15884",
+      "role": "method",
+      "reason": "CRAG directly answers how to check retrieved text, using a retrieval evaluator whose confidence decides which retrieval actions to take, so it builds naturally on the idea of deciding when to retrieve.",
+      "quote": "a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree"
+    },
+    {
+      "step": 3,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification extends the theme of checking usefulness by having the model fact-check its own draft with verification questions, a complementary verification strategy.",
+      "quote": "plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses"
+    },
+    {
+      "step": 4,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is peripheral to retrieval, but it offers a lightweight way to adapt a frozen model, which is useful if the student later trains retrieval-aware behaviors cheaply.",
+      "quote": "keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    },
+    {
+      "step": 5,
+      "paper_id": "2106.10199",
+      "role": "application",
+      "reason": "BitFit is the least relevant paper, but read last its empirical study of bias-only fine-tuning shows how much adaptation is possible with minimal parameter changes.",
+      "quote": "applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model"
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:28:56+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: When should a language model decide to retrieve, and how can it check whether the retrieved text is useful?\n\nRetrieved papers (in no particular order):\n\n[2302.04761] Toolformer: Language Models Can Teach Themselves to Use Tools (2023)\nAbstract: Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar. Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation.\n\n[2401.15884] Corrective Retrieval Augmented Generation (2024)\nAbstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the Corrective Retrieval Augmented Generation (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return sub-optimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-then-recompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on four datasets covering short- and long-form generation tasks show that CRAG can significantly improve the performance of RAG-based approaches.\n\n[2106.10199] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models (2021)\nAbstract: We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.\n\n[2101.00190] Prefix-Tuning: Optimizing Continuous Prompts for Generation (2021)\nAbstract: Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAMJw5D85mxZYHt4w1f",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2302.04761\",\"role\":\"theory\",\"reason\":\"Toolformer establishes the foundational idea that a model can learn when to call external tools such as search engines, directly addressing the 'when to retrieve' part of the question.\",\"quote\":\"We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass\"},{\"step\":2,\"paper_id\":\"2401.15884\",\"role\":\"method\",\"reason\":\"CRAG directly answers how to check retrieved text, using a retrieval evaluator whose confidence decides which retrieval actions to take, so it builds naturally on the idea of deciding when to retrieve.\",\"quote\":\"a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree\"},{\"step\":3,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"Chain-of-Verification extends the theme of checking usefulness by having the model fact-check its own draft with verification questions, a complementary verification strategy.\",\"quote\":\"plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses\"},{\"step\":4,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is peripheral to retrieval, but it offers a lightweight way to adapt a frozen model, which is useful if the student later trains retrieval-aware behaviors cheaply.\",\"quote\":\"keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)\"},{\"step\":5,\"paper_id\":\"2106.10199\",\"role\":\"application\",\"reason\":\"BitFit is the least relevant paper, but read last its empirical study of bias-only fine-tuning shows how much adaptation is possible with minimal parameter changes.\",\"quote\":\"applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2687,
+          "output_tokens": 663,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2302.04761\",\"role\":\"theory\",\"reason\":\"Toolformer establishes the foundational idea that a model can learn when to call external tools such as search engines, directly addressing the 'when to retrieve' part of the question.\",\"quote\":\"We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass\"},{\"step\":2,\"paper_id\":\"2401.15884\",\"role\":\"method\",\"reason\":\"CRAG directly answers how to check retrieved text, using a retrieval evaluator whose confidence decides which retrieval actions to take, so it builds naturally on the idea of deciding when to retrieve.\",\"quote\":\"a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree\"},{\"step\":3,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"Chain-of-Verification extends the theme of checking usefulness by having the model fact-check its own draft with verification questions, a complementary verification strategy.\",\"quote\":\"plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses\"},{\"step\":4,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is peripheral to retrieval, but it offers a lightweight way to adapt a frozen model, which is useful if the student later trains retrieval-aware behaviors cheaply.\",\"quote\":\"keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)\"},{\"step\":5,\"paper_id\":\"2106.10199\",\"role\":\"application\",\"reason\":\"BitFit is the least relevant paper, but read last its empirical study of bias-only fine-tuning shows how much adaptation is possible with minimal parameter changes.\",\"quote\":\"applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model\"}]}",
+      "errors": []
+    }
+  ]
+}

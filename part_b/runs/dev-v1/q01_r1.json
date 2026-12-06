@@ -1,0 +1,189 @@
+{
+  "question": "I want to learn how to build an AI agent",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2302.04761",
+      "score": 0.30615532398223877
+    },
+    {
+      "paper_id": "2311.12983",
+      "score": 0.2826361656188965
+    },
+    {
+      "paper_id": "2308.08155",
+      "score": 0.2587210536003113
+    },
+    {
+      "paper_id": "2212.09597",
+      "score": 0.24348756670951843
+    },
+    {
+      "paper_id": "2307.13854",
+      "score": 0.23455855250358582
+    }
+  ],
+  "presented_order": [
+    "2307.13854",
+    "2308.08155",
+    "2311.12983",
+    "2302.04761",
+    "2212.09597"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the background on how language models reason via prompting, which is the core capability an LLM-based agent relies on before adding tools or multiple agents.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2302.04761",
+      "role": "method",
+      "reason": "After learning about reasoning, the student should see how a language model learns to call external tools, a key building block that turns a model into an agent.",
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass"
+    },
+    {
+      "step": 3,
+      "paper_id": "2308.08155",
+      "role": "method",
+      "reason": "AutoGen directly answers how to build agents in practice, giving a framework that combines LLMs, tools and human input into conversing multi-agent applications.",
+      "quote": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2307.13854",
+      "role": "application",
+      "reason": "WebArena offers a realistic environment for building and testing web agents, which shows the student how agents built with reasoning-before-acting perform on real tasks.",
+      "quote": "We experiment with several baseline agents, integrating recent techniques such as reasoning before acting."
+    },
+    {
+      "step": 5,
+      "paper_id": "2311.12983",
+      "role": "application",
+      "reason": "GAIA comes last as a general benchmark for judging whether an agent has the full mix of reasoning, browsing and tool-use skills covered in the earlier papers.",
+      "quote": "GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "f4bd41bf37fddc84e9cf2c03b581e4a1b8273dedffba9184226bf85a08debfdb",
+  "timestamp": "2026-12-03T04:21:53+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: I want to learn how to build an AI agent\n\nRetrieved papers (in no particular order):\n\n[2307.13854] WebArena: A Realistic Web Environment for Building Autonomous Agents (2023)\nAbstract: With advances in generative AI, there is now potential for autonomous agents to manage daily tasks via natural language commands. However, current agents are primarily created and tested in simplified synthetic environments, leading to a disconnect with real-world scenarios. In this paper, we build an environment for language-guided agents that is highly realistic and reproducible. Specifically, we focus on agents that perform tasks on the web, and create an environment with fully functional websites from four common domains: e-commerce, social forum discussions, collaborative software development, and content management. Our environment is enriched with tools (e.g., a map) and external knowledge bases (e.g., user manuals) to encourage human-like task-solving. Building upon our environment, we release a set of benchmark tasks focusing on evaluating the functional correctness of task completions. The tasks in our benchmark are diverse, long-horizon, and designed to emulate tasks that humans routinely perform on the internet. We experiment with several baseline agents, integrating recent techniques such as reasoning before acting. The results demonstrate that solving complex tasks is challenging: our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%. These results highlight the need for further development of robust agents, that current state-of-the-art large language models are far from perfect performance in these real-life tasks, and that WebArena can be used to measure such progress.\n\n[2308.08155] AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (2023)\nAbstract: AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks. AutoGen agents are customizable, conversable, and can operate in various modes that employ combinations of LLMs, human inputs, and tools. Using AutoGen, developers can also flexibly define agent interaction behaviors. Both natural language and computer code can be used to program flexible conversation patterns for different applications. AutoGen serves as a generic infrastructure to build diverse applications of various complexities and LLM capacities. Empirical studies demonstrate the effectiveness of the framework in many example applications, with domains ranging from mathematics, coding, question answering, operations research, online decision-making, entertainment, etc.\n\n[2311.12983] GAIA: a benchmark for General AI Assistants (2023)\nAbstract: We introduce GAIA, a benchmark for General AI Assistants that, if solved, would represent a milestone in AI research. GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency. GAIA questions are conceptually simple for humans yet challenging for most advanced AIs: we show that human respondents obtain 92\\% vs. 15\\% for GPT-4 equipped with plugins. This notable performance disparity contrasts with the recent trend of LLMs outperforming humans on tasks requiring professional skills in e.g. law or chemistry. GAIA's philosophy departs from the current trend in AI benchmarks suggesting to target tasks that are ever more difficult for humans. We posit that the advent of Artificial General Intelligence (AGI) hinges on a system's capability to exhibit similar robustness as the average human does on such questions. Using GAIA's methodology, we devise 466 questions and their answer. We release our questions while retaining answers to 300 of them to power a leader-board available at this https URL.\n\n[2302.04761] Toolformer: Language Models Can Teach Themselves to Use Tools (2023)\nAbstract: Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar. Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.\n\n[2212.09597] Reasoning with Language Model Prompting: A Survey (2022)\nAbstract: Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at this https URL (updated periodically)."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011Che9p7cZSsKeijiTN71rY",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the background on how language models reason via prompting, which is the core capability an LLM-based agent relies on before adding tools or multiple agents.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2302.04761\",\"role\":\"method\",\"reason\":\"After learning about reasoning, the student should see how a language model learns to call external tools, a key building block that turns a model into an agent.\",\"quote\":\"We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass\"},{\"step\":3,\"paper_id\":\"2308.08155\",\"role\":\"method\",\"reason\":\"AutoGen directly answers how to build agents in practice, giving a framework that combines LLMs, tools and human input into conversing multi-agent applications.\",\"quote\":\"AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.\"},{\"step\":4,\"paper_id\":\"2307.13854\",\"role\":\"application\",\"reason\":\"WebArena offers a realistic environment for building and testing web agents, which shows the student how agents built with reasoning-before-acting perform on real tasks.\",\"quote\":\"We experiment with several baseline agents, integrating recent techniques such as reasoning before acting.\"},{\"step\":5,\"paper_id\":\"2311.12983\",\"role\":\"application\",\"reason\":\"GAIA comes last as a general benchmark for judging whether an agent has the full mix of reasoning, browsing and tool-use skills covered in the earlier papers.\",\"quote\":\"GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2745,
+          "output_tokens": 618,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the background on how language models reason via prompting, which is the core capability an LLM-based agent relies on before adding tools or multiple agents.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2302.04761\",\"role\":\"method\",\"reason\":\"After learning about reasoning, the student should see how a language model learns to call external tools, a key building block that turns a model into an agent.\",\"quote\":\"We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass\"},{\"step\":3,\"paper_id\":\"2308.08155\",\"role\":\"method\",\"reason\":\"AutoGen directly answers how to build agents in practice, giving a framework that combines LLMs, tools and human input into conversing multi-agent applications.\",\"quote\":\"AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.\"},{\"step\":4,\"paper_id\":\"2307.13854\",\"role\":\"application\",\"reason\":\"WebArena offers a realistic environment for building and testing web agents, which shows the student how agents built with reasoning-before-acting perform on real tasks.\",\"quote\":\"We experiment with several baseline agents, integrating recent techniques such as reasoning before acting.\"},{\"step\":5,\"paper_id\":\"2311.12983\",\"role\":\"application\",\"reason\":\"GAIA comes last as a general benchmark for judging whether an agent has the full mix of reasoning, browsing and tool-use skills covered in the earlier papers.\",\"quote\":\"GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency.\"}]}",
+      "errors": []
+    }
+  ]
+}
