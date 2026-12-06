@@ -36,7 +36,7 @@ The model runs are done: 65 recorded calls (5 development questions, then 20 tes
 
 | Done | Pending |
 | --- | --- |
-| `shared/questions.csv` (5 dev, 20 test, locked in commit `2a651c8`) and `question_topics.csv` | Yanglin’s sheets, optional second rater: `human/rankings_yanglin.csv` and `human/relevance_yanglin.csv`, independently and before looking at any plan, then rerun `evaluate.py` and `render_results.py` |
+| `shared/questions.csv` (5 dev, 20 test, locked in commit `e4e65d3`) and `question_topics.csv` | Yanglin’s sheets, optional second rater: `human/rankings_yanglin.csv` and `human/relevance_yanglin.csv`, independently and before looking at any plan, then rerun `evaluate.py` and `render_results.py` |
 | `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Team review of `report.md`, `slides.md` and the AI-use disclosure |
 | `plan.py` (`get_plan`), `prompt.json` (version 1, frozen 2026-12-02), `run_plans.py`, `freeze_prompt.py`, `runs/` | Open the pull request for `thilo/direction` |
 | `plans.json`, `cache.json`, `metrics.json`, `figures/` | |

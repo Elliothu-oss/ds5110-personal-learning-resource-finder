@@ -2,7 +2,7 @@
 
 ## Questions
 
-We wrote 25 learning questions, five per topic, in `shared/questions.csv`. The five development questions are Yanglin’s practice probes, one per topic, and include the demo question “I want to learn how to build an AI agent”. The 20 test questions were written and committed before any test output was inspected (commit `2a651c8`) and were not used to tune anything. `part_b/question_topics.csv` records the topic each question was written for.
+We wrote 25 learning questions, five per topic, in `shared/questions.csv`. The five development questions are Yanglin’s practice probes, one per topic, and include the demo question “I want to learn how to build an AI agent”. The 20 test questions were written and committed before any test output was inspected (commit `e4e65d3`) and were not used to tune anything. `part_b/question_topics.csv` records the topic each question was written for.
 
 ## Search
 
