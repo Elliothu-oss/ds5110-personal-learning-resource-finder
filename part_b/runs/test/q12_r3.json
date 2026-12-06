@@ -1,0 +1,194 @@
+{
+  "question": "How do I evaluate a retrieval-augmented generation system?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2112.04426",
+      "score": 0.2975878417491913
+    },
+    {
+      "paper_id": "2401.18059",
+      "score": 0.20205429196357727
+    },
+    {
+      "paper_id": "2305.06983",
+      "score": 0.2013525664806366
+    },
+    {
+      "paper_id": "2310.06117",
+      "score": 0.2007373720407486
+    },
+    {
+      "paper_id": "2212.09597",
+      "score": 0.19954043626785278
+    }
+  ],
+  "presented_order": [
+    "2401.18059",
+    "2212.09597",
+    "2112.04426",
+    "2310.06117",
+    "2305.06983"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO is the earliest and most foundational retrieval-augmented model in the set, so it introduces what a RAG system is and how it is first evaluated, both on language modeling and on downstream tasks like question answering.",
+      "quote": "After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering."
+    },
+    {
+      "step": 2,
+      "paper_id": "2305.06983",
+      "role": "method",
+      "reason": "FLARE gives a generalized view of retrieve-and-generate pipelines and shows how to compare a RAG method against baselines on long-form generation tasks, which is a direct model for evaluating a RAG system.",
+      "quote": "We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets."
+    },
+    {
+      "step": 3,
+      "paper_id": "2401.18059",
+      "role": "method",
+      "reason": "RAPTOR extends retrieval to tree-structured summaries and shows how controlled experiments and QA benchmarks such as QuALITY measure gains over traditional RAG, building on the earlier two papers.",
+      "quote": "Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks."
+    },
+    {
+      "step": 4,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey is only indirectly related to RAG, but it gives background on the reasoning tasks and prompting methods that often appear in RAG evaluations, especially multi-step QA.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 5,
+      "paper_id": "2310.06117",
+      "role": "method",
+      "reason": "Step-Back Prompting is the most peripheral paper here, a prompting technique rather than a RAG system, but its evaluation on knowledge QA and multi-hop benchmarks shows datasets that are also useful for testing RAG systems.",
+      "quote": "observe substantial performance gains on various challenging reasoning-intensive tasks including STEM, Knowledge QA, and Multi-Hop Reasoning."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:29:28+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How do I evaluate a retrieval-augmented generation system?\n\nRetrieved papers (in no particular order):\n\n[2401.18059] RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval (2024)\nAbstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\n[2212.09597] Reasoning with Language Model Prompting: A Survey (2022)\nAbstract: Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at this https URL (updated periodically).\n\n[2112.04426] Improving language models by retrieving from trillions of tokens (2021)\nAbstract: We enhance auto-regressive language models by conditioning on document chunks retrieved from a large corpus, based on local similarity with preceding tokens. With a $2$ trillion token database, our Retrieval-Enhanced Transformer (RETRO) obtains comparable performance to GPT-3 and Jurassic-1 on the Pile, despite using 25$\\times$ fewer parameters. After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering. RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens based on an order of magnitude more data than what is typically consumed during training. We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance. Our work opens up new avenues for improving language models through explicit memory at unprecedented scale.\n\n[2310.06117] Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models (2023)\nAbstract: We present Step-Back Prompting, a simple prompting technique that enables LLMs to do abstractions to derive high-level concepts and first principles from instances containing specific details. Using the concepts and principles to guide reasoning, LLMs significantly improve their abilities in following a correct reasoning path towards the solution. We conduct experiments of Step-Back Prompting with PaLM-2L, GPT-4 and Llama2-70B models, and observe substantial performance gains on various challenging reasoning-intensive tasks including STEM, Knowledge QA, and Multi-Hop Reasoning. For instance, Step-Back Prompting improves PaLM-2L performance on MMLU (Physics and Chemistry) by 7% and 11% respectively, TimeQA by 27%, and MuSiQue by 7%.\n\n[2305.06983] Active Retrieval Augmented Generation (2023)\nAbstract: Despite the remarkable ability of large language models (LMs) to comprehend and generate language, they have a tendency to hallucinate and create factually inaccurate output. Augmenting LMs by retrieving information from external knowledge resources is one promising solution. Most existing retrieval augmented LMs employ a retrieve-and-generate setup that only retrieves information once based on the input. This is limiting, however, in more general scenarios involving generation of long texts, where continually gathering information throughout generation is essential. In this work, we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation. We propose Forward-Looking Active REtrieval augmented generation (FLARE), a generic method which iteratively uses a prediction of the upcoming sentence to anticipate future content, which is then utilized as a query to retrieve relevant documents to regenerate the sentence if it contains low-confidence tokens. We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets. FLARE achieves superior or competitive performance on all tasks, demonstrating the effectiveness of our method. Code and datasets are available at this https URL."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAPeLByDSXoaivpt6BP",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO is the earliest and most foundational retrieval-augmented model in the set, so it introduces what a RAG system is and how it is first evaluated, both on language modeling and on downstream tasks like question answering.\",\"quote\":\"After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering.\"},{\"step\":2,\"paper_id\":\"2305.06983\",\"role\":\"method\",\"reason\":\"FLARE gives a generalized view of retrieve-and-generate pipelines and shows how to compare a RAG method against baselines on long-form generation tasks, which is a direct model for evaluating a RAG system.\",\"quote\":\"We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets.\"},{\"step\":3,\"paper_id\":\"2401.18059\",\"role\":\"method\",\"reason\":\"RAPTOR extends retrieval to tree-structured summaries and shows how controlled experiments and QA benchmarks such as QuALITY measure gains over traditional RAG, building on the earlier two papers.\",\"quote\":\"Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks.\"},{\"step\":4,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey is only indirectly related to RAG, but it gives background on the reasoning tasks and prompting methods that often appear in RAG evaluations, especially multi-step QA.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":5,\"paper_id\":\"2310.06117\",\"role\":\"method\",\"reason\":\"Step-Back Prompting is the most peripheral paper here, a prompting technique rather than a RAG system, but its evaluation on knowledge QA and multi-hop benchmarks shows datasets that are also useful for testing RAG systems.\",\"quote\":\"observe substantial performance gains on various challenging reasoning-intensive tasks including STEM, Knowledge QA, and Multi-Hop Reasoning.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2652,
+          "output_tokens": 1493,
+          "output_tokens_details": {
+            "thinking_tokens": 762
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO is the earliest and most foundational retrieval-augmented model in the set, so it introduces what a RAG system is and how it is first evaluated, both on language modeling and on downstream tasks like question answering.\",\"quote\":\"After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering.\"},{\"step\":2,\"paper_id\":\"2305.06983\",\"role\":\"method\",\"reason\":\"FLARE gives a generalized view of retrieve-and-generate pipelines and shows how to compare a RAG method against baselines on long-form generation tasks, which is a direct model for evaluating a RAG system.\",\"quote\":\"We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets.\"},{\"step\":3,\"paper_id\":\"2401.18059\",\"role\":\"method\",\"reason\":\"RAPTOR extends retrieval to tree-structured summaries and shows how controlled experiments and QA benchmarks such as QuALITY measure gains over traditional RAG, building on the earlier two papers.\",\"quote\":\"Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks.\"},{\"step\":4,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey is only indirectly related to RAG, but it gives background on the reasoning tasks and prompting methods that often appear in RAG evaluations, especially multi-step QA.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":5,\"paper_id\":\"2310.06117\",\"role\":\"method\",\"reason\":\"Step-Back Prompting is the most peripheral paper here, a prompting technique rather than a RAG system, but its evaluation on knowledge QA and multi-hop benchmarks shows datasets that are also useful for testing RAG systems.\",\"quote\":\"observe substantial performance gains on various challenging reasoning-intensive tasks including STEM, Knowledge QA, and Multi-Hop Reasoning.\"}]}",
+      "errors": []
+    }
+  ]
+}

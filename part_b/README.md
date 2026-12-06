@@ -29,3 +29,27 @@ Your part answers the student’s second question: *In what order should I read 
 Use the [example search result](../shared/example_return.json) to confirm the basic handoff today. For the final demo, save `plans.json` as an object mapping each `q_id` to five step objects. Each object has `step` (integer), `paper_id` (string), `role`, `reason` and `quote`. Load that file in the same map panel and confirm that the five numbers and quotes agree with your reading order. The shared encoder expects the model and centroid documented in [the config](../shared/config.json).
 
 When the demo question works, push your branch with `git push -u origin thilo/direction` and open a pull request. The [project brief](../DS5110_Final_Project_Brief.pdf) has the presentation and report outline.
+
+## Status on 2 December 2026 and how to run
+
+The model runs are done: 65 recorded calls (5 development questions, then 20 test questions three times each) with Claude Opus 5.5 under prompt version 1, frozen on 2026-12-02. Every answer passed validation at the first attempt. `plans.json` (25 questions), `cache.json` (offline demo), `runs/` (full requests and raw responses, including the tuning run `runs/dev-v1`) and `metrics.json` are committed, and the merge check accepts all 25 plans in the viewer and in `plot_map`. Thilo’s human ratings are in; what remains is optional and review work.
+
+| Done | Pending |
+| --- | --- |
+| `shared/questions.csv` (5 dev, 20 test, locked in commit `e4e65d3`) and `question_topics.csv` | Yanglin’s sheets, optional second rater: `human/rankings_yanglin.csv` and `human/relevance_yanglin.csv`, independently and before looking at any plan, then rerun `evaluate.py` and `render_results.py` |
+| `search.py` → `retrieved.csv`, `question_vectors.npy` (dev results match Yanglin’s cache) | Team review of `report.md`, `slides.md` and the AI-use disclosure |
+| `plan.py` (`get_plan`), `prompt.json` (version 1, frozen 2026-12-02), `run_plans.py`, `freeze_prompt.py`, `runs/` | Open the pull request for `thilo/direction` |
+| `plans.json`, `cache.json`, `metrics.json`, `figures/` | |
+| `evaluate.py`, `figures.py`, `render_results.py`, `check_handoff.py`, `test_plan.py`, `test_pipeline.py` | |
+| `human/rankings_thilo.csv` (10 reading orders) and `human/relevance_thilo.csv` (107 relevance judgments), filled blind on 2 December 2026 | |
+
+Set up once: `python -m venv .venv`, then `.venv\Scripts\python -m pip install -r part_b/requirements.txt` (already done on this machine). Then provide a credential in your own terminal: either `ant auth login` (Claude Console sign-in; `ant` is not installed on Windows by default, see the Anthropic CLI releases) or set `ANTHROPIC_API_KEY` for that terminal. Never paste a key into a file in this repository.
+
+```text
+.venv\Scripts\python part_b\plan.py "I want to learn how to build an AI agent"   # demo, served from cache.json, no credential needed
+.venv\Scripts\python part_b\evaluate.py && .venv\Scripts\python part_b\render_results.py   # rerun after the human sheets
+.venv\Scripts\python part_b\check_handoff.py  # viewer validation of plans.json plus plot_map
+.venv\Scripts\python part_b\run_all.py        # whole pipeline; recorded runs are skipped, so this only repeats the checks
+```
+
+`run_all.py` first records a development run under `runs/dev-v1` for inspection, then freezes the prompt, reruns the development questions under `runs/dev`, and runs every test question three times under `runs/test`. To change the prompt after inspecting the development run, stop there, run `python part_b/freeze_prompt.py --unfreeze`, edit `prompt.json`, delete `runs/dev` and `runs/test`, and start again. Test outputs must not inform prompt changes.

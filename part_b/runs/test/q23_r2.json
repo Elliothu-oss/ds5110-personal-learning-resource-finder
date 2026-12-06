@@ -1,0 +1,194 @@
+{
+  "question": "How can I detect when a language model hallucinates without access to its internals?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2309.11495",
+      "score": 0.3861265778541565
+    },
+    {
+      "paper_id": "2201.11903",
+      "score": 0.28770387172698975
+    },
+    {
+      "paper_id": "2308.09687",
+      "score": 0.2843810021877289
+    },
+    {
+      "paper_id": "2101.00190",
+      "score": 0.25782957673072815
+    },
+    {
+      "paper_id": "2401.15884",
+      "score": 0.23639705777168274
+    }
+  ],
+  "presented_order": [
+    "2101.00190",
+    "2201.11903",
+    "2309.11495",
+    "2401.15884",
+    "2308.09687"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2201.11903",
+      "role": "theory",
+      "reason": "Chain-of-thought prompting is the foundational black-box idea: it shows that prompting alone can make a model expose its intermediate reasoning, which later verification methods build on.",
+      "quote": "a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning"
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification answers the question most directly: using only prompting, the model fact-checks its own draft to catch and reduce hallucinations, with no access to model internals.",
+      "quote": "the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft"
+    },
+    {
+      "step": 3,
+      "paper_id": "2401.15884",
+      "role": "method",
+      "reason": "CRAG adds a complementary approach that checks a model's outputs against external evidence, using a lightweight evaluator to judge whether retrieved knowledge can be trusted.",
+      "quote": "a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree"
+    },
+    {
+      "step": 4,
+      "paper_id": "2308.09687",
+      "role": "method",
+      "reason": "Graph of Thoughts generalizes chain-of-thought into structured prompting with feedback loops, which suggests ways to design more elaborate self-checking pipelines, but it is about reasoning rather than hallucination detection.",
+      "quote": "enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops"
+    },
+    {
+      "step": 5,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is the least relevant paper and comes last: it keeps model weights frozen but still needs gradient access to train a prefix, which shows where black-box detection methods end.",
+      "quote": "which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)"
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:33:24+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How can I detect when a language model hallucinates without access to its internals?\n\nRetrieved papers (in no particular order):\n\n[2101.00190] Prefix-Tuning: Optimizing Continuous Prompts for Generation (2021)\nAbstract: Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.\n\n[2201.11903] Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)\nAbstract: We explore how generating a chain of thought -- a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning. In particular, we show how such reasoning abilities emerge naturally in sufficiently large language models via a simple method called chain of thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting. Experiments on three large language models show that chain of thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks. The empirical gains can be striking. For instance, prompting a 540B-parameter language model with just eight chain of thought exemplars achieves state of the art accuracy on the GSM8K benchmark of math word problems, surpassing even finetuned GPT-3 with a verifier.\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation.\n\n[2401.15884] Corrective Retrieval Augmented Generation (2024)\nAbstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the Corrective Retrieval Augmented Generation (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return sub-optimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-then-recompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on four datasets covering short- and long-form generation tasks show that CRAG can significantly improve the performance of RAG-based approaches.\n\n[2308.09687] Graph of Thoughts: Solving Elaborate Problems with Large Language Models (2023)\nAbstract: We introduce Graph of Thoughts (GoT): a framework that advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT). The key idea and primary advantage of GoT is the ability to model the information generated by an LLM as an arbitrary graph, where units of information (\"LLM thoughts\") are vertices, and edges correspond to dependencies between these vertices. This approach enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops. We illustrate that GoT offers advantages over state of the art on different tasks, for example increasing the quality of sorting by 62% over ToT, while simultaneously reducing costs by >31%. We ensure that GoT is extensible with new thought transformations and thus can be used to spearhead new prompting schemes. This work brings the LLM reasoning closer to human thinking or brain mechanisms such as recurrence, both of which form complex networks."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAh6kecAH8W5P5RWxWV",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2201.11903\",\"role\":\"theory\",\"reason\":\"Chain-of-thought prompting is the foundational black-box idea: it shows that prompting alone can make a model expose its intermediate reasoning, which later verification methods build on.\",\"quote\":\"a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning\"},{\"step\":2,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"Chain-of-Verification answers the question most directly: using only prompting, the model fact-checks its own draft to catch and reduce hallucinations, with no access to model internals.\",\"quote\":\"the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft\"},{\"step\":3,\"paper_id\":\"2401.15884\",\"role\":\"method\",\"reason\":\"CRAG adds a complementary approach that checks a model's outputs against external evidence, using a lightweight evaluator to judge whether retrieved knowledge can be trusted.\",\"quote\":\"a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree\"},{\"step\":4,\"paper_id\":\"2308.09687\",\"role\":\"method\",\"reason\":\"Graph of Thoughts generalizes chain-of-thought into structured prompting with feedback loops, which suggests ways to design more elaborate self-checking pipelines, but it is about reasoning rather than hallucination detection.\",\"quote\":\"enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops\"},{\"step\":5,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is the least relevant paper and comes last: it keeps model weights frozen but still needs gradient access to train a prefix, which shows where black-box detection methods end.\",\"quote\":\"which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2764,
+          "output_tokens": 1425,
+          "output_tokens_details": {
+            "thinking_tokens": 734
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2201.11903\",\"role\":\"theory\",\"reason\":\"Chain-of-thought prompting is the foundational black-box idea: it shows that prompting alone can make a model expose its intermediate reasoning, which later verification methods build on.\",\"quote\":\"a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning\"},{\"step\":2,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"Chain-of-Verification answers the question most directly: using only prompting, the model fact-checks its own draft to catch and reduce hallucinations, with no access to model internals.\",\"quote\":\"the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft\"},{\"step\":3,\"paper_id\":\"2401.15884\",\"role\":\"method\",\"reason\":\"CRAG adds a complementary approach that checks a model's outputs against external evidence, using a lightweight evaluator to judge whether retrieved knowledge can be trusted.\",\"quote\":\"a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree\"},{\"step\":4,\"paper_id\":\"2308.09687\",\"role\":\"method\",\"reason\":\"Graph of Thoughts generalizes chain-of-thought into structured prompting with feedback loops, which suggests ways to design more elaborate self-checking pipelines, but it is about reasoning rather than hallucination detection.\",\"quote\":\"enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops\"},{\"step\":5,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is the least relevant paper and comes last: it keeps model weights frozen but still needs gradient access to train a prefix, which shows where black-box detection methods end.\",\"quote\":\"which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)\"}]}",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+-r ../shared/requirements.txt
+scikit-learn>=1.5,<2
+anthropic>=0.94,<3
+matplotlib>=3.9,<4
+plotly>=6,<7

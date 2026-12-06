@@ -1,0 +1,189 @@
+{
+  "question": "How can I give a language model access to a large document collection without retraining it?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2302.04761",
+      "score": 0.25299572944641113
+    },
+    {
+      "paper_id": "2007.01282",
+      "score": 0.2320055067539215
+    },
+    {
+      "paper_id": "2002.08909",
+      "score": 0.21675029397010803
+    },
+    {
+      "paper_id": "2101.00190",
+      "score": 0.21304301917552948
+    },
+    {
+      "paper_id": "2112.04426",
+      "score": 0.20279893279075623
+    }
+  ],
+  "presented_order": [
+    "2002.08909",
+    "2302.04761",
+    "2101.00190",
+    "2007.01282",
+    "2112.04426"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2002.08909",
+      "role": "theory",
+      "reason": "REALM lays out the core motivation for retrieval augmentation: knowledge stored implicitly in parameters versus a modular retriever over a large corpus, which frames the whole question.",
+      "quote": "However, this knowledge is stored implicitly in the parameters of a neural network, requiring ever-larger networks to cover more facts."
+    },
+    {
+      "step": 2,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "Fusion-in-Decoder shows a simple way to feed retrieved passages to a generative model, directly illustrating how retrieval supplies documents instead of more parameters.",
+      "quote": "In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence."
+    },
+    {
+      "step": 3,
+      "paper_id": "2112.04426",
+      "role": "method",
+      "reason": "RETRO scales retrieval to trillions of tokens and notably shows that pre-trained transformers can be retrofitted with retrieval, closest to the 'without retraining' goal.",
+      "quote": "We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance."
+    },
+    {
+      "step": 4,
+      "paper_id": "2302.04761",
+      "role": "application",
+      "reason": "Toolformer extends the idea by letting a model call search engines and Q&A systems as tools, an alternative route to external document access once retrieval basics are clear.",
+      "quote": "We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar."
+    },
+    {
+      "step": 5,
+      "paper_id": "2101.00190",
+      "role": "method",
+      "reason": "Prefix-tuning is read last as a contrasting lightweight adaptation technique that keeps the model frozen, useful context but not itself a document-access method.",
+      "quote": "which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix)."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:29:40+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How can I give a language model access to a large document collection without retraining it?\n\nRetrieved papers (in no particular order):\n\n[2002.08909] REALM: Retrieval-Augmented Language Model Pre-Training (2020)\nAbstract: Language model pre-training has been shown to capture a surprising amount of world knowledge, crucial for NLP tasks such as question answering. However, this knowledge is stored implicitly in the parameters of a neural network, requiring ever-larger networks to cover more facts. > To capture knowledge in a more modular and interpretable way, we augment language model pre-training with a latent knowledge retriever, which allows the model to retrieve and attend over documents from a large corpus such as Wikipedia, used during pre-training, fine-tuning and inference. For the first time, we show how to pre-train such a knowledge retriever in an unsupervised manner, using masked language modeling as the learning signal and backpropagating through a retrieval step that considers millions of documents. > We demonstrate the effectiveness of Retrieval-Augmented Language Model pre-training (REALM) by fine-tuning on the challenging task of Open-domain Question Answering (Open-QA). We compare against state-of-the-art models for both explicit and implicit knowledge storage on three popular Open-QA benchmarks, and find that we outperform all previous methods by a significant margin (4-16% absolute accuracy), while also providing qualitative benefits such as interpretability and modularity.\n\n[2302.04761] Toolformer: Language Models Can Teach Themselves to Use Tools (2023)\nAbstract: Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar. Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.\n\n[2101.00190] Prefix-Tuning: Optimizing Continuous Prompts for Generation (2021)\nAbstract: Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2112.04426] Improving language models by retrieving from trillions of tokens (2021)\nAbstract: We enhance auto-regressive language models by conditioning on document chunks retrieved from a large corpus, based on local similarity with preceding tokens. With a $2$ trillion token database, our Retrieval-Enhanced Transformer (RETRO) obtains comparable performance to GPT-3 and Jurassic-1 on the Pile, despite using 25$\\times$ fewer parameters. After fine-tuning, RETRO performance translates to downstream knowledge-intensive tasks such as question answering. RETRO combines a frozen Bert retriever, a differentiable encoder and a chunked cross-attention mechanism to predict tokens based on an order of magnitude more data than what is typically consumed during training. We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance. Our work opens up new avenues for improving language models through explicit memory at unprecedented scale."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAQaajef8DGU1zpCS1q",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2002.08909\",\"role\":\"theory\",\"reason\":\"REALM lays out the core motivation for retrieval augmentation: knowledge stored implicitly in parameters versus a modular retriever over a large corpus, which frames the whole question.\",\"quote\":\"However, this knowledge is stored implicitly in the parameters of a neural network, requiring ever-larger networks to cover more facts.\"},{\"step\":2,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"Fusion-in-Decoder shows a simple way to feed retrieved passages to a generative model, directly illustrating how retrieval supplies documents instead of more parameters.\",\"quote\":\"In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence.\"},{\"step\":3,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO scales retrieval to trillions of tokens and notably shows that pre-trained transformers can be retrofitted with retrieval, closest to the 'without retraining' goal.\",\"quote\":\"We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance.\"},{\"step\":4,\"paper_id\":\"2302.04761\",\"role\":\"application\",\"reason\":\"Toolformer extends the idea by letting a model call search engines and Q&A systems as tools, an alternative route to external document access once retrieval basics are clear.\",\"quote\":\"We incorporate a range of tools, including a calculator, a Q\\\\&A system, two different search engines, a translation system, and a calendar.\"},{\"step\":5,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is read last as a contrasting lightweight adaptation technique that keeps the model frozen, useful context but not itself a document-access method.\",\"quote\":\"which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix).\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2725,
+          "output_tokens": 659,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2002.08909\",\"role\":\"theory\",\"reason\":\"REALM lays out the core motivation for retrieval augmentation: knowledge stored implicitly in parameters versus a modular retriever over a large corpus, which frames the whole question.\",\"quote\":\"However, this knowledge is stored implicitly in the parameters of a neural network, requiring ever-larger networks to cover more facts.\"},{\"step\":2,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"Fusion-in-Decoder shows a simple way to feed retrieved passages to a generative model, directly illustrating how retrieval supplies documents instead of more parameters.\",\"quote\":\"In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence.\"},{\"step\":3,\"paper_id\":\"2112.04426\",\"role\":\"method\",\"reason\":\"RETRO scales retrieval to trillions of tokens and notably shows that pre-trained transformers can be retrofitted with retrieval, closest to the 'without retraining' goal.\",\"quote\":\"We typically train RETRO from scratch, yet can also rapidly RETROfit pre-trained transformers with retrieval and still achieve good performance.\"},{\"step\":4,\"paper_id\":\"2302.04761\",\"role\":\"application\",\"reason\":\"Toolformer extends the idea by letting a model call search engines and Q&A systems as tools, an alternative route to external document access once retrieval basics are clear.\",\"quote\":\"We incorporate a range of tools, including a calculator, a Q\\\\&A system, two different search engines, a translation system, and a calendar.\"},{\"step\":5,\"paper_id\":\"2101.00190\",\"role\":\"method\",\"reason\":\"Prefix-tuning is read last as a contrasting lightweight adaptation technique that keeps the model frozen, useful context but not itself a document-access method.\",\"quote\":\"which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix).\"}]}",
+      "errors": []
+    }
+  ]
+}

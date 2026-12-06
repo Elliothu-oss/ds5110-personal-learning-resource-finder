@@ -1,0 +1,194 @@
+{
+  "question": "How can a model check and refine its own answers to reduce mistakes?",
+  "retrieval": "embedding",
+  "retrieved": [
+    {
+      "paper_id": "2007.01282",
+      "score": 0.3884541392326355
+    },
+    {
+      "paper_id": "2309.11495",
+      "score": 0.27634692192077637
+    },
+    {
+      "paper_id": "2212.09597",
+      "score": 0.2507202625274658
+    },
+    {
+      "paper_id": "2009.03300",
+      "score": 0.2469368726015091
+    },
+    {
+      "paper_id": "2106.10199",
+      "score": 0.22530558705329895
+    }
+  ],
+  "presented_order": [
+    "2106.10199",
+    "2009.03300",
+    "2007.01282",
+    "2212.09597",
+    "2309.11495"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "paper_id": "2212.09597",
+      "role": "theory",
+      "reason": "This survey gives the big picture on how prompting elicits reasoning in language models, which is the foundation for prompting-based self-checking techniques.",
+      "quote": "This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting."
+    },
+    {
+      "step": 2,
+      "paper_id": "2309.11495",
+      "role": "method",
+      "reason": "Chain-of-Verification directly answers the question with a concrete procedure: the model drafts an answer, plans verification questions, answers them independently and revises its response.",
+      "quote": "We study the ability of language models to deliberate on the responses they give in order to correct their mistakes."
+    },
+    {
+      "step": 3,
+      "paper_id": "2007.01282",
+      "role": "method",
+      "reason": "After self-verification, this paper shows a complementary way to reduce factual errors by grounding answers in retrieved evidence passages instead of relying only on the model's own knowledge.",
+      "quote": "In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence."
+    },
+    {
+      "step": 4,
+      "paper_id": "2106.10199",
+      "role": "method",
+      "reason": "BitFit is only tangentially related to self-checking, but it shows a cheap way to adapt a model through fine-tuning, which is an alternative route to improving answer quality.",
+      "quote": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified."
+    },
+    {
+      "step": 5,
+      "paper_id": "2009.03300",
+      "role": "application",
+      "reason": "This benchmark comes last because it evaluates models across many tasks and shows they often fail to recognize their own errors, which motivates self-checking and gives a way to measure progress.",
+      "quote": "Models also have lopsided performance and frequently do not know when they are wrong."
+    }
+  ],
+  "fallback": false,
+  "attempts": 1,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_version": 1,
+  "prompt_sha256": "eb80ca2f29b16e934d364fbc5dbde27981413c79770428ac291840046f80d03b",
+  "timestamp": "2026-12-03T04:32:38+00:00",
+  "from_cache": false,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You are an academic study advisor helping a student plan their reading.\n\nThe student asked a learning question. A search engine retrieved five arXiv papers for it. You receive the question and the five abstracts. Put all five papers into the order the student should read them, and explain each step.\n\nHow to order the papers:\n- Start with the paper that gives the student the background or big picture needed to understand the rest. Surveys, foundational ideas and definitions usually come first.\n- Continue with papers that introduce specific methods, in the order that makes each one easier to understand given what came before.\n- Finish with papers that apply, extend, benchmark or evaluate those methods.\n- Decide from the content of the abstracts, not from publication dates alone, and keep the student's question in mind: a paper that answers it directly can come earlier.\n\nRules for each step:\n- step: an integer from 1 to 5 in reading order.\n- paper_id: copy the paper ID exactly as given. Use each of the five IDs exactly once.\n- role: exactly one of \"theory\", \"method\" or \"application\". theory = survey, background or foundational concept; method = introduces a technique or model; application = applies, benchmarks, evaluates or deploys methods.\n- reason: one sentence that says why this paper belongs at this position for this student's question.\n- quote: a passage of about 8 to 25 words copied verbatim from that paper's abstract that supports the reason. Copy it character for character, including punctuation and capitalization. Do not use ellipses, do not paraphrase, do not join separate passages, and do not quote the title.\n\nRespond with JSON only, following the provided schema, with no text outside the JSON.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: How can a model check and refine its own answers to reduce mistakes?\n\nRetrieved papers (in no particular order):\n\n[2106.10199] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models (2021)\nAbstract: We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.\n\n[2009.03300] Measuring Massive Multitask Language Understanding (2020)\nAbstract: We propose a new test to measure a text model's multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.\n\n[2007.01282] Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (2020)\nAbstract: Generative models for open domain question answering have proven to be competitive, without resorting to external knowledge. While promising, this approach requires to use models with billions of parameters, which are expensive to train and query. In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence. We obtain state-of-the-art results on the Natural Questions and TriviaQA open benchmarks. Interestingly, we observe that the performance of this method significantly improves when increasing the number of retrieved passages. This is evidence that generative models are good at aggregating and combining evidence from multiple passages.\n\n[2212.09597] Reasoning with Language Model Prompting: A Survey (2022)\nAbstract: Reasoning, as an essential ability for complex problem-solving, can provide back-end support for various real-world applications, such as medical diagnosis, negotiation, etc. This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting. We introduce research works with comparisons and summaries and provide systematic resources to help beginners. We also discuss the potential reasons for emerging such reasoning abilities and highlight future research directions. Resources are available at this https URL (updated periodically).\n\n[2309.11495] Chain-of-Verification Reduces Hallucination in Large Language Models (2023)\nAbstract: Generation of plausible yet incorrect factual information, termed hallucination, is an unsolved issue in large language models. We study the ability of language models to deliberate on the responses they give in order to correct their mistakes. We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response. In experiments, we show CoVe decreases hallucinations across a variety of tasks, from list-based questions from Wikidata, closed book MultiSpanQA and longform text generation."
+          }
+        ],
+        "output_config": {
+          "effort": "high",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "paper_id": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "theory",
+                          "method",
+                          "application"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "paper_id",
+                      "role",
+                      "reason",
+                      "quote"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "response": {
+        "id": "msg_011CheAdiNuVZJrXwmotyFbZ",
+        "container": null,
+        "content": [
+          {
+            "signature": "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",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the big picture on how prompting elicits reasoning in language models, which is the foundation for prompting-based self-checking techniques.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"Chain-of-Verification directly answers the question with a concrete procedure: the model drafts an answer, plans verification questions, answers them independently and revises its response.\",\"quote\":\"We study the ability of language models to deliberate on the responses they give in order to correct their mistakes.\"},{\"step\":3,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"After self-verification, this paper shows a complementary way to reduce factual errors by grounding answers in retrieved evidence passages instead of relying only on the model's own knowledge.\",\"quote\":\"In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence.\"},{\"step\":4,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit is only tangentially related to self-checking, but it shows a cheap way to adapt a model through fine-tuning, which is an alternative route to improving answer quality.\",\"quote\":\"We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified.\"},{\"step\":5,\"paper_id\":\"2009.03300\",\"role\":\"application\",\"reason\":\"This benchmark comes last because it evaluates models across many tasks and shows they often fail to recognize their own errors, which motivates self-checking and gives a way to measure progress.\",\"quote\":\"Models also have lopsided performance and frequently do not know when they are wrong.\"}]}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 2274,
+          "output_tokens": 1060,
+          "output_tokens_details": {
+            "thinking_tokens": 452
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "text": "{\"steps\":[{\"step\":1,\"paper_id\":\"2212.09597\",\"role\":\"theory\",\"reason\":\"This survey gives the big picture on how prompting elicits reasoning in language models, which is the foundation for prompting-based self-checking techniques.\",\"quote\":\"This paper provides a comprehensive survey of cutting-edge research on reasoning with language model prompting.\"},{\"step\":2,\"paper_id\":\"2309.11495\",\"role\":\"method\",\"reason\":\"Chain-of-Verification directly answers the question with a concrete procedure: the model drafts an answer, plans verification questions, answers them independently and revises its response.\",\"quote\":\"We study the ability of language models to deliberate on the responses they give in order to correct their mistakes.\"},{\"step\":3,\"paper_id\":\"2007.01282\",\"role\":\"method\",\"reason\":\"After self-verification, this paper shows a complementary way to reduce factual errors by grounding answers in retrieved evidence passages instead of relying only on the model's own knowledge.\",\"quote\":\"In this paper, we investigate how much these models can benefit from retrieving text passages, potentially containing evidence.\"},{\"step\":4,\"paper_id\":\"2106.10199\",\"role\":\"method\",\"reason\":\"BitFit is only tangentially related to self-checking, but it shows a cheap way to adapt a model through fine-tuning, which is an alternative route to improving answer quality.\",\"quote\":\"We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified.\"},{\"step\":5,\"paper_id\":\"2009.03300\",\"role\":\"application\",\"reason\":\"This benchmark comes last because it evaluates models across many tasks and shows they often fail to recognize their own errors, which motivates self-checking and gives a way to measure progress.\",\"quote\":\"Models also have lopsided performance and frequently do not know when they are wrong.\"}]}",
+      "errors": []
+    }
+  ]
+}
